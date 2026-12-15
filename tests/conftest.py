@@ -27,6 +27,8 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setenv("PUBLIC_SITE_DIR", "")
     # Stage 11.7: the request guard must not depend on ALLOWED_HOSTS from a developer's .env.
     monkeypatch.setenv("ALLOWED_HOSTS", "")
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "")  # tests never send to a real Telegram chat
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "")
     get_settings.cache_clear()
     dispose_engine()
     yield tmp_path

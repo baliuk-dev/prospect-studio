@@ -17,7 +17,7 @@ from app.models.automation import Campaign, CampaignRun, RunStage, RunStatus, Ru
 from app.models.business import Contact, ContactType
 from app.models.job import JobStatus, JobType
 from app.models.mixins import utcnow
-from app.models.scoring import LeadScore
+from app.models.scoring import LeadScore, ScoreTier
 from app.models.verification import WebsiteStatus
 from app.services.campaigns.service import active_run, start_run
 from app.services.deduplication.service import resolve_live
@@ -29,6 +29,14 @@ logger = logging.getLogger(__name__)
 
 NO_SITE = (WebsiteStatus.MANUAL_CONFIRMED_NO_WEBSITE, WebsiteStatus.WEBSITE_NOT_FOUND)
 _CHUNK = 500
+# Website status words of the campaign report, in report order. UNCERTAIN means "could
+# not confirm a site", never "no site": without a web search provider it is the usual one.
+REPORT_SITE = {WebsiteStatus.WEBSITE_FOUND: "знайдено",
+               WebsiteStatus.WEBSITE_BROKEN: "не працює",
+               WebsiteStatus.UNCERTAIN: "не підтверджено",
+               WebsiteStatus.WEBSITE_NOT_FOUND: "не знайдено",
+               WebsiteStatus.MANUAL_CONFIRMED_NO_WEBSITE: "відсутній (вручну)",
+               None: "не перевірено"}
 
 
 def found_business_ids(db: Session, job_id: int) -> list[int]:
@@ -172,19 +180,62 @@ def _advance_run(db: Session, run: CampaignRun) -> bool:
     return False
 
 
+def _cut(text: str, limit: int = 40) -> str:
+    return text if len(text) <= limit else text[:limit - 1] + "…"
+
+
+def site_breakdown(db: Session, ids: list[int]) -> str:
+    """"знайдено 1 · не працює 4 · не підтверджено 75": statuses of the run's businesses,
+    categories with zero skipped."""
+    counts: dict = {}
+    for start in range(0, len(ids), _CHUNK):
+        for status, count in db.execute(select(Business.website_status, func.count())
+                                        .where(Business.id.in_(ids[start:start + _CHUNK]))
+                                        .group_by(Business.website_status)):
+            counts[status] = counts.get(status, 0) + count
+    return " · ".join(f"{word} {counts[status]}" for status, word in REPORT_SITE.items()
+                      if counts.get(status))
+
+
 def top_leads(db: Session, ids: list[int], limit: int = 5) -> list[str]:
-    """One text line per best-scored business of the run (the Telegram report)."""
-    rows = db.execute(select(Business.id, Business.name, Business.city_name, LeadScore.score)
+    """The best-scored businesses of the run, whatever their website status, one line
+    each: "1. Name — 68, сайт не підтверджено, +380...". Excluded leads (clients, do not
+    contact) are left out; a missing contact is skipped. At most ~120 characters a line."""
+    rows = db.execute(select(Business.id, Business.name, Business.website_status,
+                             LeadScore.score)
                       .join(LeadScore, LeadScore.business_id == Business.id)
-                      .where(Business.id.in_(ids[:30000]), Business.website_status.in_(NO_SITE))
+                      .where(Business.id.in_(ids[:30000]),
+                             LeadScore.tier != ScoreTier.EXCLUDED)
                       .order_by(LeadScore.score.desc(), Business.id).limit(limit)).all()
     lines = []
-    for business_id, name, city, score in rows:
-        phone = db.scalar(select(Contact.value_raw).where(
-            Contact.business_id == business_id, Contact.type == ContactType.PHONE,
-            Contact.deleted_at.is_(None)).order_by(Contact.is_primary.desc(), Contact.id).limit(1))
-        lines.append(" · ".join(str(x) for x in (f"{score}  {name}", city, phone) if x))
+    for number, (business_id, name, status, score) in enumerate(rows, 1):
+        # A phone first, otherwise any other contact (email, Instagram, ...).
+        contact = db.scalar(select(Contact.value_raw).where(
+            Contact.business_id == business_id, Contact.deleted_at.is_(None))
+            .order_by(Contact.type != ContactType.PHONE, Contact.is_primary.desc(), Contact.id)
+            .limit(1))
+        site = f"сайт {REPORT_SITE.get(status, 'не перевірено')}"
+        lines.append(", ".join([f"{number}. {_cut(name)} — {score}", site]
+                               + ([_cut(contact)] if contact else [])))
     return lines
+
+
+def report_body(db: Session, run: CampaignRun, stats: dict) -> str:
+    """The text of the "campaign finished" notification (bell and Telegram), under 1000
+    characters (notify() cuts the body there)."""
+    ids = list(run.business_ids or [])
+    found = int(stats.get("businesses", len(ids)))
+    first = f"Знайдено: {found}, нових: {int(stats.get('new', 0))}"
+    if stats.get("hot"):
+        first += f", гарячих: {int(stats['hot'])}"
+    lines = [first]
+    sites = site_breakdown(db, ids)
+    if sites:
+        lines.append(f"Сайти: {sites}")
+    leads = top_leads(db, ids)
+    if leads:
+        lines += [f"Топ-{len(leads)} за оцінкою:", *leads]
+    return "\n".join(lines)[:1000]
 
 
 def _notify_done(db: Session, run: CampaignRun, stats: dict) -> None:
@@ -195,17 +246,8 @@ def _notify_done(db: Session, run: CampaignRun, stats: dict) -> None:
     try:
         campaign = db.get(Campaign, run.campaign_id)
         name = campaign.name if campaign else f"#{run.campaign_id}"
-        parts = [f"нових бізнесів: {int(stats.get('new', 0))}"]
-        if stats.get("hot"):
-            parts.append(f"гарячих: {int(stats['hot'])}")
-        if stats.get("no_site"):
-            parts.append(f"без сайту: {int(stats['no_site'])}")
-        body = ", ".join(parts).capitalize()
-        leads = top_leads(db, list(run.business_ids or []))
-        if leads:
-            body += "\n\nТоп без сайту:\n" + "\n".join(leads)
         if notify(db, kind=NotificationKind.CAMPAIGN, title=f"Кампанія «{name}» завершена",
-                  body=body, url="/lead-finder/campaigns",
+                  body=report_body(db, run, stats), url="/lead-finder/campaigns",
                   dedupe_key=f"campaign-run:{run.id}") is not None:
             db.commit()
     except Exception:  # noqa: BLE001 - a notification never breaks the pipeline

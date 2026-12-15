@@ -1,23 +1,26 @@
 """Telegram campaign report: the channel posts only CAMPAIGN items and survives errors;
-a finished run puts its best no-site leads into the notification body."""
+a finished run reports its counts, website statuses and best leads, under 1000 characters."""
 import json
 import logging
 
 import httpx
-from sqlalchemy import select, update
+from sqlalchemy import select
 
 from app.core.config import get_settings
 from app.core.logging import setup_logging, shutdown_logging
-from app.models import Business
+from app.models import Business, Job
 from app.models.job import JobStatus
 from app.models.sequences import Notification, NotificationKind
 from app.models.verification import WebsiteStatus
-from app.services.campaigns.pipeline import advance
+from app.services.campaigns.pipeline import advance, report_body
 from app.services.notify import channels
 from app.services.notify.telegram import TelegramChannel
 from tests.test_stage11_2_campaigns import SOURCE, _create, _run
-from tests.discovery_data import FakeSource, make_geography
+from tests.discovery_data import FakeSource, make_geography, raw
 from tests.discovery_data import run_claimed as run_discovery
+from tests.verification_fakes import FakeResolver, FakeWeb
+from tests.verification_jobs_data import fake_handler
+from tests.verification_jobs_data import run_claimed as run_verification
 
 
 def _channel(handler) -> TelegramChannel:
@@ -39,22 +42,58 @@ def test_channel_sends_only_campaign_items_and_never_raises():
         Notification(kind=NotificationKind.CAMPAIGN, title="T")) is False
 
 
-def test_finished_run_reports_top_leads_to_telegram(db):
+def _finished_run(db, source, **options):
+    """A campaign run through the real pipeline: search, website check (fake network, no
+    web search provider, as in production now), scoring."""
+    campaign = _create(db, make_geography(db), **options)
+    run = _run(db, campaign.id)
+    assert run_discovery(run.discovery_job_id, FakeSource(source)) == JobStatus.COMPLETED
+    advance(db)
+    run = _run(db, campaign.id)
+    if run.verification_job_id:
+        status = run_verification(run.verification_job_id,
+                                  fake_handler(FakeWeb(), FakeResolver()))
+        assert status == JobStatus.COMPLETED and db.get(Job, run.verification_job_id)
+        advance(db)
+    return _run(db, campaign.id)
+
+
+def test_report_with_unconfirmed_sites_is_not_empty(db):
     sent = []
     channels.register(_channel(lambda r: sent.append(json.loads(r.content))
                                or httpx.Response(200, json={})))
     try:
-        campaign = _create(db, make_geography(db), verify=False)
-        run = _run(db, campaign.id)
-        assert run_discovery(run.discovery_job_id, FakeSource(SOURCE)) == JobStatus.COMPLETED
-        db.execute(update(Business).values(website_status=WebsiteStatus.WEBSITE_NOT_FOUND))
-        db.commit()  # what the verification stage would have found
-        advance(db)
+        run = _finished_run(db, SOURCE)
     finally:
         channels.unregister("telegram")
+    # Realistic data: nothing was set by hand, the check could not confirm any site.
+    assert set(db.scalars(select(Business.website_status))) == {WebsiteStatus.UNCERTAIN}
     item = db.scalar(select(Notification).where(Notification.kind == NotificationKind.CAMPAIGN))
-    assert "telegram" in item.channels
-    assert "Топ без сайту" in sent[0]["text"] and "Кава" in sent[0]["text"]
+    assert "telegram" in item.channels and sent[0]["text"] == f"{item.title}\n{item.body}"
+    assert item.title == "Кампанія «Кав'ярні Львова» завершена"
+    lines = item.body.split("\n")
+    assert lines[0] == "Знайдено: 2, нових: 2"
+    assert lines[1] == "Сайти: не підтверджено 2"
+    assert lines[2] == "Топ-2 за оцінкою:"
+    leads = "\n".join(lines[3:])
+    assert len(lines) == 5 and "Кава" in leads and "Чай" in leads
+    assert "+380671234567" in leads and leads.count("сайт не підтверджено") == 2
+    assert "не знайдено" not in item.body and "без сайту" not in item.body
+    assert "гарячих" not in item.body and run.stats.get("hot", 0) == 0
+    assert "гарячих: 3" in report_body(db, run, {**run.stats, "hot": 3})
+
+
+def test_report_stays_under_1000_characters(db):
+    source = {("Львів", "cafe"): [raw(i, f"Кав'ярня {i} " + "дуже довга назва " * 12,
+                                       lat=49.84 + i / 100, phone=f"+38067123456{i}",
+                                       email=f"{'x' * 60}{i}@example.com")
+                                   for i in range(1, 8)]}
+    run = _finished_run(db, source, verify=False)
+    body = report_body(db, run, {**run.stats, "hot": 7})
+    lines = body.split("\n")
+    assert len(body) <= 1000 and len(lines) == 8  # nothing was cut off at the end
+    assert lines[1] == "Сайти: не перевірено 7" and lines[2] == "Топ-5 за оцінкою:"
+    assert all(len(line) <= 130 for line in lines) and lines[-1].startswith("5. ")
 
 
 SECRET = "123456789:AAH-test-secret-token"
