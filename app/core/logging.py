@@ -94,6 +94,11 @@ def setup_logging(settings: Settings) -> None:
     setattr(file_handler, _MARKER, True)
     root.addHandler(file_handler)
 
+    # httpx logs every request URL at INFO, and a Telegram Bot API URL contains the bot
+    # token: only their warnings and errors reach our logs (whatever LOG_LEVEL is).
+    for name in ("httpx", "httpcore"):
+        logging.getLogger(name).setLevel(logging.WARNING)
+
     # uvicorn writes the access log with its own handler: filter that logger itself.
     for name in ("uvicorn.access", "uvicorn.error"):
         logger = logging.getLogger(name)

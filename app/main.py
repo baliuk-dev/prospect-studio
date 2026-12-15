@@ -137,6 +137,9 @@ async def lifespan(app: FastAPI):
     if telegram:
         notify_channels.register(TelegramChannel(settings.telegram_bot_token,
                                                  settings.telegram_chat_id))
+    elif settings.telegram_bot_token or settings.telegram_chat_id:
+        logger.warning("Telegram reports are off: set both TELEGRAM_BOT_TOKEN and "
+                       "TELEGRAM_CHAT_ID in .env")
     try:
         yield
     finally:

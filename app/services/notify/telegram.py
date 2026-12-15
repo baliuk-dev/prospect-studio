@@ -19,7 +19,8 @@ class TelegramChannel:
     def __init__(self, token: str, chat_id: str, client: Optional[httpx.Client] = None) -> None:
         self.url = f"https://api.telegram.org/bot{token}/sendMessage"
         self.chat_id = chat_id
-        self.client = client or httpx.Client(timeout=10)
+        # The request runs inside the caller's database transaction: keep the wait short.
+        self.client = client or httpx.Client(timeout=5)
 
     def deliver(self, item: Notification) -> bool:
         if item.kind != NotificationKind.CAMPAIGN:
