@@ -1,0 +1,13 @@
+{% import "components/macros.html" as m with context %}
+{% set where = place_text(biz) %}
+<div class="nc-wrap nc-credits">
+{{ m.head(s, c, 'Фінальні титри') }}
+<dl class="nc-roll">
+<div class="nc-roll__row" data-reveal><dt>Адреса</dt><dd>{% if where %}<span>{{ where }}</span>{% if c.show_map and map_url %}<a class="nc-link" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">Відкрити на мапі {{ icon('arrow-up-right') }}</a>{% endif %}{% else %}{{ m.ph(s, 'address') }}{% endif %}</dd></div>
+<div class="nc-roll__row" data-reveal><dt>Телефон</dt><dd>{% if biz.phones %}{{ m.phones('nc-roll__tel') }}{% else %}{{ m.ph(s, 'phone') }}{% endif %}</dd></div>
+{% if biz.emails %}<div class="nc-roll__row" data-reveal><dt>E-mail</dt><dd>{% for e in biz.emails %}<a href="mailto:{{ e }}">{{ e }}</a>{% endfor %}</dd></div>{% endif %}
+{% if c.show_hours %}<div class="nc-roll__row" data-reveal><dt>Сеанси</dt><dd>{% if biz.hours %}{{ m.hours() }}{% if biz.hours_source %}<small class="nc-roll__src">За даними {{ biz.hours_source }}</small>{% endif %}{% else %}{{ m.ph(s, 'hours') }}{% endif %}</dd></div>{% endif %}
+{% if c.show_socials and biz.socials %}<div class="nc-roll__row" data-reveal><dt>Соцмережі</dt><dd>{{ m.socials() }}</dd></div>{% endif %}
+</dl>
+{% if c.note %}<p class="nc-note" data-reveal="fade"{{ ed(c, 'note') }}>{{ c.note }}</p>{% endif %}
+</div>

@@ -1,0 +1,20 @@
+{% import "components/macros.html" as m with context %}
+{% set booking = sections|selectattr('type', 'equalto', 'booking')|first %}
+{% set where = place_text(biz) %}
+<footer class="cp-footer">
+<div class="cp-wrap">
+<div class="cp-footer__top">
+<p class="cp-footer__name">{{ biz.name }}</p>
+{% if booking %}<a class="cp-btn cp-btn--solid" href="#{{ booking.id }}"><span>Записатися на консультацію</span>{{ icon('arrow') }}</a>{% endif %}
+</div>
+<div class="cp-footer__cols">
+{% if nav %}<nav class="cp-footer__col" aria-label="Розділи сайту"><p class="cp-footer__h">Розділи</p><ul class="cp-footer__nav">{% for s in nav %}<li><a href="#{{ s.id }}">{{ s.title }}</a></li>{% endfor %}</ul></nav>{% endif %}
+{% if where or biz.phones or biz.emails %}<div class="cp-footer__col"><p class="cp-footer__h">Контакти</p>{% if where %}<p class="cp-footer__addr">{{ where }}</p>{% endif %}{{ m.phones('cp-footer__link') }}{% for e in biz.emails %}<a class="cp-footer__link" href="mailto:{{ e }}">{{ e }}</a>{% endfor %}</div>{% endif %}
+{% if biz.hours %}<div class="cp-footer__col"><p class="cp-footer__h">Графік</p>{{ m.hours('cp-hours cp-hours--foot') }}</div>{% endif %}
+</div>
+<div class="cp-footer__bottom">
+<p>© {{ year }} {{ biz.name }}{% if biz.city %} · {{ biz.city }}{% endif %}</p>
+<a class="cp-footer__up" href="#top">Нагору {{ icon('arrow') }}</a>
+</div>
+</div>
+</footer>

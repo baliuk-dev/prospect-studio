@@ -1,0 +1,11 @@
+{% import "components/macros.html" as m with context %}
+{% set where = place_text(biz) %}
+<div class="ag-wrap ag-route">
+<div class="ag-route__text">
+{{ m.head(s, c) }}
+{% if where %}<p class="ag-route__addr"><span class="ag-orb">{{ icon('map') }}</span><span>{{ where }}</span></p>{% else %}{{ m.ph(s, 'address') }}{% endif %}
+{% if c.directions %}<div class="ag-route__dir" data-reveal{{ ed(c, 'directions') }}>{{ c.directions|paras }}</div>{% else %}{{ m.ph(s, 'directions') }}{% endif %}
+{% if c.show_map and map_url %}<a class="ag-btn ag-btn--glass" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">{{ icon('route') }}<span>Прокласти маршрут</span></a>{% endif %}
+</div>
+<figure class="ag-capsule ag-capsule--wide ag-route__media" data-reveal>{% if image(c.image) %}{{ m.pic(c.image, 'Вхід: ' ~ (where or biz.name), 'ag-capsule__img', c, 'image') }}{% else %}{{ m.aura('ag-art--capsule') }}<span class="ag-locus__pin">{{ icon('map') }}</span>{{ m.ph(s, 'image', 'ag-ph--img') }}{% endif %}</figure>
+</div>

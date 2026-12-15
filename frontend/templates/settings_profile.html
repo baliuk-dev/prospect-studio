@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Твої дані для шаблонів повідомлень: змінні <code>{{ '{{my_name}}' }}</code>, <code>{{ '{{my_company}}' }}</code>, <code>{{ '{{my_phone}}' }}</code>, <code>{{ '{{my_signature}}' }}</code> та інші. Незаповнене поле не підставляється порожнім: шаблон, якому воно потрібне, покаже, що саме заповнити.</p>
+</section>
+
+{% include "_settings_tabs.html" %}
+
+<form class="card form cm-profile" id="cm-profile" novalidate data-reveal>
+  <div class="grid grid--two">
+    <label class="field"><span>Ім'я</span><input name="name" maxlength="120" autocomplete="name" placeholder="Олена"></label>
+    <label class="field"><span>Компанія або бренд</span><input name="company" maxlength="120" autocomplete="organization" placeholder="Studio Web"></label>
+    <label class="field"><span>Посада</span><input name="position" maxlength="120" autocomplete="organization-title" placeholder="веб-дизайнерка"></label>
+    <label class="field"><span>Телефон</span><input name="phone" maxlength="40" autocomplete="tel" placeholder="+380 50 321 54 76"></label>
+    <label class="field"><span>E-mail</span><input name="email" type="email" maxlength="200" autocomplete="email" placeholder="olena@example.com"></label>
+    <label class="field"><span>Сайт</span><input name="website" maxlength="300" autocomplete="url" placeholder="https://studio.example"></label>
+    <label class="field"><span>Telegram</span><input name="telegram" maxlength="100" placeholder="@olena_web"></label>
+  </div>
+  <label class="field"><span>Підпис для листів</span><textarea class="is-plain" name="signature" rows="4" maxlength="1000" placeholder="З повагою,&#10;Олена, Studio Web&#10;+380 50 321 54 76"></textarea></label>
+  <div class="form__actions">
+    <button type="submit" class="btn btn--primary btn--text"><span>Зберегти профіль</span></button>
+    <span class="muted small">Профіль зберігається лише в базі на цьому комп'ютері.</span>
+  </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/comms.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/settings-profile.js" defer></script>
+{% endblock %}

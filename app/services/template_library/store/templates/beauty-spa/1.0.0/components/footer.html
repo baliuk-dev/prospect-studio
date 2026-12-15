@@ -1,0 +1,21 @@
+{% import "components/macros.html" as m with context %}
+{% set booking = sections|selectattr('type', 'equalto', 'booking')|first %}
+{% set where = place_text(biz) %}
+<footer class="bs-footer">
+<div class="bs-wrap">
+<div class="bs-footer__top">
+<p class="bs-footer__name">{{ biz.name }}</p>
+{% if booking %}<a class="bs-btn bs-btn--invert" href="#{{ booking.id }}"><span>Записатися</span>{{ icon('arrow') }}</a>{% endif %}
+</div>
+<div class="bs-footer__cols">
+{% if nav %}<nav class="bs-footer__col" aria-label="Розділи сайту"><p class="bs-footer__h">Розділи</p><ul class="bs-footer__nav">{% for s in nav %}<li><a href="#{{ s.id }}">{{ s.title }}</a></li>{% endfor %}</ul></nav>{% endif %}
+{% if where or biz.phones or biz.emails %}<div class="bs-footer__col"><p class="bs-footer__h">Контакти</p>{% if where %}<p class="bs-footer__addr">{{ where }}</p>{% endif %}{{ m.phones('bs-footer__link') }}{% for e in biz.emails %}<a class="bs-footer__link" href="mailto:{{ e }}">{{ e }}</a>{% endfor %}</div>{% endif %}
+{% if biz.hours %}<div class="bs-footer__col"><p class="bs-footer__h">Графік</p>{{ m.hours('bs-hours bs-hours--foot') }}</div>{% endif %}
+{% if biz.socials %}<div class="bs-footer__col"><p class="bs-footer__h">Соцмережі</p>{{ m.socials('bs-socials bs-socials--foot') }}</div>{% endif %}
+</div>
+<div class="bs-footer__bottom">
+<p>© {{ year }} {{ biz.name }}{% if biz.city %} · {{ biz.city }}{% endif %}</p>
+<a class="bs-footer__up" href="#top">Нагору {{ icon('arrow') }}</a>
+</div>
+</div>
+</footer>

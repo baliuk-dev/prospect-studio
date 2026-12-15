@@ -1,0 +1,13 @@
+{% import "macros.html" as m with context %}
+<footer class="ftr ed-ftr">
+<div class="wrap">
+<p class="ed-ftr__name" aria-hidden="true">{{ biz.name }}</p>
+<div class="ed-ftr__grid">
+<div><p class="ftr__h">Адреса</p><p>{{ m.place() or '—' }}</p>{% if map_url %}<a class="link" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">Мапа {{ icon('arrow-up-right') }}</a>{% endif %}</div>
+<div><p class="ftr__h">Зв'язок</p>{{ m.phones('ftr__link') }}{% for e in biz.emails %}<a class="ftr__link" href="mailto:{{ e }}">{{ e }}</a>{% endfor %}{{ m.social_links('ed-ftr__socials', labels=True) }}</div>
+<div><p class="ftr__h">Графік</p>{% if biz.hours %}{{ m.hours_table('hours hours--compact') }}{% else %}<p>—</p>{% endif %}</div>
+{% if site.components.footer == 'detailed' and nav %}<div><p class="ftr__h">Зміст</p>{{ m.navlist('ftr__nav', numbers=True) }}</div>{% endif %}
+</div>
+<p class="ftr__copy">© {{ year }} {{ biz.name }}{% if meta.show_demo_note %} · Демонстраційна версія сайту{% endif %}</p>
+</div>
+</footer>

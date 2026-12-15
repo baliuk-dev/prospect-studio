@@ -1,0 +1,21 @@
+{% import "components/macros.html" as m with context %}
+{% set where = place_text(biz) %}
+<div class="bs-wrap bs-contacts">
+<div class="bs-contacts__text">
+{{ m.head(s, c) }}
+<dl class="bs-rows">
+<div class="bs-rows__row" data-reveal><dt>Адреса</dt><dd>{% if where %}<span class="bs-rows__big">{{ where }}</span>{% if c.show_map and map_url %}<a class="bs-link" href="{{ map_url }}" target="_blank" rel="noopener noreferrer"><span>Відкрити на мапі</span>{{ icon('arrow-up-right') }}</a>{% endif %}{% else %}{{ m.ph(s, 'address') }}{% endif %}</dd></div>
+<div class="bs-rows__row" data-reveal><dt>Телефон</dt><dd>{% if biz.phones %}<span class="bs-rows__list">{{ m.phones('bs-rows__tel') }}</span>{% else %}{{ m.ph(s, 'phone') }}{% endif %}</dd></div>
+{% if biz.emails %}<div class="bs-rows__row" data-reveal><dt>E-mail</dt><dd><span class="bs-rows__list">{% for e in biz.emails %}<a href="mailto:{{ e }}">{{ e }}</a>{% endfor %}</span></dd></div>{% endif %}
+{% if c.show_hours %}<div class="bs-rows__row" data-reveal><dt>Графік роботи</dt><dd>{% if biz.hours %}{{ m.hours() }}{% if biz.hours_source %}<small class="bs-rows__src">За даними {{ biz.hours_source }}</small>{% endif %}{% else %}{{ m.ph(s, 'hours') }}{% endif %}</dd></div>{% endif %}
+{% if c.show_socials and biz.socials %}<div class="bs-rows__row" data-reveal><dt>Соцмережі</dt><dd>{{ m.socials() }}</dd></div>{% endif %}
+</dl>
+{% if c.note %}<p class="bs-note" data-reveal="fade"{{ ed(c, 'note') }}>{{ c.note }}</p>{% endif %}
+</div>
+<div class="bs-topo" aria-hidden="true">
+<span class="bs-topo__lines"></span><span class="bs-topo__lines bs-topo__lines--b"></span>
+<span class="bs-topo__pin">{{ icon('map') }}</span>
+{% if biz.lat is not none and biz.lon is not none %}<span class="bs-topo__coords">{{ '%.4f' % biz.lat }}° N · {{ '%.4f' % biz.lon }}° E</span>{% endif %}
+{% if biz.city %}<span class="bs-topo__city">{{ biz.city }}</span>{% endif %}
+</div>
+</div>

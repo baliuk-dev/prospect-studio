@@ -1,0 +1,24 @@
+{% import "components/macros.html" as m with context %}
+{% set booking = sections|selectattr('type', 'equalto', 'booking')|first %}
+{% set many = c.members|length > 3 %}
+<div class="cp-doctors" data-carousel>
+<div class="cp-wrap cp-doctors__top">
+{{ m.head(s, c) }}
+{% if many %}<div class="cp-ctrl"><button type="button" class="cp-round" data-prev aria-label="Попередні лікарі">{{ icon('arrow-left') }}</button><button type="button" class="cp-round" data-next aria-label="Наступні лікарі">{{ icon('arrow') }}</button></div>{% endif %}
+</div>
+{% if c.members %}
+<ul class="cp-team{% if many %} cp-team--scroll{% endif %}"{% if many %} data-track tabindex="0" aria-label="{{ c.heading or s.title }}: гортайте стрілками"{% endif %}>
+{% for i in c.members %}
+<li class="cp-doc" data-reveal>
+<figure class="cp-doc__photo">{% if image(i.photo) %}{{ m.pic(i.photo, i.name, 'cp-doc__img', i, 'photo') }}{% else %}<span class="cp-doc__mono" aria-hidden="true">{{ i.name|initials }}</span>{% endif %}</figure>
+<div class="cp-doc__body">
+{% if i.role %}<p class="cp-doc__role"{{ ed(i, 'role') }}>{{ i.role }}</p>{% endif %}
+{% if i.name %}<h3 class="cp-h3 cp-doc__name"{{ ed(i, 'name') }}>{{ i.name }}</h3>{% endif %}
+{% if i.bio %}<p class="cp-doc__bio"{{ ed(i, 'bio') }}>{{ i.bio }}</p>{% endif %}
+{% if booking %}<a class="cp-link" href="#{{ booking.id }}"><span>Записатися на прийом</span>{{ icon('arrow') }}</a>{% endif %}
+</div>
+</li>
+{% endfor %}
+</ul>
+{% else %}<div class="cp-wrap">{{ m.ph(s, 'members', '', 'Додайте лікарів: імʼя, спеціалізацію й фото (зі згоди)') }}</div>{% endif %}
+</div>

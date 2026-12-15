@@ -1,0 +1,15 @@
+{% import "components/macros.html" as m with context %}
+{% set shown = [] %}{% for f in c.images %}{% if image(f.image) %}{% set _ = shown.append(f) %}{% endif %}{% endfor %}
+<div class="bs-wrap bs-look">
+{{ m.head(s, c, '', 'bs-head--split') }}
+{% if shown %}
+<ul class="bs-look__grid bs-look__grid--{{ [shown|length, 6]|min }}">
+{% for f in shown %}
+<li class="bs-look__item" data-reveal="mask">
+<figure>{{ m.pic(f.image, f.alt or f.caption, 'bs-look__img', f, 'image') }}{% if f.caption %}<figcaption{{ ed(f, 'caption') }}>{{ f.caption }}</figcaption>{% endif %}</figure>
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% if preview %}{% for f in c.images %}{% if f.image is not none and not image(f.image) %}<p class="ps-ph bs-ph"{{ ei(f, 'image') }}>Фото не знайдено: завантажте його знову</p>{% endif %}{% endfor %}{{ m.ph(s, 'images', '', 'Додайте фотографії робіт та інтер’єру (лише ваші, зі згоди клієнтів)') }}{% endif %}
+</div>

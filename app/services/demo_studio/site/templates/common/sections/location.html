@@ -1,0 +1,16 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+{% set where = place_text(biz) %}
+<div class="wrap location location--{{ s.variant }}">
+<div class="location__text">
+{{ m.head(s, c) }}
+{% if where %}<p class="location__addr rv">{{ icon('map') }}<span>{{ where }}</span></p>{% else %}{{ m.ph(s, 'address') }}{% endif %}
+{% if c.directions %}<div class="prose rv"{{ ed(c, 'directions') }}>{{ c.directions|paras }}</div>{% else %}{{ m.ph(s, 'directions') }}{% endif %}
+{% if c.show_map and map_url %}<a class="btn btn--ghost rv" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">{{ icon('route') }}<span>Прокласти маршрут</span></a>{% endif %}
+</div>
+<div class="location__media rv">
+{% if image(c.image) %}{{ m.pic(c.image, where or s.title, 'location__img', own=c, fk='image') }}{% else %}
+<div class="mapcard" aria-hidden="true"><span class="mapcard__grid"></span><span class="mapcard__pin">{{ icon('map') }}</span>{% if biz.lat is not none %}<span class="mapcard__coords">{{ '%.4f' % biz.lat }}, {{ '%.4f' % biz.lon }}</span>{% endif %}</div>
+{% endif %}
+</div>
+</div>

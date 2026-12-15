@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block topbar_actions %}
+<span class="de-history-btns" role="group" aria-label="Історія змін">
+<button type="button" class="de-icon-btn de-hist-btn" id="de-undo" disabled title="Скасувати (Ctrl+Z)" aria-label="Скасувати"></button>
+<button type="button" class="de-icon-btn de-hist-btn" id="de-redo" disabled title="Повторити (Ctrl+Shift+Z або Ctrl+Y)" aria-label="Повторити"></button>
+</span>
+<span class="de-status" id="de-status" aria-live="polite"></span>
+<button type="button" class="btn btn--primary btn--text btn--collapse" id="de-save" disabled title="Зберегти (Ctrl+S)" aria-label="Зберегти">{{ icon('check', 16) }}<span>Зберегти</span></button>
+{% endblock %}
+
+{% block content %}
+<div class="de" id="de-root" data-demo-id="{{ demo_id }}" data-ready="{{ 1 if schema_ready else 0 }}">
+  <header class="de-head">
+    <a class="lc-back" href="/demo-studio">{{ icon('arrow', 16) }}<span>Усі демо-сайти</span></a>
+    <div class="de-head__row">
+      <div class="de-head__main">
+        <h1 class="de-sr">Редактор демо-сайту</h1>
+        <label class="de-title-wrap"><span class="de-sr">Назва демо</span><input class="de-title" id="de-title" type="text" maxlength="200" disabled placeholder="Назва демо"></label>
+        <p class="de-sub small" id="de-sub"></p>
+      </div>
+      <div class="de-head__actions">
+        <button type="button" class="btn btn--ghost btn--sm btn--text" id="de-client" disabled title="Повноекранний перегляд без панелей і позначок редактора (Esc — вийти)"><span>Перегляд як клієнт</span></button>
+        <a class="btn btn--ghost btn--sm btn--text" id="de-open" href="/api/demo-studio/demos/{{ demo_id }}/preview" target="_blank" rel="noopener noreferrer" title="Збережена версія без позначок «Додайте…» — так її побачить клієнт"><span>Відкрити окремо</span></a>
+        <button type="button" class="btn btn--ghost btn--sm btn--text" id="de-export" disabled title="Статичний сайт зі збереженої версії: index.html, стилі, скрипти, фото"><span>Експортувати ZIP</span></button>
+        <button type="button" class="btn btn--ghost btn--sm btn--text" id="de-duplicate" disabled><span>Дублювати</span></button>
+        <button type="button" class="btn btn--ghost btn--sm btn--text btn--danger" id="de-delete" disabled><span>Видалити</span></button>
+      </div>
+    </div>
+  </header>
+
+  {% if not schema_ready %}
+  <p class="note note--warning" role="alert">{{ upgrade_hint }}</p>
+  {% endif %}
+  <div id="de-state" aria-live="polite"></div>
+
+  <div class="de-body" id="de-body" hidden>
+    <aside class="de-panel" aria-label="Налаштування демо">
+      <nav class="de-tabs" role="tablist" aria-label="Розділи редактора">
+        <button type="button" role="tab" class="de-tab" id="de-tab-sections" aria-controls="de-pane-sections" aria-selected="true" data-tab="sections">Секції</button>
+        <button type="button" role="tab" class="de-tab" id="de-tab-design" aria-controls="de-pane-design" aria-selected="false" data-tab="design" tabindex="-1">Дизайн</button>
+        <button type="button" role="tab" class="de-tab" id="de-tab-business" aria-controls="de-pane-business" aria-selected="false" data-tab="business" tabindex="-1">Дані бізнесу</button>
+        <button type="button" role="tab" class="de-tab" id="de-tab-photos" aria-controls="de-pane-photos" aria-selected="false" data-tab="photos" tabindex="-1">Фото</button>
+        <button type="button" role="tab" class="de-tab" id="de-tab-history" aria-controls="de-pane-history" aria-selected="false" data-tab="history" tabindex="-1">Історія</button>
+        <button type="button" role="tab" class="de-tab" id="de-tab-client" aria-controls="de-pane-client" aria-selected="false" data-tab="client" tabindex="-1">Клієнту</button>
+      </nav>
+      <section class="de-pane" role="tabpanel" id="de-pane-sections" aria-labelledby="de-tab-sections"></section>
+      <section class="de-pane" role="tabpanel" id="de-pane-design" aria-labelledby="de-tab-design" hidden></section>
+      <section class="de-pane" role="tabpanel" id="de-pane-business" aria-labelledby="de-tab-business" hidden></section>
+      <section class="de-pane" role="tabpanel" id="de-pane-photos" aria-labelledby="de-tab-photos" hidden></section>
+      <section class="de-pane" role="tabpanel" id="de-pane-history" aria-labelledby="de-tab-history" hidden></section>
+      <section class="de-pane" role="tabpanel" id="de-pane-client" aria-labelledby="de-tab-client" hidden></section>
+    </aside>
+
+    <section class="de-preview" aria-label="Попередній перегляд">
+      <div class="de-preview__bar">
+        <div class="de-devices" role="group" aria-label="Ширина екрана">
+          <button type="button" class="de-device" data-device="desktop" aria-pressed="true" title="Комп'ютер (1280 px)"><span>Комп'ютер</span></button>
+          <button type="button" class="de-device" data-device="tablet" aria-pressed="false" title="Планшет (820 px)"><span>Планшет</span></button>
+          <button type="button" class="de-device" data-device="mobile" aria-pressed="false" title="Телефон (390 px)"><span>Телефон</span></button>
+        </div>
+        <button type="button" class="de-visual" id="de-visual" aria-pressed="true" title="Клік по тексту в перегляді — редагування на місці, по фото — заміна"><span>Візуальне редагування</span></button>
+        <span class="de-preview__info small muted" id="de-preview-info"></span>
+        <button type="button" class="btn btn--ghost btn--sm btn--text" id="de-replay" title="Перезавантажити перегляд і програти анімації"><span>Програти анімації</span></button>
+        <button type="button" class="btn btn--ghost btn--sm btn--text de-focus-btn" id="de-focus" aria-pressed="false" title="Сховати бічне меню застосунку й розширити редактор (повернути — цією ж кнопкою)"><span>Режим фокусу</span></button>
+      </div>
+      <div class="de-error" id="de-error" role="alert" hidden></div>
+      <div class="de-stage" id="de-stage"></div>
+      <p class="de-preview__note small faint" id="de-preview-note">Перегляд працює в ізольованій пісочниці. Клікни текст, щоб змінити його просто на сторінці (Enter — готово, Esc — скасувати), або фото — щоб замінити. Позначки «Додайте…» видно лише тут.</p>
+    </section>
+  </div>
+</div>
+
+<script type="application/json" id="crm-meta">{{ meta_json }}</script>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/crm.css">
+<link rel="stylesheet" href="/static/css/demo-studio.css">
+<link rel="stylesheet" href="/static/css/publishing.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/demo-common.js" defer></script>
+<script src="/static/js/demo-history.js" defer></script>
+<script src="/static/js/demo-model.js" defer></script>
+<script src="/static/js/demo-publish.js" defer></script>
+<script src="/static/js/demo-editor.js" defer></script>
+{% endblock %}

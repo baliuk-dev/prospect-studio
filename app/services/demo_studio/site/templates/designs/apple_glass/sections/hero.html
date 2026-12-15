@@ -1,0 +1,22 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+{% set im = image(c.image) %}
+<div class="hero gl-hero hero--{{ s.variant }}{% if not im %} hero--noimg{% endif %}">
+<div class="gl-orbs decor" aria-hidden="true"><span></span><span></span><span></span></div>
+{% if s.variant == 'full' and im %}<div class="hero__bg">{{ m.pic(c.image, biz.name, 'hero__img', eager=True, own=c, fk='image') }}</div>{% endif %}
+<div class="wrap hero__grid">
+<div class="hero__text">
+{% if c.eyebrow %}<p class="gl-chip rv">{{ icon(template.icon) }}<span{{ ed(c, 'eyebrow') }}>{{ c.eyebrow }}</span></p>{% endif %}
+<h1 class="hero__title gl-title rv"{{ ed(c, 'title') }}>{{ c.title or biz.name }}</h1>
+{% if c.subtitle %}<p class="hero__sub rv"{{ ed(c, 'subtitle') }}>{{ c.subtitle }}</p>{% else %}{{ m.ph(s, 'subtitle', 'rv') }}{% endif %}
+{{ m.btns(c.primary, c.secondary, 'rv') }}
+{% if s.variant == 'full' and c.show_facts %}{{ m.quickfacts('qf gl-facts gl-facts--inline') }}{% endif %}
+</div>
+{% if s.variant != 'full' %}
+<div class="hero__media gl-media">
+{% if im %}<div class="gl-frame rv">{{ m.pic(c.image, biz.name, 'hero__img', eager=True, own=c, fk='image') }}</div>{% else %}{{ m.ph(s, 'image', 'rv') }}{% endif %}
+{% if c.show_facts %}{{ m.quickfacts('qf gl-facts') }}{% endif %}
+</div>
+{% elif not im %}{{ m.ph(s, 'image') }}{% endif %}
+</div>
+</div>

@@ -1,0 +1,466 @@
+{
+ "format": "ps-template/1",
+ "id": "clinic-pure",
+ "version": "1.0.0",
+ "status": "released",
+ "title": {
+  "uk": "Clinic Pure",
+  "en": "Clinic Pure"
+ },
+ "tagline": {
+  "uk": "Світла редакційна естетика сучасної приватної клініки: повітря, точна типографіка, спокійний рух",
+  "en": "The light editorial look of a modern private clinic: air, precise typography, calm motion"
+ },
+ "description": {
+  "uk": "Сайт приватної клініки в редакційній манері: великий заголовок і арка з фото на першому екрані, картка запису на консультацію, переваги як bento-сітка, напрями лікування як інтерактивний каталог, профілі лікарів у стрічці, обладнання на контрастному тлі, етапи візиту з лінією, що прокреслюється під час прокрутки, відгуки-слайдер, FAQ, панель запису й контакти. Шрифти Onest і Golos Text, чотири палітри (три світлі й нічна), делікатні анімації без 3D.",
+  "en": "A private clinic site in an editorial manner: a large headline and an arched photo on the first screen, a consultation booking card, advantages as a bento grid, treatment areas as an interactive catalogue, doctor profiles in a strip, equipment on a contrasting band, visit steps with a line drawn by the scroll, a review slider, FAQ, a booking panel and contacts. Onest and Golos Text fonts, four palettes (three light and a night one), gentle motion without 3D."
+ },
+ "categories": [
+  "medical_center",
+  "dentistry"
+ ],
+ "tags": [
+  "light",
+  "editorial",
+  "premium",
+  "medical",
+  "minimal",
+  "sans"
+ ],
+ "compat": {
+  "library_format": 1,
+  "spec": 2
+ },
+ "dependencies": [
+  {
+   "kind": "engine",
+   "id": "core",
+   "version": "1.0.0"
+  },
+  {
+   "kind": "font",
+   "id": "onest",
+   "version": "5.3.1"
+  },
+  {
+   "kind": "font",
+   "id": "golos-text",
+   "version": "5.3.0"
+  }
+ ],
+ "sections": [
+  {
+   "slot": "hero",
+   "type": "hero",
+   "variant": "clinic",
+   "template": "sections/hero.html",
+   "required": true,
+   "text_limits": {
+    "title": 110,
+    "eyebrow": 60
+   }
+  },
+  {
+   "slot": "care",
+   "type": "advantages",
+   "variant": "bento",
+   "template": "sections/care.html",
+   "max_items": 9,
+   "title": {
+    "uk": "Переваги",
+    "en": "Advantages"
+   }
+  },
+  {
+   "slot": "services",
+   "type": "services",
+   "variant": "directions",
+   "template": "sections/services.html",
+   "max_items": 16,
+   "title": {
+    "uk": "Напрями",
+    "en": "Treatment areas"
+   }
+  },
+  {
+   "slot": "doctors",
+   "type": "team",
+   "variant": "profiles",
+   "template": "sections/doctors.html",
+   "max_items": 16,
+   "title": {
+    "uk": "Лікарі",
+    "en": "Doctors"
+   }
+  },
+  {
+   "slot": "technology",
+   "type": "services",
+   "variant": "technology",
+   "template": "sections/technology.html",
+   "max_items": 8,
+   "title": {
+    "uk": "Технології",
+    "en": "Technology"
+   }
+  },
+  {
+   "slot": "journey",
+   "type": "advantages",
+   "variant": "steps",
+   "template": "sections/journey.html",
+   "max_items": 6,
+   "title": {
+    "uk": "Етапи візиту",
+    "en": "Your visit"
+   }
+  },
+  {
+   "slot": "consult",
+   "type": "cta",
+   "variant": "band",
+   "template": "sections/consult.html",
+   "title": {
+    "uk": "Консультація",
+    "en": "Consultation"
+   }
+  },
+  {
+   "slot": "reviews",
+   "type": "testimonials",
+   "variant": "slider",
+   "template": "sections/reviews.html",
+   "max_items": 12,
+   "title": {
+    "uk": "Відгуки",
+    "en": "Reviews"
+   }
+  },
+  {
+   "slot": "faq",
+   "type": "faq",
+   "variant": "accordion",
+   "template": "sections/faq.html",
+   "max_items": 20,
+   "title": {
+    "uk": "Питання",
+    "en": "FAQ"
+   }
+  },
+  {
+   "slot": "appointment",
+   "type": "booking",
+   "variant": "consultation",
+   "template": "sections/appointment.html",
+   "required": true,
+   "title": {
+    "uk": "Запис",
+    "en": "Appointment"
+   }
+  },
+  {
+   "slot": "contacts",
+   "type": "contact",
+   "variant": "clinic",
+   "template": "sections/contacts.html",
+   "required": true,
+   "title": {
+    "uk": "Контакти",
+    "en": "Contacts"
+   }
+  }
+ ],
+ "optional_sections": [
+  {
+   "slot": "about",
+   "type": "about",
+   "variant": "story",
+   "template": "sections/about.html",
+   "title": {
+    "uk": "Про клініку",
+    "en": "About"
+   }
+  },
+  {
+   "slot": "interior",
+   "type": "gallery",
+   "variant": "mosaic",
+   "template": "sections/interior.html",
+   "max_items": 18,
+   "title": {
+    "uk": "Простір",
+    "en": "The clinic"
+   }
+  },
+  {
+   "slot": "route",
+   "type": "location",
+   "variant": "route",
+   "template": "sections/route.html",
+   "title": {
+    "uk": "Як дістатися",
+    "en": "Getting here"
+   }
+  }
+ ],
+ "styles": [
+  "styles/clinic.css"
+ ],
+ "scripts": [
+  "scripts/clinic.js"
+ ],
+ "palettes": {
+  "pure": {
+   "label": {
+    "uk": "Чистий блакитний",
+    "en": "Pure blue"
+   },
+   "mood": "light",
+   "colors": {
+    "background": "#ffffff",
+    "surface": "#f1f6fb",
+    "text": "#0e1b2a",
+    "muted": "#566475",
+    "accent": "#2f6bd8",
+    "accent_2": "#9fd3e6",
+    "line": "#e1e8f0"
+   }
+  },
+  "mint": {
+   "label": {
+    "uk": "М'ята",
+    "en": "Mint"
+   },
+   "mood": "light",
+   "colors": {
+    "background": "#fbfefd",
+    "surface": "#eaf5f1",
+    "text": "#0f2420",
+    "muted": "#506862",
+    "accent": "#1c7c66",
+    "accent_2": "#a9dccb",
+    "line": "#d9e9e3"
+   }
+  },
+  "pearl": {
+   "label": {
+    "uk": "Перлина",
+    "en": "Pearl"
+   },
+   "mood": "light",
+   "colors": {
+    "background": "#fffcfa",
+    "surface": "#f7efea",
+    "text": "#2a1d19",
+    "muted": "#72625b",
+    "accent": "#a4584a",
+    "accent_2": "#f0cfc2",
+    "line": "#eee3dc"
+   }
+  },
+  "nocturne": {
+   "label": {
+    "uk": "Нічний прийом",
+    "en": "Night shift"
+   },
+   "mood": "dark",
+   "colors": {
+    "background": "#0b1520",
+    "surface": "#122130",
+    "text": "#e6eef6",
+    "muted": "#95a7b9",
+    "accent": "#79aef5",
+    "accent_2": "#2b5d8a",
+    "line": "#20344a"
+   }
+  }
+ },
+ "default_palette": "pure",
+ "typography": {
+  "heading": {
+   "font": "onest",
+   "weights": [
+    300,
+    400,
+    500,
+    600
+   ]
+  },
+  "body": {
+   "font": "golos-text",
+   "weights": [
+    400,
+    500,
+    600
+   ]
+  },
+  "scale": {
+   "h1": "clamp(2.5rem, 5.4vw, 5.25rem)",
+   "h2": "clamp(2rem, 3.6vw, 3.3rem)",
+   "h3": "clamp(1.15rem, 1.5vw, 1.4rem)",
+   "body": "1.0625rem"
+  }
+ },
+ "motion": {
+  "preset": "clinical",
+  "intensities": [
+   "subtle",
+   "normal",
+   "expressive"
+  ],
+  "default_intensity": "subtle",
+  "scroll_driven": true,
+  "fallback": "js",
+  "files": [
+   "animations/clinic-motion.css"
+  ]
+ },
+ "art": [
+  "aura",
+  "arch_frame",
+  "hairlines",
+  "rings"
+ ],
+ "licenses": [
+  {
+   "paths": [
+    "sections/hero.html",
+    "sections/care.html",
+    "sections/services.html",
+    "sections/doctors.html",
+    "sections/technology.html",
+    "sections/journey.html",
+    "sections/consult.html",
+    "sections/reviews.html",
+    "sections/faq.html",
+    "sections/appointment.html",
+    "sections/contacts.html",
+    "sections/about.html",
+    "sections/interior.html",
+    "sections/route.html",
+    "components/header.html",
+    "components/footer.html",
+    "components/callbar.html",
+    "components/macros.html",
+    "styles/clinic.css",
+    "animations/clinic-motion.css",
+    "scripts/clinic.js"
+   ],
+   "license": "own",
+   "text": "licenses/NOTICE.txt",
+   "author": "PROSPECT STUDIO"
+  }
+ ],
+ "files": {
+  "animations/clinic-motion.css": {
+   "sha256": "0fa7e9b33c4ac25bf68158b936495cd5ca70a51cfeb54c1df24c6bbad208e941",
+   "size": 5743,
+   "role": "render"
+  },
+  "components/callbar.html": {
+   "sha256": "c6178768764da62eaa71a2920947cdf26138cf5daebb5fdbb3bd51b82878664b",
+   "size": 384,
+   "role": "render"
+  },
+  "components/footer.html": {
+   "sha256": "1693021a8a4308293681f688833e6255df34d96cd5e658c22c85c409223010ca",
+   "size": 1439,
+   "role": "render"
+  },
+  "components/header.html": {
+   "sha256": "1ba8c78fd598be268e10b5b3efc52cfab0cb66b66e6af34466aa6b0ae9907717",
+   "size": 1172,
+   "role": "render"
+  },
+  "components/macros.html": {
+   "sha256": "72b53561d3d49306ff68911e47c4292c0ba1e7b77790bca681d9781f612858d3",
+   "size": 3020,
+   "role": "render"
+  },
+  "licenses/NOTICE.txt": {
+   "sha256": "28e6c2a61855483d1a4f56f3e5d0b7f4b77184a7b365588cbea7e7335ce019df",
+   "size": 606,
+   "role": "license"
+  },
+  "scripts/clinic.js": {
+   "sha256": "69fe93c949b38e8f220820b81ec7f7e65fc84229160279f3b9127cf49d36a238",
+   "size": 4319,
+   "role": "render"
+  },
+  "sections/about.html": {
+   "sha256": "a583fabe2a95830b22cbc773360d961fd2181c121b03abbbf94305dd7d203244",
+   "size": 880,
+   "role": "render"
+  },
+  "sections/appointment.html": {
+   "sha256": "2efa3ed11df72db176f38120fd270994068565c0493599a963455340d5e6fd45",
+   "size": 1222,
+   "role": "render"
+  },
+  "sections/care.html": {
+   "sha256": "775456403faca88d2e032a7629b9d88d33c40a59726b58d1ceee5fe464c5050f",
+   "size": 792,
+   "role": "render"
+  },
+  "sections/consult.html": {
+   "sha256": "9df3d3ecc35d777a4329bfda21e6dd172b85b2432240d50632d36e286084ef92",
+   "size": 646,
+   "role": "render"
+  },
+  "sections/contacts.html": {
+   "sha256": "e6da6c1e57bb2924e92565d6f9407c5478f70c9b608a775fe77247093622d1a5",
+   "size": 2222,
+   "role": "render"
+  },
+  "sections/doctors.html": {
+   "sha256": "c69178e2c201a709245df1a3933aa471203adb74beb03c4c0385665cb4981e40",
+   "size": 1699,
+   "role": "render"
+  },
+  "sections/faq.html": {
+   "sha256": "41f88da7afbce4f3da4e3868340d1f6b8b8d34657a156b7e5fec2da6614a8259",
+   "size": 922,
+   "role": "render"
+  },
+  "sections/hero.html": {
+   "sha256": "68f8e61ae13296947ff5f8f99f5c4d2416bb1b2d6b7f9d2f5858db4662ef0b6d",
+   "size": 2270,
+   "role": "render"
+  },
+  "sections/interior.html": {
+   "sha256": "e9c43105043f668d2d745d6e4b897f67ee4af4e76f6978bab924370038ace48d",
+   "size": 857,
+   "role": "render"
+  },
+  "sections/journey.html": {
+   "sha256": "9cf4037953dfde6c083884b5e9e56b9e3b20f5dfb3b05eb8b5f1777324c4ec09",
+   "size": 909,
+   "role": "render"
+  },
+  "sections/reviews.html": {
+   "sha256": "14bc84ef735d0023a3aca8b156a1046c2150eb7fd5f8bb5974b6a8037bbba58c",
+   "size": 1407,
+   "role": "render"
+  },
+  "sections/route.html": {
+   "sha256": "e3412f8ada07312b7ad7cd5fff9025c77d7c078fc11f55b02e4df52ee7339146",
+   "size": 1138,
+   "role": "render"
+  },
+  "sections/services.html": {
+   "sha256": "99c235eeab512de8545d1649b5cd7ae1f6706805261bc7ed7d6a385d7e54835a",
+   "size": 1839,
+   "role": "render"
+  },
+  "sections/technology.html": {
+   "sha256": "2b27c53b6a6c6ae20071b6937457c2be8f1d7b70b263401e860c6fc655bef345",
+   "size": 999,
+   "role": "render"
+  },
+  "styles/clinic.css": {
+   "sha256": "d2f3c3031cf7b6b3e3af6ce2bf2b1b10b4c25a83c1ea89b102c24e032d1cc271",
+   "size": 45298,
+   "role": "render"
+  }
+ }
+}

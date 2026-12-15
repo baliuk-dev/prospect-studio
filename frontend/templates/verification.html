@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Перевірка, чи справді в бізнесу немає власного сайту, і збір його публічних контактів. Кожна перевірка зберігається разом із доказами. Контакти беруться з даних джерела (OpenStreetMap), а з сайту бізнесу лише тоді, коли сайт підтверджено. Сторінки соцмереж не завантажуються.</p>
+</section>
+
+<div class="vf-work" id="vf-work">
+<article class="card vf-list-card" id="vf-list-card" data-reveal>
+  <div class="lf-head">
+    <h2 class="card__title">Бізнеси</h2>
+    <span class="muted small" id="vf-count"></span>
+    <button type="button" class="btn btn--ghost btn--sm btn--text vf-review-toggle" id="vf-review" aria-pressed="false" title="Список і картка поруч; рішення кнопками або клавішами 1 / 2 / →">{{ icon('check', 16) }}<span>Швидкий перегляд</span></button>
+  </div>
+  <div class="vf-filters">
+    <label class="field"><span>Статус сайту</span>
+      <select id="vf-status">
+        <option value="">Усі</option>
+        <option value="UNDETERMINED">Без рішення (не перевірено або невизначено)</option>
+        <option value="UNCHECKED">Не перевірено</option>
+        <option value="WEBSITE_FOUND">Сайт знайдено</option>
+        <option value="WEBSITE_NOT_FOUND">Сайт не знайдено</option>
+        <option value="MANUAL_CONFIRMED_NO_WEBSITE">Без сайту (підтверджено вручну)</option>
+        <option value="UNCERTAIN">Невизначено</option>
+        <option value="WEBSITE_BROKEN">Сайт не працює</option>
+      </select>
+    </label>
+    <label class="field"><span>Назва</span>
+      <input type="search" id="vf-q" placeholder="Пошук за назвою" autocomplete="off" maxlength="100">
+    </label>
+    <label class="field"><span>Місто</span>
+      <select id="vf-city"><option value="">Усі міста</option></select>
+    </label>
+    <label class="field"><span>Категорія</span>
+      <select id="vf-category"><option value="">Усі категорії</option></select>
+    </label>
+    <div class="chips" id="vf-job-filter"></div>
+  </div>
+
+  <div class="vf-bar">
+    <label class="check small vf-page-all"><input type="checkbox" id="vf-page-all"><span>Усі на сторінці</span></label>
+    <span class="small" id="vf-selected">Вибрано: 0</span>
+    <button type="button" class="btn btn--ghost btn--sm btn--text" id="vf-select-all"><span>Вибрати всі за фільтром</span></button>
+    <button type="button" class="btn btn--ghost btn--sm btn--text" id="vf-clear" disabled><span>Зняти вибір</span></button>
+    <label class="check small"><input type="checkbox" id="vf-recheck"><span>Перевірити повторно вже перевірені</span></label>
+    <label class="check small"><input type="checkbox" id="vf-contacts" checked><span>Збирати контакти</span></label>
+    <button type="button" class="btn btn--primary btn--sm btn--text" id="vf-start" disabled>{{ icon('shield', 16) }}<span>Перевірити вибрані</span></button>
+  </div>
+
+  <div class="vf-grid-wrap" id="vf-table-wrap">
+    <div class="vf-grid" id="vf-rows" role="list" aria-label="Бізнеси: натисни картку, щоб розгорнути"><p class="vf-empty muted">Завантаження…</p></div>
+  </div>
+  <div class="form__actions">
+    <button type="button" class="btn btn--ghost btn--sm btn--text" id="vf-prev" disabled><span>Назад</span></button>
+    <button type="button" class="btn btn--ghost btn--sm btn--text" id="vf-next" disabled><span>Далі</span></button>
+  </div>
+  <p class="muted small vf-list-hint">Картка розгортається на місці: <kbd>Enter</kbd> відкриває, <kbd>Esc</kbd> згортає. Без прапорця «Перевірити повторно» бізнеси з уже відомим статусом не перевіряються ще раз, але контакти для них збираються. Статус «без сайту, підтверджено вручну» автоматична перевірка ніколи не змінює.</p>
+</article>
+
+<article class="card vf-detail" id="vf-detail" aria-label="Подробиці бізнесу" tabindex="-1" hidden>
+  <div class="lf-head">
+    <h2 class="card__title" id="vf-d-title">Бізнес</h2>
+    <button type="button" class="btn btn--ghost btn--sm btn--text" id="vf-d-close"><span>Закрити</span></button>
+  </div>
+  <div class="vf-quick" id="vf-quick" aria-label="Швидке рішення" hidden>
+    <div class="vf-quick__row">
+      <a class="btn btn--ghost btn--sm btn--text" id="vf-q-google" href="#" target="_blank" rel="noopener noreferrer nofollow">{{ icon('search', 16) }}<span>Google</span></a>
+      <a class="btn btn--ghost btn--sm btn--text" id="vf-q-maps" href="#" target="_blank" rel="noopener noreferrer nofollow"><span>Google Maps</span></a>
+      <button type="button" class="btn btn--primary btn--sm btn--text" id="vf-q-no" aria-keyshortcuts="1"><kbd>1</kbd><span>Власного сайту немає</span></button>
+      <button type="button" class="btn btn--ghost btn--sm btn--text" id="vf-q-yes" aria-keyshortcuts="2"><kbd>2</kbd><span>Сайт є</span></button>
+      <button type="button" class="btn btn--ghost btn--sm btn--text" id="vf-q-next" aria-keyshortcuts="ArrowRight"><kbd>→</kbd><span>Наступний невизначений</span></button>
+    </div>
+    <form class="vf-quick__url" id="vf-q-url-form" novalidate hidden>
+      <label class="field"><span>Адреса власного сайту</span><input type="text" id="vf-q-url" maxlength="1000" placeholder="https://kava.com.ua" autocomplete="off" inputmode="url"></label>
+      <button type="submit" class="btn btn--primary btn--sm btn--text"><span>Зберегти (Enter)</span></button>
+      <button type="button" class="btn btn--ghost btn--sm btn--text" id="vf-q-url-cancel"><span>Скасувати (Esc)</span></button>
+    </form>
+    <div class="vf-quick__foot">
+      <label class="check small"><input type="checkbox" id="vf-q-auto" checked><span>Після рішення — до наступного</span></label>
+      <span class="small" id="vf-q-left" aria-live="polite"></span>
+      <span class="muted small">Клавіші: <kbd>1</kbd> сайту немає · <kbd>2</kbd> сайт є · <kbd>→</kbd> наступний · <kbd>Esc</kbd> скасувати. Нічого не шукається й не зберігається без твоєї дії.</span>
+    </div>
+  </div>
+  <div class="vf-d-meta" id="vf-d-meta"></div>
+  <section class="vf-data" id="vf-d-data" aria-labelledby="vf-d-data-title">
+    <h3 class="vf-data__title" id="vf-d-data-title">Дані бізнесу</h3>
+    <div class="vf-data__body" id="vf-d-data-body"><p class="muted small">Завантаження…</p></div>
+  </section>
+  <div class="form__actions vf-d-actions">
+    <button type="button" class="btn btn--primary btn--sm btn--text" id="vf-d-check">{{ icon('refresh', 16) }}<span>Перевірити зараз</span></button>
+    <button type="button" class="btn btn--ghost btn--sm btn--text" id="vf-d-collect"><span>Зібрати контакти</span></button>
+    <span class="muted small" id="vf-d-hint"></span>
+  </div>
+  <div class="vf-d-result" id="vf-d-result" hidden></div>
+
+  <div class="grid grid--two vf-d-grid">
+    <section>
+      <h3 class="lf-sub">Контакти</h3>
+      <div id="vf-d-contacts"></div>
+    </section>
+    <section class="vf-manual" aria-labelledby="vf-manual-title">
+      <header class="vf-manual__head">
+        <h3 class="vf-manual__title" id="vf-manual-title">Ручне рішення</h3>
+        <p class="vf-manual__lead">Рішення людини: автоматичні перевірки його не змінюють. Зберігається окремо від результатів перевірок.</p>
+        <p class="vf-manual__state" id="vf-d-manual-state" hidden></p>
+      </header>
+      <form class="vf-manual__form" id="vf-d-manual">
+        <fieldset class="vf-choices">
+          <legend class="sr-only">Рішення</legend>
+          <label class="vf-choice vf-choice--no">
+            <input type="radio" name="decision" value="NO_WEBSITE" checked>
+            <span class="vf-choice__mark" aria-hidden="true"></span>
+            <span class="vf-choice__text"><strong>Власного сайту немає</strong><small>Бізнес без власного сайту: можна пропонувати демо.</small></span>
+          </label>
+          <label class="vf-choice vf-choice--yes">
+            <input type="radio" name="decision" value="HAS_WEBSITE">
+            <span class="vf-choice__mark" aria-hidden="true"></span>
+            <span class="vf-choice__text"><strong>Сайт є</strong><small>Власний сайт існує: вкажи його адресу.</small></span>
+          </label>
+        </fieldset>
+        <label class="field vf-manual__field" id="vf-d-url-field" hidden><span>Адреса сайту</span><input type="text" name="url" maxlength="1000" placeholder="https://example.com.ua" autocomplete="off"></label>
+        <label class="field vf-manual__field"><span>Нотатка <em>необов'язково</em></span><input type="text" name="note" maxlength="2000" placeholder="Напр.: перевірено в Google і на Maps" autocomplete="off"></label>
+        <div class="vf-manual__actions">
+          <button type="submit" class="btn btn--primary btn--text vf-manual__save"><span>Зберегти рішення</span></button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <section class="vf-history" aria-labelledby="vf-history-title">
+    <h3 class="vf-history__title" id="vf-history-title">Історія перевірок <span class="vf-history__hint">нові — зверху</span></h3>
+    <div class="vf-checks" id="vf-d-checks"></div>
+  </section>
+</article>
+</div>
+
+<article class="card" data-reveal>
+  <div class="lf-head">
+    <h2 class="card__title">Завдання перевірки</h2>
+    <button type="button" class="btn btn--ghost btn--sm btn--text" id="vf-refresh">{{ icon('refresh', 16) }}<span>Оновити</span></button>
+  </div>
+  <div class="lf-jobs" id="vf-jobs"><p class="muted">Завантаження…</p></div>
+  <div id="vf-log-wrap" hidden>
+    <h3 class="lf-sub" id="vf-log-title">Журнал завдання</h3>
+    <ol class="lf-log" id="vf-log"></ol>
+  </div>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/verification.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/verification.js" defer></script>
+{% endblock %}

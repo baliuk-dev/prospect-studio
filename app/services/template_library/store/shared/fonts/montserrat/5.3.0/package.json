@@ -1,0 +1,63 @@
+{
+ "format": "ps-shared/1",
+ "kind": "font",
+ "id": "montserrat",
+ "version": "5.3.0",
+ "status": "released",
+ "title": "Montserrat Variable 5.3.0",
+ "license": "OFL-1.1",
+ "license_file": "licenses/OFL.txt",
+ "source": "npm:@fontsource-variable/montserrat@5.3.0 sha512-7PaZoxaxrWLAyrhO46v65An9LhUhfkTExWLhfbywYZCnZEgg/W1rEHnlNmZKjNZ3nJTVYyicqxlJt10z/26yTA==",
+ "font": {
+  "family": "Montserrat Variable",
+  "subsets": [
+   "latin",
+   "cyrillic",
+   "cyrillic-ext"
+  ],
+  "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№",
+  "verified_by": "scripts/library/build.mjs (cmap WOFF2), 2026-11-10",
+  "faces": [
+   {
+    "file": "files/montserrat-latin-wght-normal.woff2",
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+   },
+   {
+    "file": "files/montserrat-cyrillic-wght-normal.woff2",
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+   },
+   {
+    "file": "files/montserrat-cyrillic-ext-wght-normal.woff2",
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+   }
+  ]
+ },
+ "files": {
+  "files/montserrat-cyrillic-ext-wght-normal.woff2": {
+   "sha256": "0f7f5f2fbb4eae126790fe6f01659ab3ee0806e8038a941908e893020569f51a",
+   "size": 26368,
+   "role": "render"
+  },
+  "files/montserrat-cyrillic-wght-normal.woff2": {
+   "sha256": "a187b077090fe8ae3fd2d7496aabbeae604819c718a282e0afc92df72b450766",
+   "size": 23828,
+   "role": "render"
+  },
+  "files/montserrat-latin-wght-normal.woff2": {
+   "sha256": "06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879",
+   "size": 37956,
+   "role": "render"
+  },
+  "licenses/OFL.txt": {
+   "sha256": "f429f739351287574c0c3175a9222bb3e49c7cad3f568a04f2c08d74c107724e",
+   "size": 4509,
+   "role": "license"
+  }
+ }
+}

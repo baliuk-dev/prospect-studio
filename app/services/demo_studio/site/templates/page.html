@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uk" class="{{ html_classes }}" data-mode="{{ mode }}" data-design="{{ design.key }}" data-intensity="{{ site.animation.intensity }}"{% if settle %} data-settle="1"{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{% if inline %}
+<meta http-equiv="Content-Security-Policy" content="{{ csp_meta }}">
+<meta name="robots" content="noindex, nofollow">
+{% endif %}
+<meta name="referrer" content="no-referrer">
+<title>{{ meta.title or biz.name }}</title>
+{% if meta.description %}<meta name="description" content="{{ meta.description }}">{% endif %}
+<meta name="theme-color" content="{{ site.theme.colors.background }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ meta.title or biz.name }}">
+{% if meta.description %}<meta property="og:description" content="{{ meta.description }}">{% endif %}
+<meta name="generator" content="{{ meta.generator or 'Prospect Studio' }}">
+{% if inline %}<style>{{ css }}</style>
+{% else %}<link rel="stylesheet" href="assets/css/style.css">
+{% endif %}
+<script type="application/ld+json">{{ jsonld }}</script>
+</head>
+<body id="top" class="d-{{ design.key }} t-{{ site.category }}">
+<a class="skip" href="#main">Перейти до змісту</a>
+{% if meta.show_demo_note %}<div class="demo-note" role="note">Демонстраційна версія сайту «{{ biz.name }}»</div>{% endif %}
+{% include part_templates(design.key, "header") %}
+<main id="main">
+{% for s in sections %}
+<section id="{{ s.id }}" class="{{ section_class(s) }}" data-ps-section="{{ s.id }}" {{ anim(s) }} aria-label="{{ s.title }}"{% if editable %} data-ps-type="{{ s.type }}" data-ps-label="{{ section_label(s) }}: {{ s.title }}"{% endif %}>
+{% include section_templates(design.key, s.type) %}
+</section>
+{% endfor %}
+</main>
+{% include part_templates(design.key, "footer") %}
+{% include "common/callbar.html" %}
+{% if inline %}
+{% for script in scripts %}
+<script>{{ script }}</script>
+{% endfor %}
+{% else %}
+<script src="assets/js/main.js"></script>
+{% endif %}
+</body>
+</html>

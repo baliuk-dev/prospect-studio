@@ -1,0 +1,11 @@
+{% import "macros.html" as m with context %}
+<header class="hdr pd-hdr" data-header>
+<div class="wrap pd-hdr__top">
+<p class="pd-hdr__meta">{% if biz.phones %}<a href="tel:{{ biz.phones[0] }}">{{ biz.phones[0]|phone }}</a>{% elif biz.city %}{{ biz.city }}{% endif %}</p>
+<a class="brand pd-brand" href="#top">{{ biz.name }}</a>
+<div class="hdr__end">{{ m.header_btn('btn--ghost btn--sm') }}{{ m.burger() }}</div>
+</div>
+<nav class="nav pd-nav" id="site-nav" aria-label="Розділи сайту">
+<div class="wrap pd-nav__in">{{ m.navlist() }}{{ m.header_btn('btn--primary nav__cta') }}</div>
+</nav>
+</header>

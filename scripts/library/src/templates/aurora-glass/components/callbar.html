@@ -1,0 +1,5 @@
+{% set contact = sections|selectattr('type', 'equalto', 'booking')|first %}
+<div class="tpl-callbar ag-callbar">
+<a class="ag-callbar__call" href="tel:{{ biz.phones[0] }}">{{ icon('phone') }}<span>Зателефонувати</span></a>
+{% if contact %}<a class="ag-callbar__book" href="#{{ contact.id }}">{{ icon('chat') }}<span>Зв’язатися</span></a>{% endif %}
+</div>

@@ -1,0 +1,7 @@
+{% if site.responsive.call_bar and biz.phones %}
+<nav class="callbar" aria-label="Швидкий зв'язок">
+<a class="callbar__btn callbar__btn--main" href="tel:{{ biz.phones[0] }}">{{ icon('phone') }}<span>Зателефонувати</span></a>
+{% if biz.socials %}{% set so = biz.socials[0] %}<a class="callbar__btn" href="{{ so.url }}" target="_blank" rel="noopener noreferrer">{{ icon(so.platform if so.platform in platform_icons else 'chat') }}<span>{{ platform_labels[so.platform] }}</span></a>
+{% elif map_url %}<a class="callbar__btn" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">{{ icon('route') }}<span>Маршрут</span></a>{% endif %}
+</nav>
+{% endif %}

@@ -1,0 +1,28 @@
+{% import "components/macros.html" as m with context %}
+{% set poster = lib_image('images/projector-poster.webp') %}
+{% set where = place_text(biz) %}
+{% set has_photo = image(c.image) %}
+<div class="nc-hero{% if has_photo or preview %} nc-hero--still{% endif %}">
+<div class="nc-hero__stage" data-scene-stage aria-hidden="true">
+{% if poster %}<img class="nc-hero__poster" src="{{ poster }}" alt="" width="1600" height="900" decoding="async">{% endif %}
+</div>
+<span class="nc-letterbox nc-letterbox--top" aria-hidden="true"></span>
+<span class="nc-letterbox nc-letterbox--bottom" aria-hidden="true"></span>
+<div class="nc-viewfinder" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="nc-tc" data-timecode>00:00:00:00</span><span class="nc-rec">Показ</span></div>
+<div class="nc-hero__copy">
+<p class="nc-hero__eyebrow"><span class="nc-hero__seance">Сеанс № 1</span>{% if c.eyebrow %}<span{{ ed(c, 'eyebrow') }}>{{ c.eyebrow }}</span>{% endif %}</p>
+<h1 class="nc-hero__title"{{ ed(c, 'title') }}>{{ c.title or biz.name }}</h1>
+{% if c.subtitle %}<div class="nc-hero__sub"{{ ed(c, 'subtitle') }}>{{ c.subtitle|paras }}</div>{% else %}{{ m.ph(s, 'subtitle') }}{% endif %}
+{% set a = action(c.primary) %}{% set b = action(c.secondary) %}
+{% if a or b %}<div class="nc-actions">{{ m.btn(c.primary, 'nc-btn--light') }}{{ m.btn(c.secondary, 'nc-btn--line') }}</div>{% endif %}
+</div>
+{% if has_photo or preview %}<figure class="nc-still" data-parallax="slow"><span class="nc-still__perf" aria-hidden="true"></span>{{ m.pic(c.image, c.title or biz.name, 'nc-still__img', c, 'image', s, eager=True) }}<span class="nc-still__perf" aria-hidden="true"></span></figure>{% endif %}
+{% if c.show_facts and (where or biz.phones or biz.hours) %}
+<ul class="nc-stub" aria-label="Коротко про заклад">
+{% if where %}<li><small>Місце</small><span>{{ where }}</span></li>{% endif %}
+{% if biz.phones %}<li><small>Телефон</small><a href="tel:{{ biz.phones[0] }}">{{ biz.phones[0]|phone }}</a></li>{% endif %}
+{% if biz.hours %}<li><small>Сеанси</small><span>{% if biz.hours[0].days %}{{ biz.hours[0].days }} · {% endif %}{{ biz.hours[0].time }}</span></li>{% endif %}
+</ul>
+{% endif %}
+<span class="nc-cue" aria-hidden="true"><span></span></span>
+</div>

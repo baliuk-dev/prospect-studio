@@ -1,0 +1,6 @@
+noir-cinema 1.0.1 — шаблон PROSPECT STUDIO (1.0.0 + непрозора шапка на телефоні після прокручування).
+Розмітка, стилі, скрипти й анімації — власна робота PROSPECT STUDIO.
+images/projector-poster.webp — процедурна графіка (scripts/library/make_art.py, seed 1895):
+жодних фотографій чи сторонніх зображень.
+Шрифти Cormorant і Commissioner (SIL OFL 1.1) та Three.js (MIT) — окремі пакети бібліотеки
+з власними ліцензіями.

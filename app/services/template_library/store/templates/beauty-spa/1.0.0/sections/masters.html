@@ -1,0 +1,24 @@
+{% import "components/macros.html" as m with context %}
+{% set booking = sections|selectattr('type', 'equalto', 'booking')|first %}
+{% set many = c.members|length > 3 %}
+<div class="bs-masters" data-carousel>
+<div class="bs-wrap bs-masters__top">
+{{ m.head(s, c) }}
+{% if many %}<div class="bs-ctrl"><button type="button" class="bs-round" data-prev aria-label="Попередні майстри">{{ icon('arrow-left') }}</button><button type="button" class="bs-round" data-next aria-label="Наступні майстри">{{ icon('arrow') }}</button></div>{% endif %}
+</div>
+{% if c.members %}
+<ul class="bs-team bs-team--n{{ [c.members|length, 4]|min }}{% if many %} bs-team--scroll{% endif %}"{% if many %} data-track tabindex="0" aria-label="{{ c.heading or s.title }}: гортайте стрілками"{% endif %}>
+{% for i in c.members %}
+<li class="bs-master" data-reveal>
+<figure class="bs-master__photo">{% if image(i.photo) %}{{ m.pic(i.photo, i.name, 'bs-master__img', i, 'photo') }}{% else %}<span class="bs-master__mono" aria-hidden="true">{{ i.name|initials }}</span>{% endif %}</figure>
+<div class="bs-master__body">
+{% if i.role %}<p class="bs-master__role"{{ ed(i, 'role') }}>{{ i.role }}</p>{% endif %}
+{% if i.name %}<h3 class="bs-master__name"{{ ed(i, 'name') }}>{{ i.name }}</h3>{% endif %}
+{% if i.bio %}<p class="bs-master__bio"{{ ed(i, 'bio') }}>{{ i.bio }}</p>{% endif %}
+{% if booking %}<a class="bs-link" href="#{{ booking.id }}"><span>Записатися до майстра</span>{{ icon('arrow') }}</a>{% endif %}
+</div>
+</li>
+{% endfor %}
+</ul>
+{% else %}<div class="bs-wrap">{{ m.ph(s, 'members', '', 'Додайте майстрів: імʼя, спеціалізацію й фото (зі згоди)') }}</div>{% endif %}
+</div>

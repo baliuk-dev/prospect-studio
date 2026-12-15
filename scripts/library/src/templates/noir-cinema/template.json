@@ -1,0 +1,74 @@
+{
+ "format": "ps-template/1",
+ "id": "noir-cinema",
+ "version": "1.0.2",
+ "status": "released",
+ "title": {"uk": "Noir Cinema", "en": "Noir Cinema"},
+ "tagline": {"uk": "Вечір як прем'єра: темний кінематографічний сайт для ресторану чи кафе",
+             "en": "An evening like a premiere: a dark cinematic site for a restaurant or cafe"},
+ "description": {"uk": "Сайт-фільм: промінь кінопроєктора з пилом у світлі на першому екрані, кадрування letterbox, сцени з римськими номерами, меню як програма сеансу, галерея-кіноплівка, відгуки як цитати критиків, бронювання у вигляді квитка та контакти як фінальні титри. Шрифти Cormorant і Commissioner, чотири палітри, анімації від прокрутки.",
+                 "en": "A site as a film: a projector beam with dust in the light on the first screen, letterbox framing, scenes with Roman numerals, the menu as a screening programme, a film-strip gallery, reviews as critics' quotes, booking as a ticket and contacts as end credits. Cormorant and Commissioner fonts, four palettes, scroll-driven motion."},
+ "categories": ["restaurant", "cafe", "bar", "coffee_shop"],
+ "tags": ["dark", "cinematic", "premium", "three_d", "serif"],
+ "compat": {"library_format": 1, "spec": 2},
+ "dependencies": [
+  {"kind": "engine", "id": "core", "version": "1.0.0"},
+  {"kind": "font", "id": "cormorant", "version": "5.3.0"},
+  {"kind": "font", "id": "commissioner", "version": "5.3.0"}
+ ],
+ "sections": [
+  {"slot": "hero", "type": "hero", "variant": "premiere", "template": "sections/hero.html", "required": true,
+   "text_limits": {"title": 90, "eyebrow": 60}},
+  {"slot": "story", "type": "about", "variant": "scene", "template": "sections/story.html"},
+  {"slot": "programme", "type": "menu", "variant": "programme", "template": "sections/programme.html", "max_items": 60},
+  {"slot": "reel", "type": "gallery", "variant": "reel", "template": "sections/reel.html", "max_items": 24},
+  {"slot": "critics", "type": "testimonials", "variant": "critics", "template": "sections/critics.html", "max_items": 12},
+  {"slot": "ticket", "type": "booking", "variant": "ticket", "template": "sections/ticket.html", "required": true},
+  {"slot": "credits", "type": "contact", "variant": "credits", "template": "sections/credits.html", "required": true}
+ ],
+ "optional_sections": [
+  {"slot": "questions", "type": "faq", "variant": "intertitles", "template": "sections/questions.html", "max_items": 20},
+  {"slot": "location", "type": "location", "variant": "map_frame", "template": "sections/location.html"}
+ ],
+ "styles": ["styles/noir.css"],
+ "scripts": ["scripts/noir.js"],
+ "palettes": {
+  "ember": {"label": {"uk": "Жар кінопроєктора", "en": "Projector ember"}, "mood": "dark",
+            "colors": {"background": "#0b0908", "surface": "#16110e", "text": "#f1e8dc", "muted": "#a6978a",
+                       "accent": "#e2a85c", "accent_2": "#8e2f1d", "line": "#2d241d"}},
+  "absinthe": {"label": {"uk": "Абсент", "en": "Absinthe"}, "mood": "dark",
+               "colors": {"background": "#070b09", "surface": "#0f1713", "text": "#e7efe3", "muted": "#90a595",
+                          "accent": "#b9d46e", "accent_2": "#2e6a4f", "line": "#1f2c25"}},
+  "bordeaux": {"label": {"uk": "Бордо", "en": "Bordeaux"}, "mood": "dark",
+               "colors": {"background": "#0e0709", "surface": "#1a0d11", "text": "#f4e5e3", "muted": "#b39498",
+                          "accent": "#d65a6f", "accent_2": "#5f1626", "line": "#33181f"}},
+  "silver_screen": {"label": {"uk": "Срібний екран", "en": "Silver screen"}, "mood": "dark",
+                    "colors": {"background": "#0a0a0b", "surface": "#161618", "text": "#edece8", "muted": "#9c9a94",
+                               "accent": "#dcd7ca", "accent_2": "#5c5a53", "line": "#28282c"}}
+ },
+ "default_palette": "ember",
+ "typography": {
+  "heading": {"font": "cormorant", "weights": [300, 500, 600], "italic": true},
+  "body": {"font": "commissioner", "weights": [300, 400, 500, 600]},
+  "scale": {"h1": "clamp(3rem, 9vw, 9.5rem)", "h2": "clamp(2.2rem, 5.2vw, 5rem)", "body": "1.0625rem"}
+ },
+ "motion": {"preset": "cinematic", "intensities": ["subtle", "normal", "expressive"], "default_intensity": "normal",
+            "scroll_driven": true, "fallback": "js", "files": ["animations/noir-motion.css"]},
+ "scene": {"preset": "projector", "slot": "hero", "poster": "images/projector-poster.webp", "quality": ["low", "high"],
+           "params": {
+            "beam": {"kind": "number", "min": 0.2, "max": 1, "default": 0.75, "label": {"uk": "Яскравість променя", "en": "Beam brightness"}},
+            "dust": {"kind": "number", "min": 0, "max": 1, "default": 0.6, "label": {"uk": "Пил у світлі", "en": "Dust in the light"}},
+            "speed": {"kind": "number", "min": 0, "max": 1, "default": 0.4, "label": {"uk": "Швидкість руху", "en": "Motion speed"}},
+            "sweep": {"kind": "bool", "default": true, "label": {"uk": "Повільне коливання променя", "en": "Slow beam sweep"}}
+           }},
+ "art": ["projector_beam", "film_grain", "letterbox", "sprockets"],
+ "licenses": [
+  {"paths": ["images/projector-poster.webp"], "license": "generated", "text": "licenses/NOTICE.txt",
+   "author": "PROSPECT STUDIO (процедурна графіка, scripts/library/make_art.py)"},
+  {"paths": ["sections/hero.html", "sections/story.html", "sections/programme.html", "sections/reel.html",
+             "sections/critics.html", "sections/ticket.html", "sections/credits.html", "sections/questions.html",
+             "sections/location.html", "components/header.html", "components/footer.html", "components/macros.html",
+             "styles/noir.css", "animations/noir-motion.css", "scripts/noir.js"],
+   "license": "own", "text": "licenses/NOTICE.txt", "author": "PROSPECT STUDIO"}
+ ]
+}

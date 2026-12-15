@@ -1,0 +1,81 @@
+{
+ "format": "ps-template/1",
+ "id": "beauty-spa",
+ "version": "1.0.0",
+ "status": "released",
+ "title": {"uk": "Beauty Spa", "en": "Beauty Spa"},
+ "tagline": {"uk": "Тихий преміальний салон краси й SPA: кремові й природні відтінки, витончена антиква, делікатний рух",
+             "en": "A quiet premium beauty salon and spa: cream and natural tones, a refined serif, gentle motion"},
+ "description": {"uk": "Сайт салону краси, SPA чи косметології в манері модного журналу: великий заголовок антиквою і фото в «гальці», що повільно дихає, кругла печатка «Записатися», стрічка послуг, меню процедур із фото, що змінюється під курсором, принципи салону, майстри в паспарту, галерея-лукбук, відгуки по одному, картка-запрошення на запис і контакти з топографічною мапою. Без фото салону — натюрморт зі SPA-каменів і евкаліпта. Шрифти Noto Serif Display і Montserrat, чотири палітри (льон, шавлія, пудра й какао), делікатні анімації без 3D.",
+                 "en": "A beauty salon, spa or cosmetology site in the manner of a fashion magazine: a large serif headline and a photo in a slowly breathing pebble, a round 'Book' seal, a ribbon of services, a treatment menu whose photo follows the cursor, the salon's principles, masters in passe-partout frames, a lookbook gallery, one review at a time, an invitation card for booking and contacts with a topographic map. Without photos of the salon: a still life of spa stones and eucalyptus. Noto Serif Display and Montserrat fonts, four palettes (linen, sage, powder and cacao), gentle motion without 3D."},
+ "categories": ["beauty_salon", "spa"],
+ "tags": ["light", "warm", "premium", "beauty", "spa", "serif", "editorial"],
+ "compat": {"library_format": 1, "spec": 2},
+ "dependencies": [
+  {"kind": "engine", "id": "core", "version": "1.0.0"},
+  {"kind": "font", "id": "noto-serif-display", "version": "5.3.0"},
+  {"kind": "font", "id": "montserrat", "version": "5.3.0"}
+ ],
+ "sections": [
+  {"slot": "hero", "type": "hero", "variant": "pebble", "template": "sections/hero.html", "required": true,
+   "text_limits": {"title": 90, "eyebrow": 60}},
+  {"slot": "services", "type": "services", "variant": "menu", "template": "sections/services.html", "max_items": 16,
+   "title": {"uk": "Послуги", "en": "Services"}},
+  {"slot": "principles", "type": "advantages", "variant": "principles", "template": "sections/principles.html", "max_items": 6,
+   "title": {"uk": "Чому ми", "en": "Why us"}},
+  {"slot": "masters", "type": "team", "variant": "passepartout", "template": "sections/masters.html", "max_items": 12,
+   "title": {"uk": "Майстри", "en": "Masters"}},
+  {"slot": "gallery", "type": "gallery", "variant": "lookbook", "template": "sections/gallery.html", "max_items": 18,
+   "title": {"uk": "Галерея", "en": "Gallery"}},
+  {"slot": "reviews", "type": "testimonials", "variant": "single", "template": "sections/reviews.html", "max_items": 12,
+   "title": {"uk": "Відгуки", "en": "Reviews"}},
+  {"slot": "booking", "type": "booking", "variant": "invitation", "template": "sections/booking.html", "required": true,
+   "title": {"uk": "Запис", "en": "Booking"}},
+  {"slot": "contacts", "type": "contact", "variant": "topo", "template": "sections/contacts.html", "required": true,
+   "title": {"uk": "Контакти", "en": "Contacts"}}
+ ],
+ "optional_sections": [
+  {"slot": "about", "type": "about", "variant": "philosophy", "template": "sections/about.html",
+   "title": {"uk": "Про салон", "en": "About"}},
+  {"slot": "prices", "type": "pricing", "variant": "card", "template": "sections/prices.html", "max_items": 60,
+   "title": {"uk": "Прайс", "en": "Prices"}},
+  {"slot": "faq", "type": "faq", "variant": "accordion", "template": "sections/faq.html", "max_items": 20,
+   "title": {"uk": "Питання", "en": "FAQ"}}
+ ],
+ "styles": ["styles/beauty.css"],
+ "scripts": ["scripts/beauty.js"],
+ "palettes": {
+  "linen": {"label": {"uk": "Льон", "en": "Linen"}, "mood": "light",
+            "colors": {"background": "#f8f3ec", "surface": "#efe5d8", "text": "#2c2420", "muted": "#685a51",
+                       "accent": "#94573c", "accent_2": "#d8c3a8", "line": "#e3d7c7"}},
+  "sage": {"label": {"uk": "Шавлія", "en": "Sage"}, "mood": "light",
+           "colors": {"background": "#f5f4ed", "surface": "#e6e9dc", "text": "#232a22", "muted": "#566052",
+                      "accent": "#4e6a49", "accent_2": "#c3cfb2", "line": "#d9ddcc"}},
+  "powder": {"label": {"uk": "Пудра", "en": "Powder"}, "mood": "light",
+             "colors": {"background": "#fbf4f1", "surface": "#f3e4de", "text": "#2f201e", "muted": "#6e5652",
+                        "accent": "#954a56", "accent_2": "#e6c4bc", "line": "#ecdbd4"}},
+  "cacao": {"label": {"uk": "Какао", "en": "Cacao"}, "mood": "dark",
+            "colors": {"background": "#1e1814", "surface": "#29211c", "text": "#f2e9de", "muted": "#b9a898",
+                       "accent": "#d7a47c", "accent_2": "#6e4d38", "line": "#3a2f28"}}
+ },
+ "default_palette": "linen",
+ "typography": {
+  "heading": {"font": "noto-serif-display", "weights": [300, 400, 500], "italic": true},
+  "body": {"font": "montserrat", "weights": [400, 500, 600]},
+  "scale": {"h1": "clamp(2.75rem, 6.4vw, 6.5rem)", "h2": "clamp(2.1rem, 4.2vw, 3.9rem)", "h3": "clamp(1.3rem, 1.7vw, 1.65rem)",
+            "body": "1rem"}
+ },
+ "motion": {"preset": "breath", "intensities": ["subtle", "normal", "expressive"], "default_intensity": "subtle",
+            "scroll_driven": true, "fallback": "js", "files": ["animations/beauty-motion.css"]},
+ "art": ["stones_still_life", "pebble", "seal", "topo_map", "ribbon"],
+ "licenses": [
+  {"paths": ["sections/hero.html", "sections/services.html", "sections/principles.html", "sections/masters.html",
+             "sections/gallery.html", "sections/reviews.html", "sections/booking.html", "sections/contacts.html",
+             "sections/about.html", "sections/prices.html", "sections/faq.html", "components/header.html",
+             "components/footer.html", "components/callbar.html", "components/macros.html", "styles/beauty.css",
+             "animations/beauty-motion.css", "scripts/beauty.js"],
+   "license": "own", "text": "licenses/NOTICE.txt", "author": "PROSPECT STUDIO"},
+  {"paths": ["images/stones.webp"], "license": "generated", "text": "licenses/NOTICE.txt",
+   "source": "scripts/library/make_art.py beauty (seed 1928)", "author": "PROSPECT STUDIO"}
+ ]
+}

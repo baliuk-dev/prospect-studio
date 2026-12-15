@@ -1,0 +1,92 @@
+{
+ "format": "ps-template/1",
+ "id": "aurora-glass",
+ "version": "1.0.0",
+ "status": "released",
+ "title": {"uk": "Aurora Glass", "en": "Aurora Glass"},
+ "tagline": {"uk": "Світле скло над живою аурою: сайт салону краси чи SPA, у якому все дихає й переломлює світло",
+             "en": "Light glass over a living aura: a beauty salon or spa site where everything breathes and bends the light"},
+ "description": {"uk": "Сайт-ритуал в асиметричній «орбітальній» композиції: на першому екрані — скляні форми з переломленням і перламутром, що пливуть в аурі кольорів палітри й ловлять світло курсора; плаваюча скляна навігація-«пігулка», що стискається при прокрутці; ритуали як скляні картки з нахилом і світлом; майстри в капсулах з орбітами; галерея-орбіта, що вигинається під час гортання; прайс із вкладками груп; відгуки, запис і контакти на скляних панелях. Аура перетікає від прокрутки. Шрифти Unbounded і Manrope, чотири палітри (три світлі й нічна «Північне сяйво»).",
+                 "en": "A site as a ritual in an asymmetric orbital composition: glass forms with refraction and a pearly shimmer floating in an aura of the palette colours on the first screen and catching the cursor light; a floating glass pill navigation that shrinks on scroll; rituals as tilting glass cards with light; masters in capsules with orbits; an orbit gallery that bends while it scrolls; a price list with group tabs; reviews, booking and contacts on glass panels. The aura flows with the scroll. Unbounded and Manrope fonts, four palettes (three light and the night Northern lights)."},
+ "categories": ["beauty_salon", "spa"],
+ "tags": ["light", "glass", "aura", "premium", "three_d", "wide_sans"],
+ "compat": {"library_format": 1, "spec": 2},
+ "dependencies": [
+  {"kind": "engine", "id": "core", "version": "1.1.0"},
+  {"kind": "font", "id": "unbounded", "version": "5.3.0"},
+  {"kind": "font", "id": "manrope", "version": "5.3.0"}
+ ],
+ "sections": [
+  {"slot": "hero", "type": "hero", "variant": "aura", "template": "sections/hero.html", "required": true,
+   "text_limits": {"title": 80, "eyebrow": 60}},
+  {"slot": "rituals", "type": "services", "variant": "rituals", "template": "sections/rituals.html", "max_items": 12,
+   "title": {"uk": "Ритуали", "en": "Rituals"}},
+  {"slot": "masters", "type": "team", "variant": "masters", "template": "sections/masters.html", "max_items": 12,
+   "title": {"uk": "Майстри", "en": "Masters"}},
+  {"slot": "gallery", "type": "gallery", "variant": "orbit", "template": "sections/gallery.html", "max_items": 18,
+   "title": {"uk": "Галерея", "en": "Gallery"}},
+  {"slot": "prices", "type": "pricing", "variant": "glass", "template": "sections/prices.html", "max_items": 60,
+   "title": {"uk": "Ціни", "en": "Prices"}},
+  {"slot": "reviews", "type": "testimonials", "variant": "glass", "template": "sections/reviews.html", "max_items": 12,
+   "title": {"uk": "Відгуки", "en": "Reviews"}},
+  {"slot": "booking", "type": "booking", "variant": "halo", "template": "sections/booking.html", "required": true,
+   "title": {"uk": "Запис", "en": "Booking"}},
+  {"slot": "contacts", "type": "contact", "variant": "aura", "template": "sections/contacts.html", "required": true,
+   "title": {"uk": "Контакти", "en": "Contacts"}}
+ ],
+ "optional_sections": [
+  {"slot": "story", "type": "about", "variant": "story", "template": "sections/story.html",
+   "title": {"uk": "Про нас", "en": "About"}},
+  {"slot": "questions", "type": "faq", "variant": "glass", "template": "sections/questions.html", "max_items": 20,
+   "title": {"uk": "Питання", "en": "FAQ"}},
+  {"slot": "route", "type": "location", "variant": "route", "template": "sections/route.html",
+   "title": {"uk": "Як дістатися", "en": "Getting here"}}
+ ],
+ "styles": ["styles/aurora.css"],
+ "scripts": ["scripts/aurora.js"],
+ "palettes": {
+  "aurora": {"label": {"uk": "Аврора", "en": "Aurora"}, "mood": "light",
+             "colors": {"background": "#f8f6fc", "surface": "#ffffff", "text": "#1d1733", "muted": "#5b5470",
+                        "accent": "#623ecc", "accent_2": "#58cfc0", "line": "#e5e0f0"},
+             "extra": {"aura": "#ffc4a8"}},
+  "pearl": {"label": {"uk": "Перлина", "en": "Pearl"}, "mood": "light",
+            "colors": {"background": "#faf7f3", "surface": "#fffdfa", "text": "#25201c", "muted": "#675e57",
+                       "accent": "#735643", "accent_2": "#d8c6f2", "line": "#ece5dd"},
+            "extra": {"aura": "#bfe4dc"}},
+  "rose_gold": {"label": {"uk": "Рожеве золото", "en": "Rose gold"}, "mood": "light",
+                "colors": {"background": "#fcf5f3", "surface": "#fffaf9", "text": "#2c1a1d", "muted": "#715558",
+                           "accent": "#983c50", "accent_2": "#ecbf8c", "line": "#f0e0dc"},
+                "extra": {"aura": "#f5c2d2"}},
+  "borealis": {"label": {"uk": "Північне сяйво", "en": "Northern lights"}, "mood": "dark",
+               "colors": {"background": "#070b15", "surface": "#0e1526", "text": "#eaf2f8", "muted": "#9aa9be",
+                          "accent": "#6cf0c0", "accent_2": "#8c6cff", "line": "#1c2740"},
+               "extra": {"aura": "#2aa8ff"}}
+ },
+ "default_palette": "aurora",
+ "typography": {
+  "heading": {"font": "unbounded", "weights": [200, 300, 400, 500]},
+  "body": {"font": "manrope", "weights": [400, 500, 600, 700]},
+  "scale": {"h1": "clamp(2.35rem, 5.6vw, 5.6rem)", "h2": "clamp(1.75rem, 3.3vw, 3.1rem)", "h3": "clamp(1.02rem, 1.25vw, 1.2rem)",
+            "body": "1.0625rem"}
+ },
+ "motion": {"preset": "liquid", "intensities": ["subtle", "normal", "expressive"], "default_intensity": "normal",
+            "scroll_driven": true, "fallback": "js", "files": ["animations/aurora-motion.css"]},
+ "scene": {"preset": "glass", "slot": "hero", "poster": "images/glass-poster.webp", "quality": ["low", "high"],
+           "params": {
+            "refraction": {"kind": "number", "min": 0, "max": 1, "default": 0.6, "label": {"uk": "Переломлення скла", "en": "Glass refraction"}},
+            "shimmer": {"kind": "number", "min": 0, "max": 1, "default": 0.55, "label": {"uk": "Перламутр", "en": "Pearly shimmer"}},
+            "speed": {"kind": "number", "min": 0, "max": 1, "default": 0.35, "label": {"uk": "Швидкість руху", "en": "Motion speed"}},
+            "cursor_light": {"kind": "bool", "default": true, "label": {"uk": "Світло за курсором", "en": "Light follows the cursor"}}
+           }},
+ "art": ["aura", "glass_forms", "orbits", "grain"],
+ "licenses": [
+  {"paths": ["images/glass-poster.webp"], "license": "generated", "text": "licenses/NOTICE.txt",
+   "author": "PROSPECT STUDIO (процедурна графіка, scripts/library/make_art.py aurora, seed 2026)"},
+  {"paths": ["sections/hero.html", "sections/rituals.html", "sections/masters.html", "sections/gallery.html",
+             "sections/prices.html", "sections/reviews.html", "sections/booking.html", "sections/contacts.html",
+             "sections/story.html", "sections/questions.html", "sections/route.html", "components/header.html",
+             "components/footer.html", "components/callbar.html", "components/macros.html", "styles/aurora.css",
+             "animations/aurora-motion.css", "scripts/aurora.js"],
+   "license": "own", "text": "licenses/NOTICE.txt", "author": "PROSPECT STUDIO"}
+ ]
+}

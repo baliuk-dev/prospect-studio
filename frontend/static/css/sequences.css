@@ -1,0 +1,83 @@
+/* Stage 11.4: "My day", sequences of touches and the lead-card sequence card. */
+
+/* ---------- My day ---------- */
+.td-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); margin: var(--space-4) 0; }
+.td-count { display: grid; gap: 2px; padding: 12px var(--space-4); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.td-count strong { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.td-count span { font-size: 0.82rem; color: var(--text-dim); }
+.td-count.is-danger { border-color: rgba(248, 113, 113, 0.4); }
+.td-count.is-danger strong { color: var(--danger); }
+.td-count.is-accent strong { color: var(--accent); }
+.td-count.is-success strong { color: var(--success); }
+.td-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+.td-section .lf-head { margin-bottom: var(--space-2); }
+.td-section.is-overdue .card__title { color: var(--danger); }
+.td-section.is-overdue.is-empty .card__title { color: inherit; }
+.td-section .ag-item { grid-template-columns: 110px minmax(0, 1fr); }
+.td-section .ag-item__actions { grid-column: 1 / -1; justify-content: flex-start; }
+.td-kind { display: inline-block; margin-right: 8px; padding: 1px 8px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 0.74rem; font-weight: 600; color: var(--text-dim); vertical-align: 1px; }
+.td-step .td-kind { color: var(--accent); border-color: var(--accent-soft); background: var(--accent-soft); }
+.td-more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-3) 0 var(--space-1); list-style: none; }
+@media (max-width: 1080px) { .td-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .td-section .ag-item { grid-template-columns: minmax(0, 1fr); }
+  .td-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Sequences page ---------- */
+.sq-layout { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+@media (max-width: 960px) { .sq-layout { grid-template-columns: minmax(0, 1fr); } }
+.sq-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.sq-item { display: grid; gap: 4px; width: 100%; padding: 12px var(--space-4); text-align: left; font: inherit; color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); cursor: pointer; transition: border-color 0.18s var(--ease), background 0.18s var(--ease); }
+.sq-item:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+.sq-item[aria-current="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.sq-item__name { font-weight: 650; overflow-wrap: anywhere; }
+.sq-item__meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.8rem; color: var(--text-dim); }
+.sq-item.is-inactive .sq-item__name { color: var(--text-dim); }
+.sq-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--space-2); margin: var(--space-3) 0; }
+.sq-form { display: grid; gap: var(--space-3); }
+.sq-form .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+@media (max-width: 640px) { .sq-form .row { grid-template-columns: minmax(0, 1fr); } }
+.sq-statuses { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.sq-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); counter-reset: sq-step; }
+.sq-step { display: grid; grid-template-columns: 34px 110px 150px minmax(0, 1fr) auto; gap: var(--space-2); align-items: end; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); }
+.sq-step__num { align-self: center; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 0.86rem; }
+.sq-step__title { grid-column: 2 / -1; }
+.sq-step__tools { display: flex; gap: 4px; }
+.sq-step__tools .btn { min-width: 34px; padding-inline: 8px; }
+.sq-step .field { margin: 0; min-width: 0; }
+.sq-step select, .sq-step input { width: 100%; min-width: 0; }
+@media (max-width: 760px) {
+  .sq-step { grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr); }
+  .sq-step__template, .sq-step__title { grid-column: 2 / -1; }
+  .sq-step__tools { grid-column: 1 / -1; justify-content: flex-end; }
+}
+.sq-enrollments { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.sq-enr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--space-3); align-items: center; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); }
+.sq-enr__lead { font-weight: 600; overflow-wrap: anywhere; }
+.sq-enr__meta { font-size: 0.82rem; color: var(--text-dim); }
+.sq-enr__actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.sq-enr.is-due { border-color: rgba(251, 191, 36, 0.4); }
+@media (max-width: 640px) { .sq-enr { grid-template-columns: minmax(0, 1fr); } .sq-enr__actions { justify-content: flex-start; } }
+.sq-filter { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-bottom: var(--space-3); }
+.sq-status { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; border: 1px solid var(--border-strong); color: var(--text-dim); }
+.sq-status.is-active { color: var(--success); border-color: rgba(52, 211, 153, 0.4); }
+.sq-status.is-paused { color: var(--warning); border-color: rgba(251, 191, 36, 0.4); }
+.sq-status.is-stopped { color: var(--danger); border-color: rgba(248, 113, 113, 0.35); }
+
+/* ---------- Lead card: sequence ---------- */
+.sq-card__now { display: grid; gap: 6px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); }
+.sq-card__now.is-due { border-color: rgba(251, 191, 36, 0.45); }
+.sq-card__now.is-overdue { border-color: rgba(248, 113, 113, 0.4); }
+.sq-card__title { font-weight: 650; overflow-wrap: anywhere; }
+.sq-card__progress { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.sq-card__progress span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+.sq-card__actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-2); }
+.sq-card__enroll { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: end; margin-top: var(--space-3); }
+.sq-card__enroll .field { flex: 1 1 180px; margin: 0; min-width: 0; }
+.sq-card__enroll select { width: 100%; }
+.sq-card__history { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: 4px; font-size: 0.84rem; color: var(--text-dim); }
+
+/* ---------- Leads list: bulk "add to sequence" ---------- */
+.sq-bulk { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sq-bulk select { max-width: 220px; }

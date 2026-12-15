@@ -1,0 +1,31 @@
+{% import "components/macros.html" as m with context %}
+{% set poster = lib_image('images/glass-poster.webp') %}
+{% set where = place_text(biz) %}
+{% set photo = image(c.image) %}
+{% set a = action(c.primary) %}{% set b = action(c.secondary) %}
+<div class="ag-hero{% if photo or preview %} ag-hero--photo{% endif %}">
+<div class="ag-hero__stage" data-scene-stage aria-hidden="true">
+{% if poster %}<img class="ag-hero__poster" src="{{ poster }}" alt="" width="1600" height="1000" decoding="async">{% endif %}
+</div>
+<span class="ag-orbits" aria-hidden="true"><i></i><i></i><i></i></span>
+<div class="ag-wrap ag-hero__grid">
+<div class="ag-hero__copy">
+{% if c.eyebrow %}<p class="ag-chip"><span class="ag-chip__dot" aria-hidden="true"></span><span{{ ed(c, 'eyebrow') }}>{{ c.eyebrow }}</span></p>{% endif %}
+<h1 class="ag-hero__title"{{ ed(c, 'title') }}>{{ c.title or biz.name }}</h1>
+<div class="ag-glass ag-hero__card" data-glow>
+{% if c.subtitle %}<div class="ag-hero__sub"{{ ed(c, 'subtitle') }}>{{ c.subtitle|paras }}</div>{% else %}{{ m.ph(s, 'subtitle') }}{% endif %}
+{% if a or b %}<div class="ag-actions">{{ m.btn(c.primary, 'ag-btn--solid') }}{{ m.btn(c.secondary, 'ag-btn--glass') }}</div>{% endif %}
+</div>
+</div>
+{% if photo or preview %}<figure class="ag-capsule ag-hero__photo" data-parallax="slow">{{ m.aura('ag-art--capsule') }}{{ m.pic(c.image, c.title or biz.name, 'ag-capsule__img', c, 'image', s, eager=True) }}<span class="ag-capsule__ring" aria-hidden="true"></span></figure>{% endif %}
+</div>
+{% if c.show_facts and (where or biz.phones or biz.hours) %}
+<ul class="ag-wrap ag-facts" aria-label="Коротко про нас">
+{% if where %}<li class="ag-glass ag-fact"><span class="ag-orb">{{ icon('map') }}</span><span><small>Адреса</small><span>{{ where }}</span></span></li>{% endif %}
+{% if biz.phones %}<li class="ag-glass ag-fact"><span class="ag-orb">{{ icon('phone') }}</span><span><small>Телефон</small><a href="tel:{{ biz.phones[0] }}">{{ biz.phones[0]|phone }}</a></span></li>{% endif %}
+{% if biz.hours %}<li class="ag-glass ag-fact"><span class="ag-orb">{{ icon('clock') }}</span><span><small>Графік</small><span>{% if biz.hours[0].days %}{{ biz.hours[0].days }} · {% endif %}{{ biz.hours[0].time }}</span></span></li>{% endif %}
+</ul>
+{% endif %}
+{% set ns = namespace(next=None, seen=False) %}{% for x in sections %}{% if ns.seen and ns.next is none %}{% set ns.next = x %}{% endif %}{% if x.id == s.id %}{% set ns.seen = True %}{% endif %}{% endfor %}
+{% if ns.next %}<a class="ag-cue" href="#{{ ns.next.id }}"><span class="ag-cue__ring" aria-hidden="true"></span><span>Далі: {{ ns.next.title }}</span></a>{% endif %}
+</div>

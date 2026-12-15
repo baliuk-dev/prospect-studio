@@ -1,0 +1,17 @@
+{% import "macros.html" as m with context %}
+<header class="hdr ed-hdr" data-header>
+<div class="wrap">
+<div class="ed-hdr__meta">
+<span>{{ [biz.category or template.singular, biz.city] | select | join(' · ') }}</span>
+<span class="ed-hdr__meta-r">{% if biz.phones %}<a href="tel:{{ biz.phones[0] }}">{{ biz.phones[0]|phone }}</a>{% endif %}{% if biz.hours %}<span>{{ biz.hours[0].days }} {{ biz.hours[0].time }}</span>{% endif %}</span>
+</div>
+<div class="hdr__in ed-hdr__main">
+<a class="brand ed-brand" href="#top">{{ biz.name }}</a>
+<nav class="nav ed-nav" id="site-nav" aria-label="Розділи сайту">
+{{ m.navlist(numbers=True) }}
+{{ m.header_btn('btn--primary nav__cta') }}
+</nav>
+<div class="hdr__end">{{ m.burger() }}</div>
+</div>
+</div>
+</header>

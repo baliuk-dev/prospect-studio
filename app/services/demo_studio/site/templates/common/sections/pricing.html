@@ -1,0 +1,19 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+{% set gs = groups(c.items) %}
+<div class="wrap">
+{{ m.head(s, c) }}
+{% if c.items %}
+<div class="pricing pricing--{{ s.variant }}{% if s.variant == 'cards' %} grid{% endif %}">
+{% for g in gs %}
+<div class="price-group{% if s.variant == 'cards' %} card hv{% endif %} rv">
+{% if g.name %}<h3 class="price-group__name"{{ ed(g, 'name') }}>{{ g.name }}</h3>{% endif %}
+<table class="price-table"><tbody>
+{% for i in g['items'] %}<tr><th scope="row">{{ edt(i, 'name') }}{% if i.note %}<small{{ ed(i, 'note') }}>{{ i.note }}</small>{% endif %}</th><td class="price-table__dur"{{ ed(i, 'duration') }}>{{ i.duration }}</td><td class="price"{{ ed(i, 'price') }}>{{ i.price }}</td></tr>{% endfor %}
+</tbody></table>
+</div>
+{% endfor %}
+</div>
+{% if c.note %}<p class="note rv"{{ ed(c, 'note') }}>{{ c.note }}</p>{% endif %}
+{% else %}{{ m.empty(s, 'items', 4, 'row', 'menu__list') }}{% endif %}
+</div>

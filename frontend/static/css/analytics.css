@@ -1,0 +1,56 @@
+/* Sales analytics (stage 11.6): funnel steps, goal progress, tables of channels and deals. */
+.an-report { gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+.an-report .rp-section { grid-template-columns: minmax(0, 1fr); }
+.an-report .rp-section > * { min-width: 0; }
+
+/* ---------- funnel ---------- */
+.an-funnel { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.an-step {
+  display: grid; grid-template-columns: minmax(150px, 30%) minmax(60px, 1fr) 230px;
+  gap: var(--space-3); align-items: center;
+}
+.an-step.is-zero { opacity: 0.6; }
+.an-step__label { display: grid; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.an-step__hint { font-size: 0.74rem; font-weight: 400; color: var(--text-faint); }
+.an-step__track { height: 14px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.an-step__fill {
+  display: block; height: 100%; border-radius: inherit; transition: width 0.5s var(--ease);
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--success)));
+}
+.an-step__num { display: grid; justify-items: end; font-weight: 650; font-variant-numeric: tabular-nums; }
+.an-step__num small { font-size: 0.74rem; font-weight: 400; color: var(--text-faint); text-align: right; }
+
+/* ---------- tables ---------- */
+.an-table-wrap { max-width: 100%; }
+.an-table th.num, .an-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.an-table tbody th { color: var(--text); background: transparent; font-weight: 600; }
+.an-table tr.is-zero { color: var(--text-faint); }
+.an-money-tiles .rp-tile__value { font-size: 1.15rem; overflow-wrap: anywhere; }
+
+/* ---------- goals ---------- */
+.an-goals { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.an-goal {
+  display: grid; gap: 6px; align-content: start; padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+  --goal: var(--accent);
+}
+.an-goal[data-tone="success"] { --goal: var(--success); }
+.an-goal[data-tone="warning"] { --goal: var(--warning); }
+.an-goal.is-unset { opacity: 0.7; }
+.an-goal__label { font-size: 0.8rem; color: var(--text-dim); }
+.an-goal__value { font-family: var(--font-display); font-size: 1.2rem; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.an-goal__value small { font-size: 0.78rem; font-weight: 400; color: var(--text-faint); }
+.an-goal__track { position: relative; height: 10px; border-radius: 999px; background: var(--surface-2); overflow: visible; }
+.an-goal__fill { display: block; height: 100%; border-radius: inherit; background: var(--goal); transition: width 0.5s var(--ease); }
+.an-goal__pace {
+  position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 1px;
+  background: var(--text-dim); opacity: 0.7;
+}
+.an-goals__form { display: grid; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--border); }
+.an-goals__fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--space-3); }
+
+@media (max-width: 640px) {
+  .an-step { grid-template-columns: 1fr auto; gap: 4px var(--space-2); }
+  .an-step__track { grid-column: 1 / -1; grid-row: 2; }
+  .an-step__num small { max-width: 150px; }
+}

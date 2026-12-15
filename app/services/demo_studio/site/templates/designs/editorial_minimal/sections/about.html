@@ -1,0 +1,17 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+{% set has_img = image(c.image) or image(c.image_2) %}
+<div class="wrap ed-about ed-about--{{ s.variant }}">
+{% if s.settings.show_heading %}<div class="sec-head ed-about__head"><h2 class="sec-title rv"{{ ed(c, 'heading') }}>{{ c.heading or s.title }}</h2></div>{% endif %}
+<div class="ed-about__body">
+{% if c.lede %}<p class="ed-pull rv"{{ ed(c, 'lede') }}>{{ c.lede }}</p>{% else %}{{ m.ph(s, 'lede', 'rv') }}{% endif %}
+{% if c.body %}<div class="prose ed-prose rv"{{ ed(c, 'body') }}>{{ c.body|paras }}</div>{% endif %}
+{% if c.facts %}<dl class="ed-table rv">{% for f in c.facts %}<div><dt{{ ed(f, 'label') }}>{{ f.label }}</dt><dd{{ ed(f, 'value') }}>{{ f.value }}</dd></div>{% endfor %}</dl>{% endif %}
+{% if has_img %}
+<div class="ed-about__media">
+{% if image(c.image) %}<figure class="rv">{{ m.pic(c.image, c.heading or s.title, own=c, fk='image') }}<figcaption{{ ed(c, 'heading') }}>{{ c.heading or s.title }}</figcaption></figure>{% endif %}
+{% if image(c.image_2) %}<figure class="rv">{{ m.pic(c.image_2, c.heading or s.title, own=c, fk='image_2') }}</figure>{% endif %}
+</div>
+{% else %}{{ m.ph(s, 'image') }}{% endif %}
+</div>
+</div>

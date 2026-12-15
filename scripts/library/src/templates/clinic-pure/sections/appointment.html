@@ -1,0 +1,18 @@
+{% import "components/macros.html" as m with context %}
+{% set a = action(c.primary) %}{% set b = action(c.secondary) %}
+<div class="cp-wrap">
+<div class="cp-book" data-reveal>
+<div class="cp-book__main">
+<p class="cp-index"><span class="cp-index__n" aria-hidden="true"></span>{% if c.heading %}<span class="cp-index__t">{{ s.title }}</span>{% endif %}</p>
+<h2 class="cp-h2"{{ ed(c, 'heading') }}>{{ c.heading or s.title }}</h2>
+{% if c.lede %}<p class="cp-lede"{{ ed(c, 'lede') }}>{{ c.lede }}</p>{% else %}{{ m.ph(s, 'lede') }}{% endif %}
+{% if c.note %}<div class="cp-book__note"{{ ed(c, 'note') }}>{{ c.note|paras }}</div>{% else %}{{ m.ph(s, 'note') }}{% endif %}
+</div>
+<div class="cp-book__card">
+<p class="cp-book__label">Як записатися</p>
+{% if a or b %}<div class="cp-actions cp-actions--stack">{{ m.btn(c.primary, 'cp-btn--solid') }}{{ m.btn(c.secondary, 'cp-btn--ghost') }}</div>{% else %}{{ m.ph(s, 'channels') }}{% endif %}
+{% if biz.phones %}<ul class="cp-book__phones">{% for p in biz.phones %}<li><a href="tel:{{ p }}">{{ icon('phone') }}<span>{{ p|phone }}</span></a></li>{% endfor %}</ul>{% endif %}
+{% if biz.hours %}{{ m.hours('cp-hours cp-hours--card') }}{% endif %}
+</div>
+</div>
+</div>

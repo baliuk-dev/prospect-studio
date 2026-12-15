@@ -1,0 +1,11 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+<div class="wrap">
+<div class="cta cta--{{ s.variant }} rv">
+<div class="cta__text">
+<h2 class="cta__title"{{ ed(c, 'heading') }}>{{ c.heading or s.title }}</h2>
+{% if c.text %}<p class="cta__sub"{{ ed(c, 'text') }}>{{ c.text }}</p>{% else %}{{ m.ph(s, 'text') }}{% endif %}
+</div>
+{{ m.btns(c.primary, c.secondary, 'cta__actions') }}
+</div>
+</div>

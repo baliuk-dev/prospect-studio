@@ -1,0 +1,63 @@
+{
+ "format": "ps-shared/1",
+ "kind": "font",
+ "id": "unbounded",
+ "version": "5.3.0",
+ "status": "released",
+ "title": "Unbounded Variable 5.3.0",
+ "license": "OFL-1.1",
+ "license_file": "licenses/OFL.txt",
+ "source": "npm:@fontsource-variable/unbounded@5.3.0 sha512-ea565Ncn4r7gPdBEHcmaF31V11hDfkL7b/JCklLobQbMfbu2ZZQrVWNgdeEFWFLqNh36yhieZWOgxdAnMTzrLg==",
+ "font": {
+  "family": "Unbounded Variable",
+  "subsets": [
+   "latin",
+   "cyrillic",
+   "cyrillic-ext"
+  ],
+  "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№",
+  "verified_by": "scripts/library/build.mjs (cmap WOFF2), 2026-11-09",
+  "faces": [
+   {
+    "file": "files/unbounded-latin-wght-normal.woff2",
+    "weight": "200 900",
+    "style": "normal",
+    "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+   },
+   {
+    "file": "files/unbounded-cyrillic-wght-normal.woff2",
+    "weight": "200 900",
+    "style": "normal",
+    "unicode_range": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+   },
+   {
+    "file": "files/unbounded-cyrillic-ext-wght-normal.woff2",
+    "weight": "200 900",
+    "style": "normal",
+    "unicode_range": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+   }
+  ]
+ },
+ "files": {
+  "files/unbounded-cyrillic-ext-wght-normal.woff2": {
+   "sha256": "f25c38d28da3d57b68419590e7165c382e99bab3548baf4a498af93f87d3e518",
+   "size": 1840,
+   "role": "render"
+  },
+  "files/unbounded-cyrillic-wght-normal.woff2": {
+   "sha256": "e30bf6a6063b6a47232bbd657e24c7cf4fdaf76fc2c50d92d9ee63e2ad2087cf",
+   "size": 31424,
+   "role": "render"
+  },
+  "files/unbounded-latin-wght-normal.woff2": {
+   "sha256": "22f9b928aa3928a896340422b54d690fbb5875c30eae4c106f029c61f2289fd6",
+   "size": 50904,
+   "role": "render"
+  },
+  "licenses/OFL.txt": {
+   "sha256": "48a780bc857729859e54d1e691b05792894a26634edc1c4b5dbeabffe6941758",
+   "size": 4390,
+   "role": "license"
+  }
+ }
+}

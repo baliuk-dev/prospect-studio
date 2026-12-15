@@ -1,0 +1,26 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+{% set gs = groups(c.items) %}
+<div class="wrap">
+{{ m.head(s, c) }}
+{% if c.items %}
+<div class="menu menu--{{ s.variant }}"{% if gs|length > 1 %} data-tabs{% endif %}>
+{% if gs|length > 1 %}<div class="tabs__bar" role="tablist" aria-label="{{ c.heading or s.title }}">{% for g in gs %}<button type="button" role="tab" class="tab" data-tab="{{ g.key }}" aria-selected="false"{{ ed(g, 'name') }}>{{ g.name or 'Інше' }}</button>{% endfor %}</div>{% endif %}
+{% for g in gs %}
+<div class="menu__group" data-panel="{{ g.key }}" role="tabpanel">
+{% if g.name %}<h3 class="menu__gname rv"{{ ed(g, 'name') }}>{{ g.name }}</h3>{% endif %}
+<ul class="{% if s.variant == 'cards' %}grid menu__cards{% else %}menu__list{% endif %}">
+{% for i in g['items'] %}
+{% if s.variant == 'cards' %}
+<li class="card dish rv hv">{% if image(i.image) %}<div class="card__media">{{ m.pic(i.image, i.name, own=i, fk='image') }}</div>{% endif %}<div class="card__body"><div class="dish__top"><h4{{ ed(i, 'name') }}>{{ i.name }}</h4>{% if i.price %}<span class="price"{{ ed(i, 'price') }}>{{ i.price }}</span>{% endif %}</div>{% if i.description %}<p{{ ed(i, 'description') }}>{{ i.description }}</p>{% endif %}{% if i.tag %}<span class="tag"{{ ed(i, 'tag') }}>{{ i.tag }}</span>{% endif %}</div></li>
+{% else %}
+<li class="dish-row rv"><div class="dish-row__top"><h4>{{ edt(i, 'name') }}{% if i.tag %} <span class="tag"{{ ed(i, 'tag') }}>{{ i.tag }}</span>{% endif %}</h4><span class="leader" aria-hidden="true"></span>{% if i.price %}<span class="price"{{ ed(i, 'price') }}>{{ i.price }}</span>{% endif %}</div>{% if i.description %}<p{{ ed(i, 'description') }}>{{ i.description }}</p>{% endif %}</li>
+{% endif %}
+{% endfor %}
+</ul>
+</div>
+{% endfor %}
+</div>
+{% if c.note %}<p class="note rv"{{ ed(c, 'note') }}>{{ c.note }}</p>{% endif %}
+{% else %}{{ m.empty(s, 'items', 4, 'row', 'menu__list') }}{% endif %}
+</div>

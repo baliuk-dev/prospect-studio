@@ -1,0 +1,25 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+{% set where = place_text(biz) %}
+<div class="wrap">
+{{ m.head(s, c) }}
+<div class="gl-contact">
+<div class="card gl-contact__main rv hv">
+<p class="contact__label">{{ icon('phone') }}Зв'язатися</p>
+{% if biz.phones %}{% for p in biz.phones %}<a class="gl-contact__phone" href="tel:{{ p }}">{{ p|phone }}</a>{% endfor %}{% else %}{{ m.ph(s, 'phone') }}{% endif %}
+{% for e in biz.emails %}<a class="contact__value contact__mail" href="mailto:{{ e }}">{{ e }}</a>{% endfor %}
+{% if c.show_socials %}{{ m.social_links('socials socials--labels', labels=True) }}{% endif %}
+</div>
+<div class="card gl-contact__item rv hv">
+<p class="contact__label">{{ icon('map') }}Адреса</p>
+{% if where %}<p class="contact__value">{{ where }}</p>{% if c.show_map and map_url %}<a class="link" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">Прокласти маршрут {{ icon('arrow-up-right') }}</a>{% endif %}{% else %}{{ m.ph(s, 'address') }}{% endif %}
+</div>
+{% if c.show_hours %}
+<div class="card gl-contact__item rv hv">
+<p class="contact__label">{{ icon('clock') }}Графік роботи</p>
+{% if biz.hours %}{{ m.hours_table() }}{% if biz.hours_source %}<p class="contact__src">За даними {{ biz.hours_source }}</p>{% endif %}{% else %}{{ m.ph(s, 'hours') }}{% endif %}
+</div>
+{% endif %}
+</div>
+{% if c.note %}<p class="note rv"{{ ed(c, 'note') }}>{{ c.note }}</p>{% endif %}
+</div>

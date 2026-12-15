@@ -1,0 +1,288 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block topbar_actions %}
+<button type="button" class="btn btn--ghost btn--text btn--collapse" id="ld-export-open" title="Експорт лідів в Excel" aria-label="Експорт в Excel">{{ icon('sheet', 16) }}<span>Експорт в Excel</span></button>
+<button type="button" class="btn btn--primary btn--text" id="ld-add-open">{{ icon('spark', 16) }}<span>Додати бізнес</span></button>
+{% endblock %}
+
+{% block content %}
+<section class="page-head page-head--compact" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted small">Воронка, пріоритети й наступні дії. CRM-статус описує роботу з клієнтом і не змінює статус сайту з «Перевірки сайтів».</p>
+</section>
+
+{% include "_leads_tabs.html" %}
+
+<p class="note note--warning" id="ld-upgrade" hidden></p>
+<nav class="ld-views" id="ld-views" aria-label="Збережені вигляди" hidden></nav>
+
+<div class="crm-funnel crm-funnel--line" id="ld-funnel" aria-label="Ліди за CRM-статусом"></div>
+
+<div class="lq-resume note" id="ld-queue-resume" data-lq-resume hidden></div>
+
+<article class="card ld-card" id="ld-card" data-reveal>
+  <form class="ld-filters" id="ld-filters" autocomplete="off">
+    <div class="ld-filters__main">
+      <label class="field ld-q"><span>Пошук</span>
+        <input type="search" name="q" id="ld-q" placeholder="Назва, телефон або email" maxlength="100">
+      </label>
+      <label class="field"><span>CRM-статус</span><select name="crm_status" id="ld-f-status"></select></label>
+      <label class="field"><span>Місто</span><select name="city" id="ld-f-city"><option value="">Усі міста</option></select></label>
+      <label class="field ld-sort"><span>Сортування</span>
+        <select name="sort" id="ld-f-sort">
+          <option value="updated:desc">Нещодавно оновлені</option>
+          <option value="created:desc">Нові записи</option>
+          <option value="score:desc" data-stage11>Бал: спершу найвищий</option>
+          <option value="score:asc" data-stage11>Бал: спершу найнижчий</option>
+          <option value="next_action:asc">Наступна дія: найближчі</option>
+          <option value="priority:desc">Пріоритет: спершу термінові</option>
+          <option value="status:asc">CRM-статус за воронкою</option>
+          <option value="last_interaction:desc">Остання взаємодія: нещодавні</option>
+          <option value="last_interaction:asc">Остання взаємодія: давні</option>
+          <option value="name:asc">Назва А–Я</option>
+          <option value="city:asc">Місто А–Я</option>
+        </select>
+      </label>
+      <button type="button" class="btn btn--ghost btn--sm btn--text ld-more-btn" id="ld-more-btn" aria-expanded="false" aria-controls="ld-more"><span id="ld-more-label">Фільтри</span></button>
+    </div>
+    <div class="ld-filters__more" id="ld-more" hidden>
+      <label class="field"><span>Пріоритет</span><select name="priority" id="ld-f-priority"></select></label>
+      <label class="field"><span>Статус сайту</span>
+        <select name="website_status" id="ld-f-website">
+          <option value="">Усі</option>
+          <option value="UNCHECKED">Не перевірено</option>
+          <option value="WEBSITE_FOUND">Сайт знайдено</option>
+          <option value="WEBSITE_NOT_FOUND">Сайт не знайдено</option>
+          <option value="MANUAL_CONFIRMED_NO_WEBSITE">Без сайту (вручну)</option>
+          <option value="UNCERTAIN">Невизначено</option>
+          <option value="WEBSITE_BROKEN">Сайт не працює</option>
+        </select>
+      </label>
+      <label class="field"><span>Категорія</span><select name="category_id" id="ld-f-category"></select></label>
+      <label class="field"><span>Наступна дія</span>
+        <select name="action" id="ld-f-action">
+          <option value="">Будь-яка</option>
+          <option value="overdue">Прострочена</option>
+          <option value="today">На сьогодні</option>
+          <option value="planned">Запланована</option>
+          <option value="none">Не запланована</option>
+        </select>
+      </label>
+      <label class="field"><span>Взаємодія</span>
+        <select name="interaction" id="ld-f-interaction">
+          <option value="">Будь-яка</option>
+          <option value="none">Ще не було</option>
+          <option value="any">Була</option>
+          <option value="recent">За останні 7 днів</option>
+          <option value="stale">Понад 30 днів тому</option>
+        </select>
+      </label>
+      <label class="field"><span>Контакти</span>
+        <select name="contact" id="ld-f-contact">
+          <option value="">Будь-які</option>
+          <option value="phone">Є телефон</option>
+          <option value="email">Є email</option>
+          <option value="social">Є соцмережа</option>
+          <option value="any">Є хоч один</option>
+          <option value="none">Немає контактів</option>
+        </select>
+      </label>
+      <label class="field" data-stage11 hidden><span>Оцінка</span><select name="score_tier" id="ld-f-tier"></select></label>
+      <label class="field" data-stage11 hidden><span>Бал від</span>
+        <input type="number" name="score_min" id="ld-f-score-min" min="0" max="100" step="1" inputmode="numeric" placeholder="0–100">
+      </label>
+      <label class="field" data-stage11 hidden><span>Мітка</span><select name="tag" id="ld-f-tag"></select></label>
+      <div class="ld-filters__actions">
+        <button type="button" class="btn btn--ghost btn--sm btn--text" id="ld-reset"><span>Скинути фільтри</span></button>
+        <button type="button" class="btn btn--ghost btn--sm btn--text" id="ld-view-save" data-stage11 hidden><span>Зберегти вигляд</span></button>
+      </div>
+    </div>
+    <div class="ld-chips" id="ld-chips" aria-label="Активні фільтри" hidden></div>
+  </form>
+  <p class="ld-job-context small" id="ld-job-context" aria-live="polite" hidden></p>
+
+  <div class="ld-listbar">
+    <span class="small" id="ld-count" aria-live="polite"></span>
+    <div class="ld-listbar__actions">
+      <button type="button" class="btn btn--ghost btn--sm btn--text" id="ld-queue-start" title="Відкрити ліди за цими фільтрами по черзі: картка за карткою, у поточному порядку"><span>Почати чергу</span></button>
+      <button type="button" class="btn btn--ghost btn--sm btn--text" id="ld-select-all"><span>Вибрати всі за фільтром</span></button>
+      <button type="button" class="btn btn--ghost btn--sm btn--text ld-density" id="ld-compact" aria-pressed="false" title="Менша висота рядків: більше лідів на екрані"><span>Компактно</span></button>
+    </div>
+  </div>
+
+  <div class="lf-table-wrap ld-table-wrap">
+    <table class="lf-table ld-table" id="ld-table">
+      <thead>
+        <tr>
+          <th class="ld-c-box"><input type="checkbox" id="ld-page-all" aria-label="Вибрати всі на сторінці"></th>
+          <th class="ld-c-biz" data-sort="name"><button type="button">Бізнес</button></th>
+          <th class="ld-c-status" data-sort="status"><button type="button">CRM-статус</button></th>
+          <th class="ld-c-priority" data-sort="priority"><button type="button">Пріоритет</button></th>
+          <th data-sort="score" class="ld-score-col ld-c-score" data-stage11 hidden><button type="button" title="Оцінка ліда 0–100: чому саме такий бал — у картці ліда">Бал</button></th>
+          <th class="ld-c-site">Сайт</th>
+          <th class="ld-c-contact">Основний контакт</th>
+          <th class="ld-c-next" data-sort="next_action"><button type="button">Наступна дія</button></th>
+          <th class="ld-c-act"><span class="sr-only">Дії</span></th>
+        </tr>
+      </thead>
+      <tbody id="ld-rows"><tr><td colspan="9" class="muted">Завантаження…</td></tr></tbody>
+    </table>
+  </div>
+  <div class="ld-pager">
+    <span class="muted small" id="ld-range"></span>
+    <div class="form__actions">
+      <button type="button" class="btn btn--ghost btn--sm btn--text" id="ld-prev" disabled><span>Назад</span></button>
+      <button type="button" class="btn btn--ghost btn--sm btn--text" id="ld-next" disabled><span>Далі</span></button>
+    </div>
+  </div>
+  <p class="muted small">Ліди зі статусом «Не контактувати» масові дії й черга пропускають, а нагадування для них не плануються. «Перевірити сайти» запускає звичайне завдання перевірки для вибраних бізнесів. «Експорт в Excel» вивантажує всі ліди за фільтрами (не лише цю сторінку), вибрані або всю базу.<span data-stage11 hidden> Бал — підказка, кому написати першим: він не змінює пріоритет, статус сайту чи CRM-статус; правила оцінки — в Налаштування → Оцінка лідів. Мітки додаються й до лідів «Не контактувати».</span></p>
+
+</article>
+
+<!-- Outside the card: the card's backdrop-filter would otherwise hold the fixed bar inside it. -->
+  <div class="ld-bulk" id="ld-bulk" role="region" aria-label="Дії з вибраними лідами" hidden>
+    <div class="ld-bulk__head">
+      <strong class="ld-bulk__count" id="ld-selected">Вибрано: 0</strong>
+      <button type="button" class="btn btn--ghost btn--sm btn--text ld-bulk__toggle" id="ld-bulk-toggle" aria-expanded="false" aria-controls="ld-bulk-actions"><span>Дії</span></button>
+      <button type="button" class="btn btn--ghost btn--sm btn--text" id="ld-clear" disabled><span>Скасувати вибір</span></button>
+    </div>
+    <div class="ld-bulk__actions" id="ld-bulk-actions">
+      <span class="ld-bulk__group">
+        <select class="crm-select" id="ld-bulk-status" aria-label="Новий CRM-статус для вибраних"></select>
+        <button type="button" class="btn btn--ghost btn--sm btn--text" id="ld-bulk-status-go" disabled><span>Змінити статус</span></button>
+      </span>
+      <span class="ld-bulk__group">
+        <select class="crm-select" id="ld-bulk-priority" aria-label="Новий пріоритет для вибраних"></select>
+        <button type="button" class="btn btn--ghost btn--sm btn--text" id="ld-bulk-priority-go" disabled><span>Змінити пріоритет</span></button>
+      </span>
+      <span class="ld-bulk__group" data-stage11 hidden>
+        <select class="crm-select" id="ld-bulk-tag" aria-label="Мітка для вибраних"></select>
+        <button type="button" class="btn btn--ghost btn--sm btn--text" id="ld-bulk-tag-add" disabled><span>Додати мітку</span></button>
+        <button type="button" class="btn btn--ghost btn--sm btn--text" id="ld-bulk-tag-remove" disabled><span>Зняти мітку</span></button>
+      </span>
+      <span class="ld-bulk__group sq-bulk" id="ld-bulk-seq-group" hidden>
+        <select class="crm-select" id="ld-bulk-seq" aria-label="Послідовність для вибраних"></select>
+        <button type="button" class="btn btn--ghost btn--sm btn--text" id="ld-bulk-seq-go" disabled><span>Додати в послідовність</span></button>
+      </span>
+      <button type="button" class="btn btn--ghost btn--sm btn--text" id="ld-bulk-reminder" disabled><span>Запланувати дію</span></button>
+      <button type="button" class="btn btn--ghost btn--sm btn--text" id="ld-bulk-demo" disabled>{{ icon('spark', 16) }}<span>Створити демо</span></button>
+      <button type="button" class="btn btn--ghost btn--sm btn--text" id="ld-bulk-verify" disabled>{{ icon('shield', 16) }}<span>Перевірити сайти</span></button>
+      <button type="button" class="btn btn--ghost btn--sm btn--text" id="ld-bulk-export" disabled>{{ icon('sheet', 16) }}<span>Експорт вибраних</span></button>
+    </div>
+  </div>
+
+<dialog class="dialog" id="ld-add-dialog">
+  <form class="form" id="ld-add-form" novalidate>
+    <h2>Новий бізнес</h2>
+    <p class="dialog__lead">Бізнес, якого немає в OpenStreetMap: додається в базу з джерелом «вручну». Обов'язкова лише назва.</p>
+    <label class="field"><span>Назва *</span><input type="text" name="name" maxlength="255" required></label>
+    <div class="grid grid--two">
+      <label class="field"><span>Категорія</span><select name="category_id" id="ld-add-category"></select></label>
+      <label class="field"><span>Місто</span><input type="text" name="city_name" maxlength="255" list="ld-city-list"></label>
+    </div>
+    <label class="field"><span>Адреса</span><input type="text" name="address" maxlength="500"></label>
+    <div class="grid grid--two">
+      <label class="field"><span>Телефон</span><input type="tel" name="phone" maxlength="100" placeholder="067 123 45 67"></label>
+      <label class="field"><span>Email</span><input type="email" name="email" maxlength="254"></label>
+    </div>
+    <label class="field"><span>Сайт (якщо є)</span><input type="text" name="website_url" maxlength="1000" placeholder="https://"></label>
+    <div class="grid grid--two">
+      <label class="field"><span>CRM-статус</span><select name="crm_status" id="ld-add-status"></select></label>
+      <label class="field"><span>Пріоритет</span><select name="priority" id="ld-add-priority"></select></label>
+    </div>
+    <label class="field"><span>Нотатка</span><textarea class="is-plain" name="note" rows="3" maxlength="5000"></textarea></label>
+    <div class="note note--warning" id="ld-add-dups" hidden></div>
+    <div class="form__actions">
+      <button type="submit" class="btn btn--primary btn--text" id="ld-add-save"><span>Додати</span></button>
+      <button type="button" class="btn btn--ghost btn--text" data-close><span>Скасувати</span></button>
+    </div>
+  </form>
+</dialog>
+<datalist id="ld-city-list"></datalist>
+
+<dialog class="dialog" id="ld-note-dialog">
+  <form class="form" id="ld-note-form" novalidate>
+    <h2>Записати взаємодію</h2>
+    <p class="dialog__lead" id="ld-note-lead"></p>
+    <div class="grid grid--two">
+      <label class="field"><span>Тип</span><select name="kind" id="ld-note-kind"></select></label>
+      <label class="field"><span>Коли</span><input type="datetime-local" name="occurred_at" required></label>
+    </div>
+    <label class="field"><span>Текст</span><textarea class="is-plain" name="text" rows="4" maxlength="5000" required></textarea></label>
+    <label class="check" id="ld-note-close" hidden><input type="checkbox" name="close_reminder"><span id="ld-note-close-text"></span></label>
+    <div class="form__actions">
+      <button type="submit" class="btn btn--primary btn--text"><span>Зберегти</span></button>
+      <button type="button" class="btn btn--ghost btn--text" data-close><span>Скасувати</span></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="ld-reminder-dialog">
+  <form class="form" id="ld-reminder-form" novalidate>
+    <h2>Запланувати дію</h2>
+    <p class="dialog__lead" id="ld-reminder-lead"></p>
+    <label class="field"><span>Дата й час</span><input type="datetime-local" name="due_at" id="ld-reminder-due" required></label>
+    <div id="ld-reminder-presets"></div>
+    <label class="field"><span>Що зробити</span><input type="text" name="text" maxlength="1000" placeholder="Передзвонити, надіслати демо…" required></label>
+    <div class="form__actions">
+      <button type="submit" class="btn btn--primary btn--text"><span>Запланувати</span></button>
+      <button type="button" class="btn btn--ghost btn--text" data-close><span>Скасувати</span></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="ld-view-dialog">
+  <form class="form" id="ld-view-form" novalidate>
+    <h2>Зберегти вигляд</h2>
+    <p class="dialog__lead" id="ld-view-lead"></p>
+    <label class="field"><span>Назва</span><input type="text" name="name" maxlength="60" placeholder="Гарячі без сайту у Львові" required></label>
+    <label class="check small"><input type="checkbox" name="pinned" checked><span>Показувати в бічному меню</span></label>
+    <div class="form__actions">
+      <button type="submit" class="btn btn--primary btn--text"><span>Зберегти</span></button>
+      <button type="button" class="btn btn--ghost btn--text" data-close><span>Скасувати</span></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog ld-views-dialog" id="ld-views-dialog">
+  <div class="form">
+    <h2>Збережені вигляди</h2>
+    <p class="dialog__lead">Вигляд — збережені фільтри й сортування списку. Порядок тут — порядок у списку й у бічному меню.</p>
+    <ul class="ld-views-list" id="ld-views-list"></ul>
+    <div class="form__actions">
+      <button type="button" class="btn btn--ghost btn--text" data-close><span>Готово</span></button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="dialog" id="ld-tag-dialog">
+  <form class="form" id="ld-tag-form" novalidate>
+    <h2>Нова мітка</h2>
+    <p class="dialog__lead">Мітка — довільна позначка ліда («Зацікавились демо», «Партнер», «Повторно в березні»). Вона не змінює статус чи оцінку.</p>
+    <label class="field"><span>Назва</span><input type="text" name="name" maxlength="40" required></label>
+    <fieldset class="ps-colors" id="ld-tag-colors"><legend class="small muted">Колір</legend></fieldset>
+    <div class="form__actions">
+      <button type="submit" class="btn btn--primary btn--text"><span>Створити</span></button>
+      <button type="button" class="btn btn--ghost btn--text" data-close><span>Скасувати</span></button>
+    </div>
+  </form>
+</dialog>
+
+<script type="application/json" id="crm-meta">{{ meta_json }}</script>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/crm.css">
+<link rel="stylesheet" href="/static/css/export.css">
+<link rel="stylesheet" href="/static/css/sequences.css">
+<link rel="stylesheet" href="/static/css/sales.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/export-dialog.js" defer></script>
+<script src="/static/js/lead-queue.js" defer></script>
+<script src="/static/js/leads.js" defer></script>
+<script src="/static/js/leads-sequences.js" defer></script>
+<script src="/static/js/bulk-demo.js" defer></script>
+{% endblock %}

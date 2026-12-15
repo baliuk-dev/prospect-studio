@@ -1,0 +1,14 @@
+{% import "components/macros.html" as m with context %}
+<div class="ag-wrap ag-questions">
+{{ m.head(s, c, '', 'ag-head--split') }}
+{% if c.items %}
+<div class="ag-acc">
+{% for i in c.items %}
+<details class="ag-glass ag-acc__item" data-reveal>
+<summary><span class="ag-acc__q"{{ ed(i, 'question') }}>{{ i.question }}</span><span class="ag-acc__sign" aria-hidden="true"></span></summary>
+<div class="ag-acc__a"{{ ed(i, 'answer') }}>{{ i.answer|paras }}</div>
+</details>
+{% endfor %}
+</div>
+{% else %}{{ m.ph(s, 'items') }}{% endif %}
+</div>

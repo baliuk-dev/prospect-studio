@@ -1,0 +1,14 @@
+{% import "components/macros.html" as m with context %}
+<div class="cp-wrap cp-about">
+<div class="cp-about__grid">
+<div class="cp-about__text">
+{{ m.head(s, c) }}
+{% if c.body %}<div class="cp-prose" data-reveal{{ ed(c, 'body') }}>{{ c.body|paras }}</div>{% endif %}
+{% if c.facts %}<dl class="cp-stats">{% for f in c.facts %}<div data-reveal><dt{{ ed(f, 'label') }}>{{ f.label }}</dt><dd{{ ed(f, 'value') }}>{{ f.value }}</dd></div>{% endfor %}</dl>{% endif %}
+</div>
+<div class="cp-about__media">
+{% if image(c.image) or preview %}<figure class="cp-frame cp-frame--a" data-parallax="slow">{{ m.pic(c.image, c.heading or s.title, 'cp-frame__img', c, 'image', s) }}</figure>{% endif %}
+{% if image(c.image_2) %}<figure class="cp-frame cp-frame--b" data-parallax>{{ m.pic(c.image_2, c.heading or s.title, 'cp-frame__img', c, 'image_2') }}</figure>{% endif %}
+</div>
+</div>
+</div>

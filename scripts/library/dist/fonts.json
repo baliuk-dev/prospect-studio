@@ -1,0 +1,426 @@
+{
+ "cormorant": {
+  "package": "@fontsource-variable/cormorant",
+  "version": "5.3.0",
+  "license": "OFL-1.1",
+  "family": "cormorant",
+  "css_family": "Cormorant Variable",
+  "subsets": [
+   "latin",
+   "cyrillic",
+   "cyrillic-ext"
+  ],
+  "styles": [
+   "normal",
+   "italic"
+  ],
+  "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№",
+  "files": [
+   {
+    "file": "cormorant-latin-wght-normal.woff2",
+    "subset": "latin",
+    "sha256": "766e1b19fa74895763cef708f4b360b887e5a836725869ca672a0753bf19bd53",
+    "size": 35340,
+    "weight": "300 700",
+    "style": "normal",
+    "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+   },
+   {
+    "file": "cormorant-cyrillic-wght-normal.woff2",
+    "subset": "cyrillic",
+    "sha256": "cd2f59cc00e177e6263f413dc1995ca1648023a1c94e5d5e2dbeea8dac443229",
+    "size": 22048,
+    "weight": "300 700",
+    "style": "normal",
+    "unicode_range": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+   },
+   {
+    "file": "cormorant-cyrillic-ext-wght-normal.woff2",
+    "subset": "cyrillic-ext",
+    "sha256": "a5b592533efe6d846672c97c62d4a1d25b7f4614f35c7db387e2bbb5b34e8d2d",
+    "size": 23100,
+    "weight": "300 700",
+    "style": "normal",
+    "unicode_range": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+   },
+   {
+    "file": "cormorant-latin-wght-italic.woff2",
+    "subset": "latin",
+    "sha256": "6083e8c70461baccba95129ff8c91624f81b7d29a806a18b5d5916eaa44f03c3",
+    "size": 38140,
+    "weight": "300 700",
+    "style": "italic",
+    "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+   },
+   {
+    "file": "cormorant-cyrillic-wght-italic.woff2",
+    "subset": "cyrillic",
+    "sha256": "8c18ac3689771ce85ad2592351a763123ea543530f2d4bafdb43233fba3b1d96",
+    "size": 22208,
+    "weight": "300 700",
+    "style": "italic",
+    "unicode_range": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+   },
+   {
+    "file": "cormorant-cyrillic-ext-wght-italic.woff2",
+    "subset": "cyrillic-ext",
+    "sha256": "3792cec536fb3b2f03fa490b6f47ce2ecbc54d0777d16e64330f1f193dc59f8b",
+    "size": 24876,
+    "weight": "300 700",
+    "style": "italic",
+    "unicode_range": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+   }
+  ],
+  "verified_at": "2026-11-09"
+ },
+ "commissioner": {
+  "package": "@fontsource-variable/commissioner",
+  "version": "5.3.0",
+  "license": "OFL-1.1",
+  "family": "commissioner",
+  "css_family": "Commissioner Variable",
+  "subsets": [
+   "latin",
+   "cyrillic",
+   "cyrillic-ext"
+  ],
+  "styles": [
+   "normal"
+  ],
+  "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№",
+  "files": [
+   {
+    "file": "commissioner-latin-wght-normal.woff2",
+    "subset": "latin",
+    "sha256": "e3d539b926881fbb3592788297eee24d6d179c1c06dbad36805fc722775247ce",
+    "size": 36700,
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+   },
+   {
+    "file": "commissioner-cyrillic-wght-normal.woff2",
+    "subset": "cyrillic",
+    "sha256": "1cb81390574ac797658ecabb9d6c50648b01506909c9b0c0c315fbe89f83a689",
+    "size": 26188,
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+   },
+   {
+    "file": "commissioner-cyrillic-ext-wght-normal.woff2",
+    "subset": "cyrillic-ext",
+    "sha256": "dc67c8d7ffa7feb421d5895b89a0f0f0e5bf3e86b79d59aa60dc9070efbf65c4",
+    "size": 28068,
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+   }
+  ],
+  "verified_at": "2026-11-09"
+ },
+ "onest": {
+  "package": "@fontsource-variable/onest",
+  "version": "5.3.1",
+  "license": "OFL-1.1",
+  "family": "onest",
+  "css_family": "Onest Variable",
+  "subsets": [
+   "latin",
+   "cyrillic",
+   "cyrillic-ext"
+  ],
+  "styles": [
+   "normal"
+  ],
+  "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№",
+  "files": [
+   {
+    "file": "onest-latin-wght-normal.woff2",
+    "subset": "latin",
+    "sha256": "052df74533250c2e0ca0c4bdd32de594e107d99c1648e63820ef9c6142067828",
+    "size": 33760,
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+   },
+   {
+    "file": "onest-cyrillic-wght-normal.woff2",
+    "subset": "cyrillic",
+    "sha256": "68e5e01d6265bd68967746d4f5a9d18d0e6cbb5d15583c7082d6384ab1229b27",
+    "size": 15860,
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+   },
+   {
+    "file": "onest-cyrillic-ext-wght-normal.woff2",
+    "subset": "cyrillic-ext",
+    "sha256": "268f03691b3d06e57abcf20f9277e314ea8784298983aab5b40c1b91965027e1",
+    "size": 10540,
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+   }
+  ],
+  "verified_at": "2026-11-09"
+ },
+ "golos-text": {
+  "package": "@fontsource-variable/golos-text",
+  "version": "5.3.0",
+  "license": "OFL-1.1",
+  "family": "golos-text",
+  "css_family": "Golos Text Variable",
+  "subsets": [
+   "latin",
+   "cyrillic",
+   "cyrillic-ext"
+  ],
+  "styles": [
+   "normal"
+  ],
+  "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№",
+  "files": [
+   {
+    "file": "golos-text-latin-wght-normal.woff2",
+    "subset": "latin",
+    "sha256": "9a69d0aa4734c4022224c002a3d944a702e0204972a49d892789f5668b922c2a",
+    "size": 37916,
+    "weight": "400 900",
+    "style": "normal",
+    "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+   },
+   {
+    "file": "golos-text-cyrillic-wght-normal.woff2",
+    "subset": "cyrillic",
+    "sha256": "17d048ca05cb1218af3c0d6dcdf882989e6d1cc5dcb598ea50eaf54850ff7229",
+    "size": 22032,
+    "weight": "400 900",
+    "style": "normal",
+    "unicode_range": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+   },
+   {
+    "file": "golos-text-cyrillic-ext-wght-normal.woff2",
+    "subset": "cyrillic-ext",
+    "sha256": "70cf502d77aa23c8a573db8853f20a8db705d18414d170f257a9e939113aad47",
+    "size": 17508,
+    "weight": "400 900",
+    "style": "normal",
+    "unicode_range": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+   }
+  ],
+  "verified_at": "2026-11-09"
+ },
+ "unbounded": {
+  "package": "@fontsource-variable/unbounded",
+  "version": "5.3.0",
+  "license": "OFL-1.1",
+  "family": "unbounded",
+  "css_family": "Unbounded Variable",
+  "subsets": [
+   "latin",
+   "cyrillic",
+   "cyrillic-ext"
+  ],
+  "styles": [
+   "normal"
+  ],
+  "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№",
+  "files": [
+   {
+    "file": "unbounded-latin-wght-normal.woff2",
+    "subset": "latin",
+    "sha256": "22f9b928aa3928a896340422b54d690fbb5875c30eae4c106f029c61f2289fd6",
+    "size": 50904,
+    "weight": "200 900",
+    "style": "normal",
+    "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+   },
+   {
+    "file": "unbounded-cyrillic-wght-normal.woff2",
+    "subset": "cyrillic",
+    "sha256": "e30bf6a6063b6a47232bbd657e24c7cf4fdaf76fc2c50d92d9ee63e2ad2087cf",
+    "size": 31424,
+    "weight": "200 900",
+    "style": "normal",
+    "unicode_range": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+   },
+   {
+    "file": "unbounded-cyrillic-ext-wght-normal.woff2",
+    "subset": "cyrillic-ext",
+    "sha256": "f25c38d28da3d57b68419590e7165c382e99bab3548baf4a498af93f87d3e518",
+    "size": 1840,
+    "weight": "200 900",
+    "style": "normal",
+    "unicode_range": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+   }
+  ],
+  "verified_at": "2026-11-09"
+ },
+ "manrope": {
+  "package": "@fontsource-variable/manrope",
+  "version": "5.3.0",
+  "license": "OFL-1.1",
+  "family": "manrope",
+  "css_family": "Manrope Variable",
+  "subsets": [
+   "latin",
+   "cyrillic",
+   "cyrillic-ext"
+  ],
+  "styles": [
+   "normal"
+  ],
+  "coverage": "AaZzАаЯяҐґЄєІіЇї₴’«»—№",
+  "files": [
+   {
+    "file": "manrope-latin-wght-normal.woff2",
+    "subset": "latin",
+    "sha256": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",
+    "size": 24836,
+    "weight": "200 800",
+    "style": "normal",
+    "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+   },
+   {
+    "file": "manrope-cyrillic-wght-normal.woff2",
+    "subset": "cyrillic",
+    "sha256": "c268b459a9329e59fecf39a17618efd44c71735532048d60b12aab76a8c14914",
+    "size": 14500,
+    "weight": "200 800",
+    "style": "normal",
+    "unicode_range": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+   },
+   {
+    "file": "manrope-cyrillic-ext-wght-normal.woff2",
+    "subset": "cyrillic-ext",
+    "sha256": "de37de877dc17e4577341fa68bb5cb526b53d54cb29721e674208546a3c7849d",
+    "size": 2552,
+    "weight": "200 800",
+    "style": "normal",
+    "unicode_range": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+   }
+  ],
+  "verified_at": "2026-11-09"
+ },
+ "noto-serif-display": {
+  "package": "@fontsource-variable/noto-serif-display",
+  "version": "5.3.0",
+  "license": "OFL-1.1",
+  "family": "noto-serif-display",
+  "css_family": "Noto Serif Display Variable",
+  "subsets": [
+   "latin",
+   "cyrillic",
+   "cyrillic-ext"
+  ],
+  "styles": [
+   "normal",
+   "italic"
+  ],
+  "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№",
+  "files": [
+   {
+    "file": "noto-serif-display-latin-wght-normal.woff2",
+    "subset": "latin",
+    "sha256": "5343443b8fd91607b1b610a5a5a68ed74b682c28825d2c19a9f0ee6f04b36a60",
+    "size": 41232,
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+   },
+   {
+    "file": "noto-serif-display-cyrillic-wght-normal.woff2",
+    "subset": "cyrillic",
+    "sha256": "69afe38c1984c114c8ca9bc3bf3d59cf0fe87f18b4e38bdb0755f21aa3279a27",
+    "size": 27572,
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+   },
+   {
+    "file": "noto-serif-display-cyrillic-ext-wght-normal.woff2",
+    "subset": "cyrillic-ext",
+    "sha256": "4ac5a9f6df7d1047be3cc63e2ad1f4d4ed3d06425832582363879056a86005af",
+    "size": 85116,
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+   },
+   {
+    "file": "noto-serif-display-latin-wght-italic.woff2",
+    "subset": "latin",
+    "sha256": "77309ca264d577cdeb54d1aa60d2670f669e91b6ab000175207d8d1190368eaf",
+    "size": 49264,
+    "weight": "100 900",
+    "style": "italic",
+    "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+   },
+   {
+    "file": "noto-serif-display-cyrillic-wght-italic.woff2",
+    "subset": "cyrillic",
+    "sha256": "3e96c23055e2888c7c30aead1551933b89dbc04b143de5709e544b75ef02f0fd",
+    "size": 35008,
+    "weight": "100 900",
+    "style": "italic",
+    "unicode_range": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+   },
+   {
+    "file": "noto-serif-display-cyrillic-ext-wght-italic.woff2",
+    "subset": "cyrillic-ext",
+    "sha256": "0e979c15a28553a5f313a905d943e6f63efae669842d2138f9260d6130905399",
+    "size": 105420,
+    "weight": "100 900",
+    "style": "italic",
+    "unicode_range": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+   }
+  ],
+  "verified_at": "2026-11-10"
+ },
+ "montserrat": {
+  "package": "@fontsource-variable/montserrat",
+  "version": "5.3.0",
+  "license": "OFL-1.1",
+  "family": "montserrat",
+  "css_family": "Montserrat Variable",
+  "subsets": [
+   "latin",
+   "cyrillic",
+   "cyrillic-ext"
+  ],
+  "styles": [
+   "normal"
+  ],
+  "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№",
+  "files": [
+   {
+    "file": "montserrat-latin-wght-normal.woff2",
+    "subset": "latin",
+    "sha256": "06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879",
+    "size": 37956,
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+   },
+   {
+    "file": "montserrat-cyrillic-wght-normal.woff2",
+    "subset": "cyrillic",
+    "sha256": "a187b077090fe8ae3fd2d7496aabbeae604819c718a282e0afc92df72b450766",
+    "size": 23828,
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+   },
+   {
+    "file": "montserrat-cyrillic-ext-wght-normal.woff2",
+    "subset": "cyrillic-ext",
+    "sha256": "0f7f5f2fbb4eae126790fe6f01659ab3ee0806e8038a941908e893020569f51a",
+    "size": 26368,
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+   }
+  ],
+  "verified_at": "2026-11-10"
+ }
+}

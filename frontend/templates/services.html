@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block topbar_actions %}
+{% if stage115 %}<button type="button" class="btn btn--primary btn--text" id="sv-new">{{ icon('plus', 16) }}<span>Нова послуга</span></button>{% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Каталог того, що ти продаєш: окремі послуги, пакети (з переліком, що входить) і додаткові витрати на кшталт домену й хостингу. Пропозиція копіює назву й ціну, тож зміна каталогу не змінює вже створені пропозиції. Ціни-приклади після встановлення — заміни на свої.</p>
+</section>
+
+{% include "_sales_tabs.html" %}
+
+{% if upgrade_hint %}
+<p class="note note--warning" id="sv-upgrade">{{ upgrade_hint }}</p>
+{% else %}
+<div class="sq-layout" id="sv-root">
+  <article class="card" data-reveal>
+    <div class="lf-head"><h2 class="card__title">Каталог<span class="lc-count" id="sv-count"></span></h2></div>
+    <ul class="sv-list" id="sv-list"><li class="muted small">Завантаження…</li></ul>
+  </article>
+
+  <div class="lc-col">
+    <article class="card" id="sv-editor" data-reveal>
+      <div class="lf-head">
+        <h2 class="card__title" id="sv-editor-title">Нова послуга</h2>
+        <button type="button" class="btn btn--ghost btn--sm btn--text btn--danger" id="sv-delete" hidden><span>Видалити</span></button>
+      </div>
+      <form class="sq-form" id="sv-form" novalidate>
+        <div class="row">
+          <label class="field"><span>Тип</span><select name="kind" id="sv-kind"></select></label>
+          <label class="field"><span>Назва</span><input type="text" name="name" maxlength="200" required placeholder="Сайт-візитка"></label>
+        </div>
+        <label class="field field--text"><span>Опис</span><textarea class="is-plain" name="description" rows="2" maxlength="2000"></textarea></label>
+        <label class="field field--text" id="sv-includes-wrap"><span>Що входить у пакет (кожен пункт з нового рядка)</span><textarea class="is-plain" name="includes" rows="4"></textarea></label>
+        <div class="pe-row">
+          <label class="field"><span>Ціна</span><input type="text" inputmode="decimal" name="price" autocomplete="off" required placeholder="8 000"></label>
+          <label class="field"><span>Валюта</span><select name="currency" id="sv-currency"></select></label>
+          <label class="field"><span>Оплата</span><select name="billing" id="sv-billing"></select></label>
+        </div>
+        <div class="pe-row">
+          <label class="field"><span>Одиниця</span><input type="text" name="unit" maxlength="30" placeholder="послуга, сайт, міс"></label>
+          <label class="field"><span>Порядок у списку</span><input type="number" name="position" min="0" max="100000" step="1"></label>
+          <label class="check small sv-active"><input type="checkbox" name="is_active" checked><span>Активна (видно при створенні пропозиції)</span></label>
+        </div>
+        <div class="form__actions"><button type="submit" class="btn btn--primary btn--sm btn--text" id="sv-save"><span>Зберегти</span></button></div>
+      </form>
+    </article>
+
+    <article class="card" id="sv-settings-card" data-reveal>
+      <h2 class="card__title">Налаштування пропозицій</h2>
+      <form class="sq-form" id="sv-settings" novalidate>
+        <p class="muted small">Курс — скільки гривень за одиницю валюти. Використовується, коли ціна з каталогу в іншій валюті, і для «Перерахувати ціни за курсом». Застосунок не завантажує курс з інтернету.</p>
+        <div class="pe-row">
+          <label class="field"><span>1 $ = … грн</span><input type="text" inputmode="decimal" name="rate_usd" autocomplete="off" placeholder="41,25"></label>
+          <label class="field"><span>1 € = … грн</span><input type="text" inputmode="decimal" name="rate_eur" autocomplete="off" placeholder="44,80"></label>
+          <label class="field"><span>Валюта нових пропозицій</span><select name="default_currency" id="sv-default-currency"></select></label>
+        </div>
+        <div class="pe-row">
+          <label class="field"><span>Податок за замовчуванням</span><select name="tax_mode" id="sv-tax-mode"></select></label>
+          <label class="field"><span>Назва податку</span><input type="text" name="tax_label" maxlength="40"></label>
+          <label class="field"><span>Ставка, %</span><input type="text" inputmode="decimal" name="tax_rate" autocomplete="off"></label>
+        </div>
+        <label class="field"><span>Пропозиція дійсна, днів</span><input type="number" name="validity_days" min="1" max="365" step="1"></label>
+        <label class="field field--text"><span>Вступ за замовчуванням</span><textarea class="is-plain" name="intro" rows="3" maxlength="3000"></textarea></label>
+        <label class="field field--text"><span>Умови за замовчуванням</span><textarea class="is-plain" name="terms" rows="3" maxlength="5000" placeholder="Передоплата 50 %, решта після запуску. Строк — 7 робочих днів."></textarea></label>
+        <div class="form__actions"><button type="submit" class="btn btn--primary btn--sm btn--text" id="sv-settings-save"><span>Зберегти налаштування</span></button></div>
+      </form>
+    </article>
+  </div>
+</div>
+{% endif %}
+
+<script type="application/json" id="crm-meta">{{ meta_json }}</script>
+<script type="application/json" id="sales-meta">{{ sales_meta_json }}</script>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/crm.css">
+<link rel="stylesheet" href="/static/css/sequences.css">
+<link rel="stylesheet" href="/static/css/sales.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/sales-common.js" defer></script>
+<script src="/static/js/services.js" defer></script>
+{% endblock %}

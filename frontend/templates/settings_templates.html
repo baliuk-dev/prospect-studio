@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Тексти для дзвінків, месенджерів і листів зі змінними на кшталт <code>{{ '{{name}}' }}</code> або <code>{{ '{{city}}' }}</code>. Значення беруться лише з картки ліда й твого профілю; якщо якогось немає, текст не буде готовий, доки його не заповниш, — застосунок нічого не вигадує. Повідомлення ніколи не надсилаються автоматично: картка ліда відкриває твій месенджер чи пошту з готовим текстом, а «Надіслати» натискаєш ти.</p>
+</section>
+
+{% include "_settings_tabs.html" %}
+
+{% if upgrade_hint %}<p class="note note--warning" id="cm-upgrade">{{ upgrade_hint }}</p>{% endif %}
+
+<div class="cm-page" id="cm-templates"{% if not stage113 %} hidden{% endif %}>
+  <article class="card" data-reveal>
+    <div class="lf-head">
+      <h2 class="card__title">Шаблони<span class="lc-count" id="cm-count"></span></h2>
+      <div class="cm-tools">
+        <label class="field field--inline"><span>Канал</span><select id="cm-filter-channel"><option value="">Усі</option></select></label>
+        <button type="button" class="btn btn--primary btn--sm btn--text" id="cm-new">{{ icon('plus', 16) }}<span>Новий шаблон</span></button>
+      </div>
+    </div>
+    <ul class="cm-list" id="cm-list"><li class="muted small">Завантаження…</li></ul>
+  </article>
+
+  <article class="card cm-editor" id="cm-editor" hidden data-reveal>
+    <h2 class="card__title" id="cm-editor-title">Новий шаблон</h2>
+    <form class="form" id="cm-form" novalidate>
+      <div class="grid grid--two">
+        <label class="field"><span>Назва</span><input name="name" maxlength="120" required></label>
+        <label class="field"><span>Канал</span><select name="channel" id="cm-channel"></select></label>
+        <label class="field"><span>Ніша</span><select name="category_id" id="cm-category"><option value="">Усі ніші</option></select></label>
+        <label class="field" id="cm-subject-field" hidden><span>Тема листа</span><input name="subject" maxlength="200"></label>
+      </div>
+      <label class="field"><span>Текст</span><textarea class="is-plain" name="body" id="cm-body" rows="8" maxlength="5000" required></textarea></label>
+      <div class="cm-vars" id="cm-vars" aria-label="Змінні: клік вставляє змінну в текст"></div>
+      <label class="check"><input type="checkbox" name="is_active" checked><span>Показувати в картці ліда</span></label>
+      <div class="cm-preview">
+        <h3 class="lf-sub">Як виглядатиме <span class="muted small" id="cm-preview-note">(на прикладі)</span></h3>
+        <ul class="cm-errors" id="cm-errors" hidden></ul>
+        <p class="cm-preview__subject" id="cm-preview-subject" hidden></p>
+        <pre class="cm-preview__text" id="cm-preview"></pre>
+        <p class="muted small" id="cm-missing" hidden></p>
+      </div>
+      <div class="form__actions">
+        <button type="submit" class="btn btn--primary btn--text"><span>Зберегти</span></button>
+        <button type="button" class="btn btn--ghost btn--text" id="cm-cancel"><span>Скасувати</span></button>
+      </div>
+    </form>
+  </article>
+</div>
+<script type="application/json" id="crm-meta">{{ meta_json }}</script>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/crm.css">
+<link rel="stylesheet" href="/static/css/comms.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/settings-templates.js" defer></script>
+{% endblock %}

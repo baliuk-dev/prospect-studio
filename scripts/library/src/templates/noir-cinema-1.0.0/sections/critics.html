@@ -1,0 +1,14 @@
+{% import "components/macros.html" as m with context %}
+<div class="nc-wrap nc-critics">
+{{ m.head(s, c, 'Що кажуть гості') }}
+{% if c.items %}
+<ul class="nc-quotes{% if c.items|length == 1 %} nc-quotes--one{% endif %}">
+{% for i in c.items %}
+<li class="nc-quote" data-reveal>
+<blockquote><p{{ ed(i, 'quote') }}>{{ i.quote }}</p></blockquote>
+{% if i.author or i.source %}<p class="nc-quote__by">{% if i.author %}<span{{ ed(i, 'author') }}>{{ i.author }}</span>{% endif %}{% if i.source %}<small{{ ed(i, 'source') }}>{{ i.source }}</small>{% endif %}</p>{% endif %}
+</li>
+{% endfor %}
+</ul>
+{% else %}{{ m.ph(s, 'items') }}{% endif %}
+</div>

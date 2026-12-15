@@ -1,0 +1,16 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+{% set has_img = image(c.image) or image(c.image_2) %}
+<div class="wrap about about--{{ s.variant }}{% if not has_img %} about--noimg{% endif %}">
+<div class="about__text">
+{{ m.head(s, c) }}
+{% if c.body %}<div class="prose rv"{{ ed(c, 'body') }}>{{ c.body|paras }}</div>{% endif %}
+{% if c.facts %}<dl class="facts">{% for f in c.facts %}<div class="fact rv"><dt{{ ed(f, 'label') }}>{{ f.label }}</dt><dd{{ ed(f, 'value') }}>{{ f.value }}</dd></div>{% endfor %}</dl>{% endif %}
+</div>
+{% if has_img or preview %}
+<div class="about__media">
+{{ m.pic(c.image, c.heading or s.title, 'about__img rv', s, 'image', own=c, fk='image') }}
+{% if image(c.image_2) %}{{ m.pic(c.image_2, c.heading or s.title, 'about__img about__img--2 rv', own=c, fk='image_2') }}{% endif %}
+</div>
+{% endif %}
+</div>

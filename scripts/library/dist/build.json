@@ -1,0 +1,98 @@
+{
+ "built_at": "2026-11-10T14:09:23.700Z",
+ "node": "v24.15.0",
+ "esbuild": "0.28.2",
+ "three": "0.187.0",
+ "bundle": {
+  "file": "dist/ps-scenes.js",
+  "entry": "scenes/index.js",
+  "raw": 544474,
+  "gzip": 136870,
+  "sha256": "218b8b22a53e2babeed53fb670529e8f346ad85643afc360ee4dabec5c4d4924",
+  "reproducible": true,
+  "scan": {
+   "eval(": 0,
+   "new Function": 0,
+   "importScripts": 0,
+   "fetch(": 0,
+   "XMLHttpRequest": 0,
+   "WebSocket": 0,
+   "Worker(": 0,
+   "sendBeacon": 0
+  },
+  "urls": [
+   "http://www.w3.org/1999/xhtml"
+  ]
+ },
+ "bundle2": {
+  "file": "dist/ps-scenes-2.js",
+  "entry": "scenes/index2.js",
+  "raw": 553646,
+  "gzip": 140331,
+  "sha256": "cc0a17e982ab4bd0e03e3ade73e057425b1c01848510e76748917a727e5b44c6",
+  "reproducible": true,
+  "scan": {
+   "eval(": 0,
+   "new Function": 0,
+   "importScripts": 0,
+   "fetch(": 0,
+   "XMLHttpRequest": 0,
+   "WebSocket": 0,
+   "Worker(": 0,
+   "sendBeacon": 0
+  },
+  "urls": [
+   "http://www.w3.org/1999/xhtml"
+  ]
+ },
+ "fonts": {
+  "cormorant": {
+   "version": "5.3.0",
+   "files": 6,
+   "bytes": 165712,
+   "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№"
+  },
+  "commissioner": {
+   "version": "5.3.0",
+   "files": 3,
+   "bytes": 90956,
+   "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№"
+  },
+  "onest": {
+   "version": "5.3.1",
+   "files": 3,
+   "bytes": 60160,
+   "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№"
+  },
+  "golos-text": {
+   "version": "5.3.0",
+   "files": 3,
+   "bytes": 77456,
+   "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№"
+  },
+  "unbounded": {
+   "version": "5.3.0",
+   "files": 3,
+   "bytes": 84168,
+   "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№"
+  },
+  "manrope": {
+   "version": "5.3.0",
+   "files": 3,
+   "bytes": 41888,
+   "coverage": "AaZzАаЯяҐґЄєІіЇї₴’«»—№"
+  },
+  "noto-serif-display": {
+   "version": "5.3.0",
+   "files": 6,
+   "bytes": 343612,
+   "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№"
+  },
+  "montserrat": {
+   "version": "5.3.0",
+   "files": 3,
+   "bytes": 88152,
+   "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№"
+  }
+ }
+}

@@ -1,0 +1,43 @@
+/* Stage 11.2: campaigns, market coverage, lead import. */
+.cp-list { display: grid; gap: var(--space-3); margin-bottom: var(--space-3); }
+.cp-fieldset { border: 0; padding: 0; margin: 0; }
+.cp-fieldset legend { font-size: 0.86rem; color: var(--text-dim); margin-bottom: 6px; }
+.cp-checks { display: grid; gap: 6px; align-content: start; padding-top: 4px; }
+.cp-job { display: grid; gap: 4px; }
+.cp-danger { color: var(--danger); }
+
+.cv-filters { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); margin-bottom: var(--space-3); }
+.cv-filters .field { min-width: 180px; margin: 0; }
+.cv-only { padding-bottom: 8px; }
+.cv-totals { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-3); font-size: 0.9rem; color: var(--text-dim); }
+.cv-totals strong { color: var(--text); font-variant-numeric: tabular-nums; }
+.cv-wrap { max-height: 70vh; }
+.cv-table th[scope="row"] { position: sticky; left: 0; background: var(--surface-2); z-index: 1; min-width: 160px; }
+.cv-table thead th { position: sticky; top: 0; z-index: 2; }
+.cv-col { writing-mode: horizontal-tb; min-width: 90px; font-size: 0.8rem; }
+.cv-region { display: block; font-weight: 400; }
+.cv-cell { text-align: center !important; font-variant-numeric: tabular-nums; }
+.cv-cell a { color: var(--text); text-decoration: none; display: block; }
+.cv-cell.is-empty { color: var(--text-dim); opacity: 0.5; }
+.cv-cell[data-level="1"] { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.cv-cell[data-level="2"] { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.cv-cell[data-level="3"] { background: color-mix(in srgb, var(--accent) 36%, transparent); }
+.cv-cell[data-level="4"] { background: color-mix(in srgb, var(--accent) 52%, transparent); }
+.cv-cell.is-stale, .cv-legend--stale { box-shadow: inset 0 -3px 0 var(--warning); }
+.cv-cell.is-unsearched a { font-style: italic; }
+.cv-legend { display: inline-block; width: 18px; height: 12px; vertical-align: middle; border-radius: 3px; background: var(--surface-2); }
+.cv-total-cell { font-weight: 600; }
+
+.im-upload { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); }
+.im-upload .field { flex: 1 1 320px; margin: 0; }
+.im-options { margin-top: var(--space-4); }
+.im-options fieldset { border: 0; padding: 0; margin: 0 0 var(--space-3); display: grid; gap: 6px; }
+.im-options legend { font-weight: 600; margin-bottom: 6px; }
+.im-indent { margin-left: 26px; }
+.im-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-3); }
+.im-summary dd { font-size: 1.3rem; font-weight: 600; margin: 0; font-variant-numeric: tabular-nums; }
+.im-summary dt { color: var(--text-dim); font-size: 0.84rem; }
+.im-history { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+
+/* Stage 12.4: «Відкрити знайдені в Leads» of the last run. */
+.cp-leads { justify-self: start; margin-top: 4px; }

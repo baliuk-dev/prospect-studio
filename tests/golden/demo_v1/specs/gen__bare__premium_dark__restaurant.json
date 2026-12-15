@@ -1,0 +1,342 @@
+{
+ "schema_version": 1,
+ "meta": {
+  "title": "Тестовий заклад — Ресторан",
+  "description": "Ресторан «Тестовий заклад»: контакти, адреса й як нас знайти.",
+  "language": "uk",
+  "generator": "Prospect Studio",
+  "generated_at": "2026-01-15T09:30:00Z",
+  "show_demo_note": true
+ },
+ "business": {
+  "id": 1,
+  "name": "Тестовий заклад",
+  "category": "",
+  "city": "",
+  "region": "",
+  "address": "",
+  "phones": [],
+  "emails": [],
+  "socials": [],
+  "website": "",
+  "hours": [],
+  "hours_source": "",
+  "facts": [],
+  "lat": null,
+  "lon": null
+ },
+ "category": "restaurant",
+ "design_system": "premium_dark",
+ "theme": {
+  "palette": "gold",
+  "colors": {
+   "background": "#0d0c0a",
+   "surface": "#16140f",
+   "text": "#f3ede2",
+   "muted": "#a89f8f",
+   "accent": "#c9a96e",
+   "accent_2": "#8a6d3b",
+   "line": "#2a261e"
+  },
+  "fonts": {
+   "heading": "classic_serif",
+   "body": "system"
+  },
+  "spacing": "airy",
+  "radius": "sharp",
+  "container": "wide"
+ },
+ "components": {
+  "button": "square",
+  "card": "outline",
+  "header": "sticky",
+  "footer": "detailed"
+ },
+ "animation": {
+  "enabled": true,
+  "intensity": "subtle",
+  "smooth_scroll": true,
+  "hover": true
+ },
+ "responsive": {
+  "mobile_menu": "drawer",
+  "call_bar": false,
+  "mobile_columns": 1,
+  "reduce_decor": true
+ },
+ "sections": [
+  {
+   "id": "hero",
+   "title": "Головна",
+   "visible": true,
+   "in_nav": false,
+   "order": 1,
+   "variant": "full",
+   "preset": null,
+   "settings": {
+    "background": "default",
+    "align": "start",
+    "width": "normal",
+    "spacing": "normal",
+    "columns": 3,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "fade-in",
+    "stagger": true,
+    "duration": "slow",
+    "delay": 0,
+    "hover": "glow"
+   },
+   "type": "hero",
+   "content": {
+    "eyebrow": "Ресторан",
+    "title": "Тестовий заклад",
+    "subtitle": "",
+    "image": null,
+    "primary": {
+     "kind": "section",
+     "label": "Забронювати стіл",
+     "target": "booking"
+    },
+    "secondary": {
+     "kind": "section",
+     "label": "Меню",
+     "target": "menu"
+    },
+    "show_facts": true
+   }
+  },
+  {
+   "id": "concept",
+   "title": "Концепція",
+   "visible": true,
+   "in_nav": true,
+   "order": 2,
+   "variant": "split",
+   "preset": "concept",
+   "settings": {
+    "background": "default",
+    "align": "start",
+    "width": "normal",
+    "spacing": "normal",
+    "columns": 3,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "reveal",
+    "stagger": true,
+    "duration": "slow",
+    "delay": 0,
+    "hover": "glow"
+   },
+   "type": "about",
+   "content": {
+    "heading": "Концепція ресторану",
+    "lede": "",
+    "body": "",
+    "image": null,
+    "image_2": null,
+    "facts": []
+   }
+  },
+  {
+   "id": "menu",
+   "title": "Меню",
+   "visible": true,
+   "in_nav": true,
+   "order": 3,
+   "variant": "columns",
+   "preset": "menu",
+   "settings": {
+    "background": "default",
+    "align": "center",
+    "width": "normal",
+    "spacing": "normal",
+    "columns": 3,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "fade-in",
+    "stagger": true,
+    "duration": "slow",
+    "delay": 0,
+    "hover": "glow"
+   },
+   "type": "menu",
+   "content": {
+    "heading": "Меню",
+    "lede": "",
+    "items": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "signature",
+   "title": "Фірмові страви",
+   "visible": true,
+   "in_nav": true,
+   "order": 4,
+   "variant": "cards",
+   "preset": "signature",
+   "settings": {
+    "background": "default",
+    "align": "center",
+    "width": "normal",
+    "spacing": "normal",
+    "columns": 3,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "fade-in",
+    "stagger": true,
+    "duration": "slow",
+    "delay": 0,
+    "hover": "glow"
+   },
+   "type": "menu",
+   "content": {
+    "heading": "Фірмові страви",
+    "lede": "",
+    "items": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "interior",
+   "title": "Інтер'єр",
+   "visible": true,
+   "in_nav": true,
+   "order": 5,
+   "variant": "media",
+   "preset": "interior",
+   "settings": {
+    "background": "default",
+    "align": "start",
+    "width": "normal",
+    "spacing": "normal",
+    "columns": 3,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "reveal",
+    "stagger": true,
+    "duration": "slow",
+    "delay": 0,
+    "hover": "glow"
+   },
+   "type": "about",
+   "content": {
+    "heading": "Інтер'єр",
+    "lede": "",
+    "body": "",
+    "image": null,
+    "image_2": null,
+    "facts": []
+   }
+  },
+  {
+   "id": "gallery",
+   "title": "Галерея",
+   "visible": true,
+   "in_nav": true,
+   "order": 6,
+   "variant": "masonry",
+   "preset": null,
+   "settings": {
+    "background": "default",
+    "align": "center",
+    "width": "normal",
+    "spacing": "normal",
+    "columns": 3,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "reveal",
+    "stagger": true,
+    "duration": "slow",
+    "delay": 0,
+    "hover": "glow"
+   },
+   "type": "gallery",
+   "content": {
+    "heading": "Галерея",
+    "lede": "",
+    "images": []
+   }
+  },
+  {
+   "id": "booking",
+   "title": "Бронювання",
+   "visible": true,
+   "in_nav": true,
+   "order": 7,
+   "variant": "panel",
+   "preset": "reservation",
+   "settings": {
+    "background": "muted",
+    "align": "start",
+    "width": "normal",
+    "spacing": "normal",
+    "columns": 3,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "fade-in",
+    "stagger": true,
+    "duration": "slow",
+    "delay": 0,
+    "hover": "glow"
+   },
+   "type": "booking",
+   "content": {
+    "heading": "Бронювання столу",
+    "lede": "",
+    "primary": {
+     "kind": "none",
+     "label": "",
+     "target": ""
+    },
+    "secondary": {
+     "kind": "none",
+     "label": "",
+     "target": ""
+    },
+    "note": ""
+   }
+  },
+  {
+   "id": "contact",
+   "title": "Контакти",
+   "visible": true,
+   "in_nav": true,
+   "order": 8,
+   "variant": "split",
+   "preset": null,
+   "settings": {
+    "background": "default",
+    "align": "center",
+    "width": "normal",
+    "spacing": "normal",
+    "columns": 3,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "fade-in",
+    "stagger": true,
+    "duration": "slow",
+    "delay": 0,
+    "hover": "glow"
+   },
+   "type": "contact",
+   "content": {
+    "heading": "Контакти",
+    "lede": "",
+    "show_hours": true,
+    "show_map": true,
+    "show_socials": true,
+    "note": ""
+   }
+  }
+ ]
+}

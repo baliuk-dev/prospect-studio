@@ -1,0 +1,11 @@
+{% import "macros.html" as m with context %}
+<header class="hdr" data-header>
+<div class="wrap hdr__in">
+<a class="brand" href="#top">{{ biz.name }}</a>
+<nav class="nav" id="site-nav" aria-label="Розділи сайту">
+{{ m.navlist() }}
+{{ m.header_btn('btn--primary nav__cta') }}
+</nav>
+<div class="hdr__end">{{ m.header_btn() }}{{ m.burger() }}</div>
+</div>
+</header>

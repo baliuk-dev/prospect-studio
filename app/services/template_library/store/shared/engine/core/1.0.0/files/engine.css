@@ -1,0 +1,46 @@
+/* PROSPECT STUDIO motion engine 1.0.0 — scroll-driven reveal / parallax and the 3D stage.
+   Templates mark elements, the engine moves them:
+     data-reveal            fade + rise when the element enters the screen
+     data-reveal="mask"     the element is uncovered from the top (clip-path)
+     data-reveal="fade"     opacity only
+     data-parallax          drifts against the scroll ("slow" | "fast" for less / more)
+   Native CSS scroll-driven animations (animation-timeline: view()) when the browser has
+   them; otherwise motion.js writes the progress to --p and the rules below use it.
+   Nothing moves before motion.js picks a mode (html.ps-sda-css / html.ps-sda-js): no JS,
+   "Анімації шаблону" off (html.anim-off) or "Зменшити рух" = a static, fully visible page. */
+:root { --ps-rv-y: 28px; --ps-par: 1; --ps-rv-range: 26%; }
+html[data-intensity="subtle"] { --ps-rv-y: 14px; --ps-par: .5; --ps-rv-range: 20%; }
+html[data-intensity="expressive"] { --ps-rv-y: 52px; --ps-par: 1.7; --ps-rv-range: 34%; }
+[data-parallax] { --ps-par-k: 48px; }
+[data-parallax="slow"] { --ps-par-k: 24px; }
+[data-parallax="fast"] { --ps-par-k: 96px; }
+
+@keyframes ps-reveal { from { opacity: 0; transform: translate3d(0, var(--ps-rv-y), 0); } to { opacity: 1; transform: none; } }
+@keyframes ps-reveal-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ps-reveal-mask { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ps-parallax {
+  from { transform: translate3d(0, calc(var(--ps-par) * var(--ps-par-k)), 0); }
+  to { transform: translate3d(0, calc(var(--ps-par) * var(--ps-par-k) * -1), 0); }
+}
+
+@supports (animation-timeline: view()) {
+  html.ps-sda-css [data-reveal] { animation: ps-reveal linear both; animation-timeline: view(); animation-range: entry 0% cover var(--ps-rv-range); }
+  html.ps-sda-css [data-reveal="fade"] { animation-name: ps-reveal-fade; }
+  html.ps-sda-css [data-reveal="mask"] { animation-name: ps-reveal-mask; }
+  html.ps-sda-css [data-parallax] { animation: ps-parallax linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+}
+
+html.ps-sda-js [data-reveal] { opacity: var(--p, 0); transform: translate3d(0, calc((1 - var(--p, 0)) * var(--ps-rv-y)), 0); }
+html.ps-sda-js [data-reveal="fade"] { transform: none; }
+html.ps-sda-js [data-reveal="mask"] { opacity: 1; transform: none; clip-path: inset(0 0 calc((1 - var(--p, 0)) * 100%) 0); }
+html.ps-sda-js [data-parallax] { transform: translate3d(0, calc((1 - 2 * var(--p, .5)) * var(--ps-par) * var(--ps-par-k)), 0); }
+
+/* 3D stage: the template shows a poster; scene-loader.js adds the canvas and fades it in. */
+.ps-scene-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.4s ease; pointer-events: none; }
+[data-scene-state="live"] .ps-scene-canvas { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.ps-sda-css [data-reveal], html.ps-sda-css [data-parallax] { animation: none !important; }
+  html.ps-sda-js [data-reveal], html.ps-sda-js [data-parallax] { opacity: 1; transform: none; clip-path: none; }
+  .ps-scene-canvas { display: none; }
+}

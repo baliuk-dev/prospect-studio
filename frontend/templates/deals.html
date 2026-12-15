@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block topbar_actions %}
+{% if stage115 %}<button type="button" class="btn btn--primary btn--text" id="dl-new">{{ icon('plus', 16) }}<span>Нова угода</span></button>{% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Угода — конкретний продаж ліду: етап, сума, шанс і дата, коли очікуєш рішення. Пропозиція сама створює угоду й рухає її: надіслана — «Пропозиція», прийнята — «Виграна». «Зважена сума» = сума × шанс; з неї складається прогноз.</p>
+</section>
+
+{% include "_sales_tabs.html" %}
+
+{% if upgrade_hint %}
+<p class="note note--warning" id="dl-upgrade">{{ upgrade_hint }}</p>
+{% else %}
+<div id="dl-root">
+  <div class="sl-summary" id="dl-summary"></div>
+  <div class="sl-toolbar">
+    <input type="search" class="sl-search" id="dl-q" maxlength="200" placeholder="Назва угоди або клієнт" aria-label="Пошук угод" autocomplete="off">
+    <label class="check small"><input type="checkbox" id="dl-closed" checked><span>Показувати закриті</span></label>
+  </div>
+  <div class="dl-board" id="dl-board"><p class="muted small">Завантаження…</p></div>
+</div>
+{% endif %}
+
+<dialog class="dialog sl-dialog" id="dl-dialog" aria-labelledby="dl-dialog-title">
+  <form class="form" id="dl-form" method="dialog" novalidate>
+    <h2 id="dl-dialog-title">Угода</h2>
+    <div class="field sl-lead-pick" id="dl-lead-wrap">
+      <label for="dl-lead-q">Клієнт (лід)</label>
+      <input type="search" id="dl-lead-q" maxlength="200" placeholder="Почни вводити назву бізнесу" autocomplete="off">
+      <ul class="sl-lead-results" id="dl-lead-results" role="listbox" aria-label="Знайдені ліди"></ul>
+      <p class="small" id="dl-lead-picked" hidden></p>
+    </div>
+    <label class="field"><span>Назва</span><input type="text" name="title" maxlength="200" placeholder="Сайт для …"></label>
+    <div class="pe-row">
+      <label class="field"><span>Етап</span><select name="stage" id="dl-stage"></select></label>
+      <label class="field"><span>Сума</span><input type="text" inputmode="decimal" name="amount" autocomplete="off" placeholder="0"></label>
+      <label class="field"><span>Валюта</span><select name="currency" id="dl-currency"></select></label>
+    </div>
+    <div class="pe-row">
+      <label class="field"><span>Шанс, % (порожньо — за етапом)</span><input type="number" name="probability" min="0" max="100" step="1"></label>
+      <label class="field"><span>Очікуване рішення</span><input type="date" name="expected_close_on"></label>
+    </div>
+    <label class="field field--text"><span>Нотатка</span><textarea class="is-plain" name="note" rows="2" maxlength="5000"></textarea></label>
+    <label class="field" id="dl-lost-wrap"><span>Причина програшу</span><input type="text" name="lost_reason" maxlength="500" placeholder="Дорого, обрали інших, не на часі…"></label>
+    <p class="note note--warning" id="dl-error" hidden></p>
+    <div class="form__actions">
+      <button type="submit" class="btn btn--primary btn--text" id="dl-save"><span>Зберегти</span></button>
+      <button type="button" class="btn btn--ghost btn--text" id="dl-cancel"><span>Скасувати</span></button>
+      <button type="button" class="btn btn--ghost btn--text btn--danger" id="dl-delete" hidden><span>Видалити угоду</span></button>
+    </div>
+  </form>
+</dialog>
+
+<script type="application/json" id="crm-meta">{{ meta_json }}</script>
+<script type="application/json" id="sales-meta">{{ sales_meta_json }}</script>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/crm.css">
+<link rel="stylesheet" href="/static/css/sales.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/sales-common.js" defer></script>
+<script src="/static/js/deals.js" defer></script>
+{% endblock %}

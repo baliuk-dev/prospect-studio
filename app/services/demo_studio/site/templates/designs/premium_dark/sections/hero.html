@@ -1,0 +1,21 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+{% set im = image(c.image) %}
+<div class="hero pd-hero hero--{{ s.variant }}{% if not im %} hero--noimg{% endif %}">
+{% if im and s.variant != 'split' %}<div class="hero__bg pd-hero__bg">{{ m.pic(c.image, biz.name, 'hero__img', eager=True, own=c, fk='image') }}</div>{% endif %}
+<div class="pd-glow decor" aria-hidden="true"></div>
+<div class="wrap pd-hero__in">
+<div class="pd-hero__text">
+{% if c.eyebrow %}<p class="eyebrow pd-eyebrow rv"{{ ed(c, 'eyebrow') }}>{{ c.eyebrow }}</p>{% endif %}
+<div class="pd-orn rv" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+<h1 class="hero__title pd-title rv"{{ ed(c, 'title') }}>{{ c.title or biz.name }}</h1>
+{% if c.subtitle %}<p class="hero__sub rv"{{ ed(c, 'subtitle') }}>{{ c.subtitle }}</p>{% else %}{{ m.ph(s, 'subtitle', 'rv') }}{% endif %}
+{{ m.btns(c.primary, c.secondary, 'rv') }}
+{% if c.show_facts %}{{ m.quickfacts('qf pd-facts') }}{% endif %}
+</div>
+{% if s.variant == 'split' %}
+<div class="pd-hero__media rv">{% if im %}<div class="pd-frame">{{ m.pic(c.image, biz.name, '', eager=True, own=c, fk='image') }}</div>{% else %}{{ m.ph(s, 'image') }}{% endif %}</div>
+{% elif not im %}<div class="pd-hero__ph">{{ m.ph(s, 'image') }}</div>{% endif %}
+</div>
+<span class="pd-scroll decor" aria-hidden="true"></span>
+</div>

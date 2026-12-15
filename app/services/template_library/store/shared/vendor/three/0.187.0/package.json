@@ -1,0 +1,33 @@
+{
+ "format": "ps-shared/1",
+ "kind": "vendor",
+ "id": "three",
+ "version": "0.187.0",
+ "status": "released",
+ "title": "Three.js 0.187.0 + сцени PROSPECT STUDIO",
+ "license": "MIT",
+ "license_file": "licenses/three.txt",
+ "source": "npm:three@0.187.0 sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA== · esbuild 0.28.2",
+ "upstream_version": "0.187.0",
+ "entry": [
+  "files/ps-scenes.js"
+ ],
+ "global_name": "PSScenes",
+ "files": {
+  "files/ps-scenes.js": {
+   "sha256": "218b8b22a53e2babeed53fb670529e8f346ad85643afc360ee4dabec5c4d4924",
+   "size": 544474,
+   "role": "render"
+  },
+  "licenses/NOTICE.txt": {
+   "sha256": "1424edce88b74ba683a4866bbb1e786754fe61f02a695e26b63993272c40a3cb",
+   "size": 263,
+   "role": "license"
+  },
+  "licenses/three.txt": {
+   "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+   "size": 1081,
+   "role": "license"
+  }
+ }
+}

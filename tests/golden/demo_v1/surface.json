@@ -1,0 +1,2269 @@
+{
+ "design_keys": [
+  "apple_glass",
+  "premium_dark",
+  "editorial_minimal",
+  "modern_motion"
+ ],
+ "designs": {
+  "apple_glass": {
+   "defaults": {
+    "animation": {
+     "enabled": true,
+     "hover": true,
+     "intensity": "normal",
+     "smooth_scroll": true
+    },
+    "components": {
+     "button": "pill",
+     "card": "glass",
+     "footer": "simple",
+     "header": "sticky"
+    },
+    "container": "regular",
+    "radius": "round",
+    "spacing": "airy"
+   },
+   "description": "Світлий нейтральний фон, напівпрозорі скляні панелі з розмиттям, великі радіуси, легкі тіні й чиста типографіка. Дорого, чисто, технологічно.",
+   "effects": {
+    "cta": "scale-in",
+    "gallery": "fade-in",
+    "hero": "scale-in"
+   },
+   "fonts": {
+    "body": "system",
+    "heading": "display"
+   },
+   "key": "apple_glass",
+   "label": "Apple Glass",
+   "palettes": [
+    {
+     "colors": {
+      "accent": "#0071e3",
+      "accent_2": "#a78bfa",
+      "background": "#f5f5f7",
+      "line": "#d2d2d7",
+      "muted": "#6e6e73",
+      "surface": "#ffffff",
+      "text": "#1d1d1f"
+     },
+     "key": "silver",
+     "label": "Сріблястий"
+    },
+    {
+     "colors": {
+      "accent": "#0a6cdc",
+      "accent_2": "#64d2ff",
+      "background": "#eef4fb",
+      "line": "#cfdbe8",
+      "muted": "#556677",
+      "surface": "#ffffff",
+      "text": "#0b1b2b"
+     },
+     "key": "sky",
+     "label": "Небо"
+    },
+    {
+     "colors": {
+      "accent": "#0b7d5e",
+      "accent_2": "#8fe3c9",
+      "background": "#eef7f3",
+      "line": "#cde3da",
+      "muted": "#52695f",
+      "surface": "#ffffff",
+      "text": "#102a22"
+     },
+     "key": "mint",
+     "label": "М'ята"
+    },
+    {
+     "colors": {
+      "accent": "#c2255c",
+      "accent_2": "#ffb3c7",
+      "background": "#fbf2f3",
+      "line": "#ecd5d9",
+      "muted": "#77595d",
+      "surface": "#ffffff",
+      "text": "#2b1517"
+     },
+     "key": "blush",
+     "label": "Пудра"
+    },
+    {
+     "colors": {
+      "accent": "#2997ff",
+      "accent_2": "#bf5af2",
+      "background": "#101114",
+      "line": "#2c2d31",
+      "muted": "#a1a1a6",
+      "surface": "#1c1d21",
+      "text": "#f5f5f7"
+     },
+     "key": "graphite",
+     "label": "Графіт"
+    }
+   ],
+   "scripts": [],
+   "tagline": "Світло, скло, повітря",
+   "traits": [
+    "Плаваюча скляна навігація",
+    "Bento-сітка карток",
+    "Стрічка фото зі snap-прокруткою",
+    "М'яка поява з розмиттям"
+   ],
+   "variants": {
+    "about": "split",
+    "contact": "cards",
+    "gallery": "carousel",
+    "hero": "centered",
+    "menu": "list",
+    "services": "grid",
+    "team": "grid"
+   }
+  },
+  "editorial_minimal": {
+   "defaults": {
+    "animation": {
+     "enabled": true,
+     "hover": false,
+     "intensity": "subtle",
+     "smooth_scroll": true
+    },
+    "components": {
+     "button": "square",
+     "card": "flat",
+     "footer": "detailed",
+     "header": "static"
+    },
+    "container": "wide",
+    "radius": "sharp",
+    "spacing": "regular"
+   },
+   "description": "Редакційна композиція: великі заголовки, асиметрична сітка, нумеровані розділи, тонкі лінії й мінімум декору. Як сучасне онлайн-видання чи авторський бренд.",
+   "effects": {
+    "about": "reveal",
+    "gallery": "fade-in",
+    "hero": "reveal"
+   },
+   "fonts": {
+    "body": "book_serif",
+    "heading": "grotesk"
+   },
+   "key": "editorial_minimal",
+   "label": "Editorial Minimal",
+   "palettes": [
+    {
+     "colors": {
+      "accent": "#c2381b",
+      "accent_2": "#1f3a5f",
+      "background": "#f4f1ea",
+      "line": "#cfc8ba",
+      "muted": "#5f5b53",
+      "surface": "#fbfaf6",
+      "text": "#141414"
+     },
+     "key": "paper",
+     "label": "Папір і чорнило"
+    },
+    {
+     "colors": {
+      "accent": "#0040e6",
+      "accent_2": "#ff5a36",
+      "background": "#ffffff",
+      "line": "#d9d9d9",
+      "muted": "#626262",
+      "surface": "#f6f6f4",
+      "text": "#111111"
+     },
+     "key": "white",
+     "label": "Білий"
+    },
+    {
+     "colors": {
+      "accent": "#56652b",
+      "accent_2": "#b8652f",
+      "background": "#eeeee4",
+      "line": "#c8c9b8",
+      "muted": "#5a5e4e",
+      "surface": "#f7f7f0",
+      "text": "#1d1f16"
+     },
+     "key": "olive",
+     "label": "Оливка"
+    },
+    {
+     "colors": {
+      "accent": "#ff6b3d",
+      "accent_2": "#e8e2d0",
+      "background": "#121212",
+      "line": "#333333",
+      "muted": "#a3a09a",
+      "surface": "#1b1b1b",
+      "text": "#f1efe9"
+     },
+     "key": "ink",
+     "label": "Нічний випуск"
+    }
+   ],
+   "scripts": [],
+   "tagline": "Текст, сітка, тонкі лінії",
+   "traits": [
+    "Шапка-мастхед і обкладинка",
+    "Асиметрична сітка 4/8",
+    "Індекс-списки з лініями",
+    "Відкриття рядків тексту"
+   ],
+   "variants": {
+    "about": "split",
+    "contact": "split",
+    "faq": "columns",
+    "gallery": "masonry",
+    "hero": "split",
+    "menu": "list",
+    "services": "list",
+    "team": "row"
+   }
+  },
+  "modern_motion": {
+   "defaults": {
+    "animation": {
+     "enabled": true,
+     "hover": true,
+     "intensity": "expressive",
+     "smooth_scroll": true
+    },
+    "components": {
+     "button": "pill",
+     "card": "raised",
+     "footer": "detailed",
+     "header": "sticky"
+    },
+    "container": "wide",
+    "radius": "round",
+    "spacing": "regular"
+   },
+   "description": "Сучасна динамічна композиція: величезні типографічні блоки, яскраві акценти, біжучий рядок, інтерактивні картки, прогрес прокрутки й мікроанімації.",
+   "effects": {
+    "advantages": "scale-in",
+    "cta": "scale-in",
+    "gallery": "slide-in",
+    "hero": "scale-in",
+    "team": "scale-in"
+   },
+   "fonts": {
+    "body": "system",
+    "heading": "condensed"
+   },
+   "key": "modern_motion",
+   "label": "Modern Motion",
+   "palettes": [
+    {
+     "colors": {
+      "accent": "#c6ff3d",
+      "accent_2": "#7b5cff",
+      "background": "#0b0b10",
+      "line": "#26262f",
+      "muted": "#9a9aa8",
+      "surface": "#16161f",
+      "text": "#f5f5f0"
+     },
+     "key": "lime",
+     "label": "Лайм"
+    },
+    {
+     "colors": {
+      "accent": "#a98bff",
+      "accent_2": "#ff4fd8",
+      "background": "#0e0a1f",
+      "line": "#2b2350",
+      "muted": "#a79fc7",
+      "surface": "#1a1433",
+      "text": "#f6f3ff"
+     },
+     "key": "ultraviolet",
+     "label": "Ультрафіолет"
+    },
+    {
+     "colors": {
+      "accent": "#e8432a",
+      "accent_2": "#3b2cff",
+      "background": "#fff6ef",
+      "line": "#f0dccf",
+      "muted": "#685c6c",
+      "surface": "#ffffff",
+      "text": "#1b1320"
+     },
+     "key": "coral",
+     "label": "Корал"
+    },
+    {
+     "colors": {
+      "accent": "#2448e8",
+      "accent_2": "#ffd23f",
+      "background": "#f2f4ff",
+      "line": "#d8ddf5",
+      "muted": "#555d7e",
+      "surface": "#ffffff",
+      "text": "#0a0f2c"
+     },
+     "key": "electric",
+     "label": "Електрик"
+    }
+   ],
+   "scripts": [
+    "designs/modern_motion.js"
+   ],
+   "tagline": "Рух, контраст, великі літери",
+   "traits": [
+    "Гігантська типографіка й біжучий рядок",
+    "Рядки послуг, що розкриваються",
+    "«Магнітні» кнопки та нахил карток",
+    "Виїзд і збільшення з пружиною"
+   ],
+   "variants": {
+    "advantages": "grid",
+    "contact": "split",
+    "gallery": "carousel",
+    "hero": "centered",
+    "menu": "cards",
+    "pricing": "cards",
+    "services": "list",
+    "team": "grid"
+   }
+  },
+  "premium_dark": {
+   "defaults": {
+    "animation": {
+     "enabled": true,
+     "hover": true,
+     "intensity": "subtle",
+     "smooth_scroll": true
+    },
+    "components": {
+     "button": "square",
+     "card": "outline",
+     "footer": "detailed",
+     "header": "sticky"
+    },
+    "container": "wide",
+    "radius": "sharp",
+    "spacing": "airy"
+   },
+   "description": "Глибокий темний фон, контрастна антиква, золоті чи бронзові акценти, великі фото, орнаментальні розділювачі й виразні CTA. Як сайт преміального ресторану чи салону.",
+   "effects": {
+    "about": "reveal",
+    "gallery": "reveal",
+    "hero": "fade-in"
+   },
+   "fonts": {
+    "body": "system",
+    "heading": "classic_serif"
+   },
+   "key": "premium_dark",
+   "label": "Premium Dark",
+   "palettes": [
+    {
+     "colors": {
+      "accent": "#c9a96e",
+      "accent_2": "#8a6d3b",
+      "background": "#0d0c0a",
+      "line": "#2a261e",
+      "muted": "#a89f8f",
+      "surface": "#16140f",
+      "text": "#f3ede2"
+     },
+     "key": "gold",
+     "label": "Золото"
+    },
+    {
+     "colors": {
+      "accent": "#c98a4b",
+      "accent_2": "#e0b48a",
+      "background": "#0f0d0c",
+      "line": "#2e2722",
+      "muted": "#a5968b",
+      "surface": "#1a1614",
+      "text": "#f1e9e2"
+     },
+     "key": "bronze",
+     "label": "Бронза"
+    },
+    {
+     "colors": {
+      "accent": "#c8a16a",
+      "accent_2": "#7a1f33",
+      "background": "#110a0c",
+      "line": "#33202a",
+      "muted": "#b09aa0",
+      "surface": "#1c1114",
+      "text": "#f4e9eb"
+     },
+     "key": "burgundy",
+     "label": "Бордо"
+    },
+    {
+     "colors": {
+      "accent": "#d4b46a",
+      "accent_2": "#1f5c4a",
+      "background": "#07110e",
+      "line": "#1d2f29",
+      "muted": "#93a89f",
+      "surface": "#0e1b17",
+      "text": "#eef3ef"
+     },
+     "key": "emerald",
+     "label": "Смарагд"
+    }
+   ],
+   "scripts": [],
+   "tagline": "Темрява, золото, антиква",
+   "traits": [
+    "Повноекранний hero з віньєткою",
+    "Меню з крапковими лідерами",
+    "Тонкі золоті лінії й нумерація розділів",
+    "Повільна поява та відкриття фото"
+   ],
+   "variants": {
+    "about": "split",
+    "booking": "panel",
+    "contact": "split",
+    "gallery": "masonry",
+    "hero": "full",
+    "menu": "columns",
+    "services": "list",
+    "team": "grid"
+   }
+  }
+ },
+ "fonts": {
+  "book_serif": "Charter, \"Sitka Text\", Georgia, Cambria, \"Times New Roman\", serif",
+  "classic_serif": "\"Cormorant Garamond\", \"Playfair Display\", Didot, \"Bodoni MT\", \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif",
+  "condensed": "Bahnschrift, \"DIN Alternate\", \"Roboto Condensed\", \"Arial Narrow\", \"Segoe UI\", sans-serif",
+  "display": "\"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI Variable Display\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+  "grotesk": "\"Helvetica Neue\", \"Arial Nova\", Arial, \"Segoe UI\", Roboto, sans-serif",
+  "mono": "\"Cascadia Mono\", \"SF Mono\", Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+  "rounded": "\"SF Pro Rounded\", ui-rounded, \"Segoe UI Variable Display\", \"Segoe UI\", Nunito, system-ui, sans-serif",
+  "system": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI Variable Text\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+ },
+ "generator": {
+  "default_titles": {
+   "about": "Про нас",
+   "advantages": "Переваги",
+   "booking": "Запис",
+   "contact": "Контакти",
+   "cta": "Заклик до дії",
+   "faq": "Питання",
+   "gallery": "Галерея",
+   "hero": "Головна",
+   "location": "Локація",
+   "menu": "Меню",
+   "pricing": "Прайс",
+   "services": "Послуги",
+   "team": "Команда",
+   "testimonials": "Відгуки"
+  },
+  "fallback": "shop"
+ },
+ "icons": [
+  "spark",
+  "coffee",
+  "cup",
+  "utensils",
+  "wine",
+  "leaf",
+  "wifi",
+  "sun",
+  "truck",
+  "bag",
+  "card",
+  "heart",
+  "scissors",
+  "comb",
+  "tooth",
+  "stethoscope",
+  "pulse",
+  "shield",
+  "wrench",
+  "car",
+  "gauge",
+  "bed",
+  "key",
+  "bath",
+  "parking",
+  "clock",
+  "map",
+  "phone",
+  "chat",
+  "gift",
+  "tag",
+  "check",
+  "home",
+  "users",
+  "calendar",
+  "accessible",
+  "snow",
+  "smoke-free"
+ ],
+ "limits": {
+  "body_bytes": 1000000,
+  "sections": 30
+ },
+ "options": {
+  "ACTION_KINDS": [
+   "none",
+   "call",
+   "email",
+   "messenger",
+   "section",
+   "link"
+  ],
+  "ALIGNS": [
+   "start",
+   "center"
+  ],
+  "BACKGROUNDS": [
+   "default",
+   "muted",
+   "accent",
+   "contrast"
+  ],
+  "DURATIONS": [
+   "fast",
+   "normal",
+   "slow"
+  ],
+  "EFFECTS": [
+   "none",
+   "fade-in",
+   "fade-up",
+   "slide-in",
+   "scale-in",
+   "reveal"
+  ],
+  "HOVERS": [
+   "none",
+   "lift",
+   "glow",
+   "zoom"
+  ],
+  "SPACINGS": [
+   "compact",
+   "normal",
+   "airy"
+  ],
+  "WIDTHS": [
+   "narrow",
+   "normal",
+   "wide"
+  ]
+ },
+ "renderer": {
+  "container": {
+   "narrow": "1000px",
+   "regular": "1180px",
+   "wide": "1340px"
+  },
+  "editor_assets": [
+   "editor.css",
+   "editor.js"
+  ],
+  "modes": [
+   "preview",
+   "public",
+   "export"
+  ],
+  "radius": {
+   "round": [
+    "16px",
+    "30px"
+   ],
+   "sharp": [
+    "2px",
+    "3px"
+   ],
+   "soft": [
+    "10px",
+    "18px"
+   ]
+  },
+  "spacing": {
+   "airy": "1.3",
+   "compact": "0.78",
+   "regular": "1"
+  }
+ },
+ "schema_version": 1,
+ "sections": {
+  "about": {
+   "fields": [
+    {
+     "key": "heading",
+     "kind": "text",
+     "label": "Заголовок секції",
+     "max_length": 140
+    },
+    {
+     "hint": "Кілька речень про цю частину сайту",
+     "key": "lede",
+     "kind": "textarea",
+     "label": "Вступ",
+     "max_length": 600
+    },
+    {
+     "key": "body",
+     "kind": "textarea",
+     "label": "Текст",
+     "max_length": 3000
+    },
+    {
+     "key": "image",
+     "kind": "image",
+     "label": "Фото"
+    },
+    {
+     "key": "image_2",
+     "kind": "image",
+     "label": "Друге фото"
+    },
+    {
+     "hint": "Лише перевірені факти: рік відкриття, кількість місць тощо",
+     "item": [
+      {
+       "key": "label",
+       "kind": "text",
+       "label": "Назва",
+       "max_length": 60
+      },
+      {
+       "key": "value",
+       "kind": "text",
+       "label": "Значення",
+       "max_length": 120
+      }
+     ],
+     "key": "facts",
+     "kind": "list",
+     "label": "Факти",
+     "max_items": 8
+    }
+   ],
+   "nav": true,
+   "placeholders": {
+    "image": "Додайте фотографії",
+    "lede": "Додайте опис закладу"
+   },
+   "variants": [
+    "split",
+    "stacked",
+    "media"
+   ]
+  },
+  "advantages": {
+   "fields": [
+    {
+     "key": "heading",
+     "kind": "text",
+     "label": "Заголовок секції",
+     "max_length": 140
+    },
+    {
+     "hint": "Кілька речень про цю частину сайту",
+     "key": "lede",
+     "kind": "textarea",
+     "label": "Вступ",
+     "max_length": 600
+    },
+    {
+     "item": [
+      {
+       "key": "title",
+       "kind": "text",
+       "label": "Назва",
+       "max_length": 80
+      },
+      {
+       "key": "text",
+       "kind": "textarea",
+       "label": "Опис",
+       "max_length": 300
+      },
+      {
+       "default": "check",
+       "key": "icon",
+       "kind": "icon",
+       "label": "Іконка",
+       "options": [
+        {
+         "key": "spark",
+         "label": "Іскра"
+        },
+        {
+         "key": "coffee",
+         "label": "Кава"
+        },
+        {
+         "key": "cup",
+         "label": "Чашка"
+        },
+        {
+         "key": "utensils",
+         "label": "Прибори"
+        },
+        {
+         "key": "wine",
+         "label": "Келих"
+        },
+        {
+         "key": "leaf",
+         "label": "Листок"
+        },
+        {
+         "key": "wifi",
+         "label": "Wi-Fi"
+        },
+        {
+         "key": "sun",
+         "label": "Сонце"
+        },
+        {
+         "key": "truck",
+         "label": "Доставка"
+        },
+        {
+         "key": "bag",
+         "label": "Пакет"
+        },
+        {
+         "key": "card",
+         "label": "Картка"
+        },
+        {
+         "key": "heart",
+         "label": "Серце"
+        },
+        {
+         "key": "scissors",
+         "label": "Ножиці"
+        },
+        {
+         "key": "comb",
+         "label": "Гребінець"
+        },
+        {
+         "key": "tooth",
+         "label": "Зуб"
+        },
+        {
+         "key": "stethoscope",
+         "label": "Стетоскоп"
+        },
+        {
+         "key": "pulse",
+         "label": "Пульс"
+        },
+        {
+         "key": "shield",
+         "label": "Щит"
+        },
+        {
+         "key": "wrench",
+         "label": "Ключ"
+        },
+        {
+         "key": "car",
+         "label": "Авто"
+        },
+        {
+         "key": "gauge",
+         "label": "Діагностика"
+        },
+        {
+         "key": "bed",
+         "label": "Ліжко"
+        },
+        {
+         "key": "key",
+         "label": "Ключ від номера"
+        },
+        {
+         "key": "bath",
+         "label": "Ванна"
+        },
+        {
+         "key": "parking",
+         "label": "Паркування"
+        },
+        {
+         "key": "clock",
+         "label": "Годинник"
+        },
+        {
+         "key": "map",
+         "label": "Мапа"
+        },
+        {
+         "key": "phone",
+         "label": "Телефон"
+        },
+        {
+         "key": "chat",
+         "label": "Повідомлення"
+        },
+        {
+         "key": "gift",
+         "label": "Подарунок"
+        },
+        {
+         "key": "tag",
+         "label": "Цінник"
+        },
+        {
+         "key": "check",
+         "label": "Позначка"
+        },
+        {
+         "key": "home",
+         "label": "Дім"
+        },
+        {
+         "key": "users",
+         "label": "Люди"
+        },
+        {
+         "key": "calendar",
+         "label": "Календар"
+        },
+        {
+         "key": "accessible",
+         "label": "Доступність"
+        },
+        {
+         "key": "snow",
+         "label": "Кондиціонер"
+        },
+        {
+         "key": "smoke-free",
+         "label": "Без куріння"
+        }
+       ]
+      }
+     ],
+     "key": "items",
+     "kind": "list",
+     "label": "Пункти",
+     "max_items": 12
+    }
+   ],
+   "nav": true,
+   "placeholders": {
+    "items": "Додайте особливості закладу"
+   },
+   "variants": [
+    "grid",
+    "list"
+   ]
+  },
+  "booking": {
+   "fields": [
+    {
+     "key": "heading",
+     "kind": "text",
+     "label": "Заголовок секції",
+     "max_length": 140
+    },
+    {
+     "hint": "Кілька речень про цю частину сайту",
+     "key": "lede",
+     "kind": "textarea",
+     "label": "Вступ",
+     "max_length": 600
+    },
+    {
+     "key": "primary",
+     "kind": "action",
+     "label": "Головна кнопка"
+    },
+    {
+     "key": "secondary",
+     "kind": "action",
+     "label": "Друга кнопка"
+    },
+    {
+     "key": "note",
+     "kind": "textarea",
+     "label": "Умови",
+     "max_length": 600
+    }
+   ],
+   "nav": true,
+   "placeholders": {
+    "channels": "Додайте телефон або месенджер для запису",
+    "note": "Додайте умови запису чи бронювання"
+   },
+   "variants": [
+    "panel",
+    "split"
+   ]
+  },
+  "contact": {
+   "fields": [
+    {
+     "key": "heading",
+     "kind": "text",
+     "label": "Заголовок секції",
+     "max_length": 140
+    },
+    {
+     "hint": "Кілька речень про цю частину сайту",
+     "key": "lede",
+     "kind": "textarea",
+     "label": "Вступ",
+     "max_length": 600
+    },
+    {
+     "default": true,
+     "key": "show_hours",
+     "kind": "bool",
+     "label": "Показати графік роботи"
+    },
+    {
+     "default": true,
+     "key": "show_map",
+     "kind": "bool",
+     "label": "Посилання на мапу"
+    },
+    {
+     "default": true,
+     "key": "show_socials",
+     "kind": "bool",
+     "label": "Соцмережі"
+    },
+    {
+     "key": "note",
+     "kind": "text",
+     "label": "Примітка",
+     "max_length": 300
+    }
+   ],
+   "nav": true,
+   "placeholders": {
+    "address": "Додайте адресу",
+    "hours": "Додайте графік роботи",
+    "phone": "Додайте телефон"
+   },
+   "variants": [
+    "split",
+    "cards"
+   ]
+  },
+  "cta": {
+   "fields": [
+    {
+     "key": "heading",
+     "kind": "text",
+     "label": "Заголовок",
+     "max_length": 140
+    },
+    {
+     "key": "text",
+     "kind": "textarea",
+     "label": "Текст",
+     "max_length": 400
+    },
+    {
+     "key": "primary",
+     "kind": "action",
+     "label": "Головна кнопка"
+    },
+    {
+     "key": "secondary",
+     "kind": "action",
+     "label": "Друга кнопка"
+    }
+   ],
+   "nav": false,
+   "placeholders": {
+    "text": "Додайте текст заклику"
+   },
+   "variants": [
+    "banner",
+    "split"
+   ]
+  },
+  "faq": {
+   "fields": [
+    {
+     "key": "heading",
+     "kind": "text",
+     "label": "Заголовок секції",
+     "max_length": 140
+    },
+    {
+     "hint": "Кілька речень про цю частину сайту",
+     "key": "lede",
+     "kind": "textarea",
+     "label": "Вступ",
+     "max_length": 600
+    },
+    {
+     "item": [
+      {
+       "key": "question",
+       "kind": "text",
+       "label": "Питання",
+       "max_length": 200
+      },
+      {
+       "key": "answer",
+       "kind": "textarea",
+       "label": "Відповідь",
+       "max_length": 1000
+      }
+     ],
+     "key": "items",
+     "kind": "list",
+     "label": "Питання",
+     "max_items": 20
+    }
+   ],
+   "nav": true,
+   "placeholders": {
+    "items": "Додайте питання, які часто ставлять клієнти"
+   },
+   "variants": [
+    "accordion",
+    "columns"
+   ]
+  },
+  "gallery": {
+   "fields": [
+    {
+     "key": "heading",
+     "kind": "text",
+     "label": "Заголовок секції",
+     "max_length": 140
+    },
+    {
+     "hint": "Кілька речень про цю частину сайту",
+     "key": "lede",
+     "kind": "textarea",
+     "label": "Вступ",
+     "max_length": 600
+    },
+    {
+     "item": [
+      {
+       "key": "image",
+       "kind": "image",
+       "label": "Фото"
+      },
+      {
+       "key": "caption",
+       "kind": "text",
+       "label": "Підпис",
+       "max_length": 140
+      },
+      {
+       "key": "alt",
+       "kind": "text",
+       "label": "Опис для незрячих (alt)",
+       "max_length": 160
+      }
+     ],
+     "key": "images",
+     "kind": "list",
+     "label": "Фото",
+     "max_items": 24
+    }
+   ],
+   "nav": true,
+   "placeholders": {
+    "images": "Додайте фотографії"
+   },
+   "variants": [
+    "grid",
+    "carousel",
+    "masonry"
+   ]
+  },
+  "hero": {
+   "fields": [
+    {
+     "key": "eyebrow",
+     "kind": "text",
+     "label": "Надзаголовок",
+     "max_length": 90
+    },
+    {
+     "key": "title",
+     "kind": "text",
+     "label": "Заголовок",
+     "max_length": 140
+    },
+    {
+     "hint": "Одне-два речення: чим ви корисні клієнту",
+     "key": "subtitle",
+     "kind": "textarea",
+     "label": "Підзаголовок",
+     "max_length": 400
+    },
+    {
+     "key": "image",
+     "kind": "image",
+     "label": "Фото першого екрана"
+    },
+    {
+     "key": "primary",
+     "kind": "action",
+     "label": "Головна кнопка"
+    },
+    {
+     "key": "secondary",
+     "kind": "action",
+     "label": "Друга кнопка"
+    },
+    {
+     "default": true,
+     "key": "show_facts",
+     "kind": "bool",
+     "label": "Показати місто, адресу й телефон"
+    }
+   ],
+   "nav": false,
+   "placeholders": {
+    "image": "Додайте фото першого екрана",
+    "subtitle": "Додайте короткий опис закладу"
+   },
+   "variants": [
+    "centered",
+    "split",
+    "full"
+   ]
+  },
+  "location": {
+   "fields": [
+    {
+     "key": "heading",
+     "kind": "text",
+     "label": "Заголовок секції",
+     "max_length": 140
+    },
+    {
+     "hint": "Кілька речень про цю частину сайту",
+     "key": "lede",
+     "kind": "textarea",
+     "label": "Вступ",
+     "max_length": 600
+    },
+    {
+     "key": "directions",
+     "kind": "textarea",
+     "label": "Як дістатися",
+     "max_length": 600
+    },
+    {
+     "key": "image",
+     "kind": "image",
+     "label": "Фото входу чи вулиці"
+    },
+    {
+     "default": true,
+     "key": "show_map",
+     "kind": "bool",
+     "label": "Посилання на мапу"
+    }
+   ],
+   "nav": true,
+   "placeholders": {
+    "address": "Додайте адресу",
+    "directions": "Додайте, як вас знайти"
+   },
+   "variants": [
+    "split",
+    "stacked"
+   ]
+  },
+  "menu": {
+   "fields": [
+    {
+     "key": "heading",
+     "kind": "text",
+     "label": "Заголовок секції",
+     "max_length": 140
+    },
+    {
+     "hint": "Кілька речень про цю частину сайту",
+     "key": "lede",
+     "kind": "textarea",
+     "label": "Вступ",
+     "max_length": 600
+    },
+    {
+     "item": [
+      {
+       "key": "group",
+       "kind": "text",
+       "label": "Розділ меню",
+       "max_length": 60
+      },
+      {
+       "key": "name",
+       "kind": "text",
+       "label": "Назва",
+       "max_length": 100
+      },
+      {
+       "key": "description",
+       "kind": "textarea",
+       "label": "Опис",
+       "max_length": 300
+      },
+      {
+       "key": "price",
+       "kind": "text",
+       "label": "Ціна",
+       "max_length": 40
+      },
+      {
+       "key": "tag",
+       "kind": "text",
+       "label": "Позначка",
+       "max_length": 30
+      },
+      {
+       "key": "image",
+       "kind": "image",
+       "label": "Фото"
+      }
+     ],
+     "key": "items",
+     "kind": "list",
+     "label": "Позиції",
+     "max_items": 60
+    },
+    {
+     "key": "note",
+     "kind": "text",
+     "label": "Примітка під меню",
+     "max_length": 300
+    }
+   ],
+   "nav": true,
+   "placeholders": {
+    "items": "Заповніть меню: назви, опис і актуальні ціни"
+   },
+   "variants": [
+    "list",
+    "columns",
+    "cards"
+   ]
+  },
+  "pricing": {
+   "fields": [
+    {
+     "key": "heading",
+     "kind": "text",
+     "label": "Заголовок секції",
+     "max_length": 140
+    },
+    {
+     "hint": "Кілька речень про цю частину сайту",
+     "key": "lede",
+     "kind": "textarea",
+     "label": "Вступ",
+     "max_length": 600
+    },
+    {
+     "item": [
+      {
+       "key": "group",
+       "kind": "text",
+       "label": "Розділ",
+       "max_length": 60
+      },
+      {
+       "key": "name",
+       "kind": "text",
+       "label": "Послуга",
+       "max_length": 100
+      },
+      {
+       "key": "price",
+       "kind": "text",
+       "label": "Ціна",
+       "max_length": 40
+      },
+      {
+       "key": "duration",
+       "kind": "text",
+       "label": "Тривалість",
+       "max_length": 40
+      },
+      {
+       "key": "note",
+       "kind": "text",
+       "label": "Примітка",
+       "max_length": 160
+      }
+     ],
+     "key": "items",
+     "kind": "list",
+     "label": "Рядки прайсу",
+     "max_items": 60
+    },
+    {
+     "key": "note",
+     "kind": "text",
+     "label": "Примітка під прайсом",
+     "max_length": 300
+    }
+   ],
+   "nav": true,
+   "placeholders": {
+    "items": "Додайте актуальні ціни"
+   },
+   "variants": [
+    "table",
+    "cards"
+   ]
+  },
+  "services": {
+   "fields": [
+    {
+     "key": "heading",
+     "kind": "text",
+     "label": "Заголовок секції",
+     "max_length": 140
+    },
+    {
+     "hint": "Кілька речень про цю частину сайту",
+     "key": "lede",
+     "kind": "textarea",
+     "label": "Вступ",
+     "max_length": 600
+    },
+    {
+     "item": [
+      {
+       "key": "title",
+       "kind": "text",
+       "label": "Назва",
+       "max_length": 100
+      },
+      {
+       "key": "text",
+       "kind": "textarea",
+       "label": "Опис",
+       "max_length": 400
+      },
+      {
+       "key": "price",
+       "kind": "text",
+       "label": "Ціна",
+       "max_length": 60
+      },
+      {
+       "key": "duration",
+       "kind": "text",
+       "label": "Тривалість",
+       "max_length": 60
+      },
+      {
+       "default": "spark",
+       "key": "icon",
+       "kind": "icon",
+       "label": "Іконка",
+       "options": [
+        {
+         "key": "spark",
+         "label": "Іскра"
+        },
+        {
+         "key": "coffee",
+         "label": "Кава"
+        },
+        {
+         "key": "cup",
+         "label": "Чашка"
+        },
+        {
+         "key": "utensils",
+         "label": "Прибори"
+        },
+        {
+         "key": "wine",
+         "label": "Келих"
+        },
+        {
+         "key": "leaf",
+         "label": "Листок"
+        },
+        {
+         "key": "wifi",
+         "label": "Wi-Fi"
+        },
+        {
+         "key": "sun",
+         "label": "Сонце"
+        },
+        {
+         "key": "truck",
+         "label": "Доставка"
+        },
+        {
+         "key": "bag",
+         "label": "Пакет"
+        },
+        {
+         "key": "card",
+         "label": "Картка"
+        },
+        {
+         "key": "heart",
+         "label": "Серце"
+        },
+        {
+         "key": "scissors",
+         "label": "Ножиці"
+        },
+        {
+         "key": "comb",
+         "label": "Гребінець"
+        },
+        {
+         "key": "tooth",
+         "label": "Зуб"
+        },
+        {
+         "key": "stethoscope",
+         "label": "Стетоскоп"
+        },
+        {
+         "key": "pulse",
+         "label": "Пульс"
+        },
+        {
+         "key": "shield",
+         "label": "Щит"
+        },
+        {
+         "key": "wrench",
+         "label": "Ключ"
+        },
+        {
+         "key": "car",
+         "label": "Авто"
+        },
+        {
+         "key": "gauge",
+         "label": "Діагностика"
+        },
+        {
+         "key": "bed",
+         "label": "Ліжко"
+        },
+        {
+         "key": "key",
+         "label": "Ключ від номера"
+        },
+        {
+         "key": "bath",
+         "label": "Ванна"
+        },
+        {
+         "key": "parking",
+         "label": "Паркування"
+        },
+        {
+         "key": "clock",
+         "label": "Годинник"
+        },
+        {
+         "key": "map",
+         "label": "Мапа"
+        },
+        {
+         "key": "phone",
+         "label": "Телефон"
+        },
+        {
+         "key": "chat",
+         "label": "Повідомлення"
+        },
+        {
+         "key": "gift",
+         "label": "Подарунок"
+        },
+        {
+         "key": "tag",
+         "label": "Цінник"
+        },
+        {
+         "key": "check",
+         "label": "Позначка"
+        },
+        {
+         "key": "home",
+         "label": "Дім"
+        },
+        {
+         "key": "users",
+         "label": "Люди"
+        },
+        {
+         "key": "calendar",
+         "label": "Календар"
+        },
+        {
+         "key": "accessible",
+         "label": "Доступність"
+        },
+        {
+         "key": "snow",
+         "label": "Кондиціонер"
+        },
+        {
+         "key": "smoke-free",
+         "label": "Без куріння"
+        }
+       ]
+      },
+      {
+       "key": "image",
+       "kind": "image",
+       "label": "Фото"
+      }
+     ],
+     "key": "items",
+     "kind": "list",
+     "label": "Послуги",
+     "max_items": 24
+    }
+   ],
+   "nav": true,
+   "placeholders": {
+    "items": "Заповніть перелік послуг"
+   },
+   "variants": [
+    "grid",
+    "list",
+    "cards"
+   ]
+  },
+  "team": {
+   "fields": [
+    {
+     "key": "heading",
+     "kind": "text",
+     "label": "Заголовок секції",
+     "max_length": 140
+    },
+    {
+     "hint": "Кілька речень про цю частину сайту",
+     "key": "lede",
+     "kind": "textarea",
+     "label": "Вступ",
+     "max_length": 600
+    },
+    {
+     "hint": "Лише справжні люди зі згоди на публікацію",
+     "item": [
+      {
+       "key": "name",
+       "kind": "text",
+       "label": "Ім'я",
+       "max_length": 80
+      },
+      {
+       "key": "role",
+       "kind": "text",
+       "label": "Роль",
+       "max_length": 80
+      },
+      {
+       "key": "bio",
+       "kind": "textarea",
+       "label": "Коротко",
+       "max_length": 300
+      },
+      {
+       "key": "photo",
+       "kind": "image",
+       "label": "Фото"
+      }
+     ],
+     "key": "members",
+     "kind": "list",
+     "label": "Люди",
+     "max_items": 16
+    }
+   ],
+   "nav": true,
+   "placeholders": {
+    "members": "Додайте команду: імена, ролі й фото (зі згоди)"
+   },
+   "variants": [
+    "grid",
+    "row"
+   ]
+  },
+  "testimonials": {
+   "fields": [
+    {
+     "key": "heading",
+     "kind": "text",
+     "label": "Заголовок секції",
+     "max_length": 140
+    },
+    {
+     "hint": "Кілька речень про цю частину сайту",
+     "key": "lede",
+     "kind": "textarea",
+     "label": "Вступ",
+     "max_length": 600
+    },
+    {
+     "hint": "Лише справжні відгуки: застосунок їх не вигадує",
+     "item": [
+      {
+       "key": "quote",
+       "kind": "textarea",
+       "label": "Текст відгуку",
+       "max_length": 600
+      },
+      {
+       "key": "author",
+       "kind": "text",
+       "label": "Автор",
+       "max_length": 80
+      },
+      {
+       "key": "source",
+       "kind": "text",
+       "label": "Де залишено",
+       "max_length": 80
+      }
+     ],
+     "key": "items",
+     "kind": "list",
+     "label": "Відгуки",
+     "max_items": 12
+    }
+   ],
+   "nav": true,
+   "placeholders": {
+    "items": "Додайте справжні відгуки клієнтів (з дозволу авторів)"
+   },
+   "variants": [
+    "grid",
+    "single"
+   ]
+  }
+ },
+ "template_keys": [
+  "cafe",
+  "restaurant",
+  "coffee_shop",
+  "barbershop",
+  "beauty_salon",
+  "dentistry",
+  "medical_center",
+  "auto_service",
+  "hotel",
+  "shop"
+ ],
+ "templates": {
+  "auto_service": {
+   "description": "Послуги, прайс, обладнання, переваги й фото виконаних робіт.",
+   "icon": "wrench",
+   "key": "auto_service",
+   "label": "Автосервіс",
+   "recommended_design": "modern_motion",
+   "sections": [
+    {
+     "id": "hero",
+     "preset": null,
+     "title": "Головна",
+     "type": "hero"
+    },
+    {
+     "id": "about",
+     "preset": null,
+     "title": "Про автосервіс",
+     "type": "about"
+    },
+    {
+     "id": "services",
+     "preset": null,
+     "title": "Послуги",
+     "type": "services"
+    },
+    {
+     "id": "pricing",
+     "preset": null,
+     "title": "Прайс",
+     "type": "pricing"
+    },
+    {
+     "id": "equipment",
+     "preset": "equipment",
+     "title": "Обладнання",
+     "type": "advantages"
+    },
+    {
+     "id": "benefits",
+     "preset": "benefits",
+     "title": "Переваги",
+     "type": "advantages"
+    },
+    {
+     "id": "works",
+     "preset": "works",
+     "title": "Роботи",
+     "type": "gallery"
+    },
+    {
+     "id": "contact",
+     "preset": null,
+     "title": "Контакти",
+     "type": "contact"
+    }
+   ],
+   "singular": "Автосервіс"
+  },
+  "barbershop": {
+   "description": "Послуги, прайс, барбери, інтер'єр і запис на стрижку.",
+   "icon": "scissors",
+   "key": "barbershop",
+   "label": "Барбершоп",
+   "recommended_design": "modern_motion",
+   "sections": [
+    {
+     "id": "hero",
+     "preset": null,
+     "title": "Головна",
+     "type": "hero"
+    },
+    {
+     "id": "services",
+     "preset": null,
+     "title": "Послуги",
+     "type": "services"
+    },
+    {
+     "id": "pricing",
+     "preset": null,
+     "title": "Прайс",
+     "type": "pricing"
+    },
+    {
+     "id": "team",
+     "preset": "barbers",
+     "title": "Барбери",
+     "type": "team"
+    },
+    {
+     "id": "interior",
+     "preset": "interior",
+     "title": "Інтер'єр",
+     "type": "about"
+    },
+    {
+     "id": "gallery",
+     "preset": null,
+     "title": "Галерея",
+     "type": "gallery"
+    },
+    {
+     "id": "booking",
+     "preset": "appointment",
+     "title": "Запис",
+     "type": "booking"
+    },
+    {
+     "id": "contact",
+     "preset": null,
+     "title": "Контакти",
+     "type": "contact"
+    }
+   ],
+   "singular": "Барбершоп"
+  },
+  "beauty_salon": {
+   "description": "Про салон, послуги, прайс, майстри, роботи й онлайн-запис.",
+   "icon": "spark",
+   "key": "beauty_salon",
+   "label": "Салон краси",
+   "recommended_design": "apple_glass",
+   "sections": [
+    {
+     "id": "hero",
+     "preset": null,
+     "title": "Головна",
+     "type": "hero"
+    },
+    {
+     "id": "about",
+     "preset": null,
+     "title": "Про салон",
+     "type": "about"
+    },
+    {
+     "id": "services",
+     "preset": null,
+     "title": "Послуги",
+     "type": "services"
+    },
+    {
+     "id": "pricing",
+     "preset": null,
+     "title": "Прайс",
+     "type": "pricing"
+    },
+    {
+     "id": "team",
+     "preset": "masters",
+     "title": "Майстри",
+     "type": "team"
+    },
+    {
+     "id": "works",
+     "preset": "works",
+     "title": "Роботи",
+     "type": "gallery"
+    },
+    {
+     "id": "gallery",
+     "preset": null,
+     "title": "Галерея",
+     "type": "gallery"
+    },
+    {
+     "id": "booking",
+     "preset": "appointment",
+     "title": "Запис",
+     "type": "booking"
+    },
+    {
+     "id": "contact",
+     "preset": null,
+     "title": "Контакти",
+     "type": "contact"
+    }
+   ],
+   "singular": "Салон краси"
+  },
+  "cafe": {
+   "description": "Затишний заклад: меню, атмосфера, особливості й контакти.",
+   "icon": "utensils",
+   "key": "cafe",
+   "label": "Кафе",
+   "recommended_design": "apple_glass",
+   "sections": [
+    {
+     "id": "hero",
+     "preset": null,
+     "title": "Головна",
+     "type": "hero"
+    },
+    {
+     "id": "about",
+     "preset": null,
+     "title": "Про заклад",
+     "type": "about"
+    },
+    {
+     "id": "atmosphere",
+     "preset": "atmosphere",
+     "title": "Атмосфера",
+     "type": "about"
+    },
+    {
+     "id": "menu",
+     "preset": "menu",
+     "title": "Меню",
+     "type": "menu"
+    },
+    {
+     "id": "features",
+     "preset": "features",
+     "title": "Особливості",
+     "type": "advantages"
+    },
+    {
+     "id": "gallery",
+     "preset": null,
+     "title": "Галерея",
+     "type": "gallery"
+    },
+    {
+     "id": "contact",
+     "preset": null,
+     "title": "Контакти",
+     "type": "contact"
+    }
+   ],
+   "singular": "Кафе"
+  },
+  "coffee_shop": {
+   "description": "Кава й напої, меню, атмосфера та як знайти.",
+   "icon": "coffee",
+   "key": "coffee_shop",
+   "label": "Кав'ярня",
+   "recommended_design": "editorial_minimal",
+   "sections": [
+    {
+     "id": "hero",
+     "preset": null,
+     "title": "Головна",
+     "type": "hero"
+    },
+    {
+     "id": "about",
+     "preset": null,
+     "title": "Про кав'ярню",
+     "type": "about"
+    },
+    {
+     "id": "drinks",
+     "preset": "drinks",
+     "title": "Кава та напої",
+     "type": "menu"
+    },
+    {
+     "id": "menu",
+     "preset": "menu",
+     "title": "Меню",
+     "type": "menu"
+    },
+    {
+     "id": "atmosphere",
+     "preset": "atmosphere",
+     "title": "Атмосфера",
+     "type": "about"
+    },
+    {
+     "id": "gallery",
+     "preset": null,
+     "title": "Галерея",
+     "type": "gallery"
+    },
+    {
+     "id": "location",
+     "preset": null,
+     "title": "Локація",
+     "type": "location"
+    },
+    {
+     "id": "contact",
+     "preset": null,
+     "title": "Контакти",
+     "type": "contact"
+    }
+   ],
+   "singular": "Кав'ярня"
+  },
+  "dentistry": {
+   "description": "Про клініку, послуги, лікарі, обладнання, переваги, питання й запис.",
+   "icon": "tooth",
+   "key": "dentistry",
+   "label": "Стоматологія",
+   "recommended_design": "apple_glass",
+   "sections": [
+    {
+     "id": "hero",
+     "preset": null,
+     "title": "Головна",
+     "type": "hero"
+    },
+    {
+     "id": "about",
+     "preset": null,
+     "title": "Про клініку",
+     "type": "about"
+    },
+    {
+     "id": "services",
+     "preset": null,
+     "title": "Послуги",
+     "type": "services"
+    },
+    {
+     "id": "team",
+     "preset": "doctors",
+     "title": "Лікарі",
+     "type": "team"
+    },
+    {
+     "id": "equipment",
+     "preset": "equipment",
+     "title": "Обладнання",
+     "type": "advantages"
+    },
+    {
+     "id": "benefits",
+     "preset": "benefits",
+     "title": "Переваги",
+     "type": "advantages"
+    },
+    {
+     "id": "faq",
+     "preset": null,
+     "title": "Питання",
+     "type": "faq"
+    },
+    {
+     "id": "booking",
+     "preset": "appointment",
+     "title": "Запис",
+     "type": "booking"
+    },
+    {
+     "id": "contact",
+     "preset": null,
+     "title": "Контакти",
+     "type": "contact"
+    }
+   ],
+   "singular": "Стоматологія"
+  },
+  "hotel": {
+   "description": "Номери, послуги, зручності, умови проживання й бронювання.",
+   "icon": "bed",
+   "key": "hotel",
+   "label": "Готель",
+   "recommended_design": "premium_dark",
+   "sections": [
+    {
+     "id": "hero",
+     "preset": null,
+     "title": "Головна",
+     "type": "hero"
+    },
+    {
+     "id": "about",
+     "preset": null,
+     "title": "Про готель",
+     "type": "about"
+    },
+    {
+     "id": "rooms",
+     "preset": "rooms",
+     "title": "Номери",
+     "type": "services"
+    },
+    {
+     "id": "services",
+     "preset": null,
+     "title": "Послуги",
+     "type": "services"
+    },
+    {
+     "id": "gallery",
+     "preset": null,
+     "title": "Галерея",
+     "type": "gallery"
+    },
+    {
+     "id": "amenities",
+     "preset": "amenities",
+     "title": "Зручності",
+     "type": "advantages"
+    },
+    {
+     "id": "conditions",
+     "preset": "conditions",
+     "title": "Умови",
+     "type": "faq"
+    },
+    {
+     "id": "booking",
+     "preset": "reservation",
+     "title": "Бронювання",
+     "type": "booking"
+    },
+    {
+     "id": "contact",
+     "preset": null,
+     "title": "Контакти",
+     "type": "contact"
+    }
+   ],
+   "singular": "Готель"
+  },
+  "medical_center": {
+   "description": "Напрями медицини, послуги, спеціалісти, обладнання, питання й запис.",
+   "icon": "stethoscope",
+   "key": "medical_center",
+   "label": "Медичний центр",
+   "recommended_design": "editorial_minimal",
+   "sections": [
+    {
+     "id": "hero",
+     "preset": null,
+     "title": "Головна",
+     "type": "hero"
+    },
+    {
+     "id": "about",
+     "preset": null,
+     "title": "Про центр",
+     "type": "about"
+    },
+    {
+     "id": "directions",
+     "preset": "directions",
+     "title": "Напрями",
+     "type": "services"
+    },
+    {
+     "id": "services",
+     "preset": null,
+     "title": "Послуги",
+     "type": "services"
+    },
+    {
+     "id": "team",
+     "preset": "specialists",
+     "title": "Спеціалісти",
+     "type": "team"
+    },
+    {
+     "id": "equipment",
+     "preset": "equipment",
+     "title": "Обладнання",
+     "type": "advantages"
+    },
+    {
+     "id": "faq",
+     "preset": null,
+     "title": "Питання",
+     "type": "faq"
+    },
+    {
+     "id": "booking",
+     "preset": "appointment",
+     "title": "Запис",
+     "type": "booking"
+    },
+    {
+     "id": "contact",
+     "preset": null,
+     "title": "Контакти",
+     "type": "contact"
+    }
+   ],
+   "singular": "Медичний центр"
+  },
+  "restaurant": {
+   "description": "Концепція, меню, фірмові страви, інтер'єр і бронювання столу.",
+   "icon": "wine",
+   "key": "restaurant",
+   "label": "Ресторан",
+   "recommended_design": "premium_dark",
+   "sections": [
+    {
+     "id": "hero",
+     "preset": null,
+     "title": "Головна",
+     "type": "hero"
+    },
+    {
+     "id": "concept",
+     "preset": "concept",
+     "title": "Концепція",
+     "type": "about"
+    },
+    {
+     "id": "menu",
+     "preset": "menu",
+     "title": "Меню",
+     "type": "menu"
+    },
+    {
+     "id": "signature",
+     "preset": "signature",
+     "title": "Фірмові страви",
+     "type": "menu"
+    },
+    {
+     "id": "interior",
+     "preset": "interior",
+     "title": "Інтер'єр",
+     "type": "about"
+    },
+    {
+     "id": "gallery",
+     "preset": null,
+     "title": "Галерея",
+     "type": "gallery"
+    },
+    {
+     "id": "booking",
+     "preset": "reservation",
+     "title": "Бронювання",
+     "type": "booking"
+    },
+    {
+     "id": "contact",
+     "preset": null,
+     "title": "Контакти",
+     "type": "contact"
+    }
+   ],
+   "singular": "Ресторан"
+  },
+  "shop": {
+   "description": "Категорії товарів, переваги, асортимент, фото й контакти.",
+   "icon": "bag",
+   "key": "shop",
+   "label": "Магазин",
+   "recommended_design": "editorial_minimal",
+   "sections": [
+    {
+     "id": "hero",
+     "preset": null,
+     "title": "Головна",
+     "type": "hero"
+    },
+    {
+     "id": "about",
+     "preset": null,
+     "title": "Про магазин",
+     "type": "about"
+    },
+    {
+     "id": "categories",
+     "preset": "categories",
+     "title": "Категорії",
+     "type": "services"
+    },
+    {
+     "id": "benefits",
+     "preset": "benefits",
+     "title": "Переваги",
+     "type": "advantages"
+    },
+    {
+     "id": "assortment",
+     "preset": "assortment",
+     "title": "Асортимент",
+     "type": "menu"
+    },
+    {
+     "id": "gallery",
+     "preset": null,
+     "title": "Галерея",
+     "type": "gallery"
+    },
+    {
+     "id": "contact",
+     "preset": null,
+     "title": "Контакти",
+     "type": "contact"
+    }
+   ],
+   "singular": "Магазин"
+  }
+ }
+}

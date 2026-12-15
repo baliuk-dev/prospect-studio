@@ -1,0 +1,37 @@
+{% import "components/macros.html" as m with context %}
+{% set where = place_text(biz) %}
+{% set booking = sections|selectattr('type', 'equalto', 'booking')|first %}
+{% set svc = sections|selectattr('type', 'equalto', 'services')|first %}
+{% set names = [] %}{% if svc %}{% for i in svc.content['items'] %}{% if i.title %}{% set _ = names.append(i.title) %}{% endif %}{% endfor %}{% endif %}
+{% set photo = image(c.image) %}
+{% set art = lib_image('images/stones.webp') %}
+{% set a = action(c.primary) %}{% set b = action(c.secondary) %}
+<div class="bs-hero{% if photo %} bs-hero--photo{% endif %}">
+<div class="bs-wrap bs-hero__grid">
+<div class="bs-hero__copy">
+{% if c.eyebrow %}<p class="bs-hero__eyebrow"><span class="bs-kicker__line" aria-hidden="true"></span><span{{ ed(c, 'eyebrow') }}>{{ c.eyebrow }}</span></p>{% endif %}
+<h1 class="bs-hero__title"{{ ed(c, 'title') }}>{{ c.title or biz.name }}</h1>
+{% if c.subtitle %}<div class="bs-hero__sub"{{ ed(c, 'subtitle') }}>{{ c.subtitle|paras }}</div>{% else %}{{ m.ph(s, 'subtitle', '', 'Додайте одне-два речення: який догляд і настрій чекають на гостей') }}{% endif %}
+{% if a or b %}<div class="bs-actions">{{ m.btn(c.primary, 'bs-btn--solid') }}{{ m.btn(c.secondary, 'bs-btn--line') }}</div>{% endif %}
+{% if c.show_facts and (where or biz.phones or biz.hours) %}
+<ul class="bs-facts" aria-label="Коротко про салон">
+{% if where %}<li><small>Адреса</small><span>{{ where }}</span></li>{% endif %}
+{% if biz.phones %}<li><small>Телефон</small><a href="tel:{{ biz.phones[0] }}">{{ biz.phones[0]|phone }}</a></li>{% endif %}
+{% if biz.hours %}<li><small>Графік</small><span>{% if biz.hours[0].days %}{{ biz.hours[0].days }} · {% endif %}{{ biz.hours[0].time }}</span></li>{% endif %}
+</ul>
+{% endif %}
+</div>
+<div class="bs-hero__media">
+<span class="bs-hero__halo" aria-hidden="true"></span>
+{% if photo %}<figure class="bs-pebble">{{ m.pic(c.image, c.title or biz.name, 'bs-pebble__img', c, 'image', s, eager=True) }}</figure>
+{% else %}<figure class="bs-plate{% if not art %} bs-plate--bare{% endif %}">{% if art %}<img class="bs-plate__art" src="{{ art }}" alt="" width="1000" height="1250" decoding="async">{% endif %}</figure>
+{% if preview %}{{ m.ph(s, 'image', 'bs-ph--hero', 'Додайте фото салону: інтер’єр, процедура чи деталь') }}{% endif %}{% endif %}
+{% if booking %}{{ m.seal('#' ~ booking.id) }}{% endif %}
+</div>
+</div>
+{% if names %}
+<div class="bs-ribbon" aria-hidden="true">
+<div class="bs-ribbon__track">{% for _ in range(2) %}<span class="bs-ribbon__set">{% for n in names %}<span>{{ n }}</span><i></i>{% endfor %}</span>{% endfor %}</div>
+</div>
+{% endif %}
+</div>

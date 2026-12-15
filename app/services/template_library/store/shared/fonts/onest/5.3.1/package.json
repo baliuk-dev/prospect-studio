@@ -1,0 +1,63 @@
+{
+ "format": "ps-shared/1",
+ "kind": "font",
+ "id": "onest",
+ "version": "5.3.1",
+ "status": "released",
+ "title": "Onest Variable 5.3.1",
+ "license": "OFL-1.1",
+ "license_file": "licenses/OFL.txt",
+ "source": "npm:@fontsource-variable/onest@5.3.1 sha512-xaaw6G4HDB2/RczsWLD/2bnib4ykmQlTlBUN3GOEOiyErilZukQWVJG95h9zwAy0i8KY+QzDa+COPfqhI72Acw==",
+ "font": {
+  "family": "Onest Variable",
+  "subsets": [
+   "latin",
+   "cyrillic",
+   "cyrillic-ext"
+  ],
+  "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№",
+  "verified_by": "scripts/library/build.mjs (cmap WOFF2), 2026-11-09",
+  "faces": [
+   {
+    "file": "files/onest-latin-wght-normal.woff2",
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+   },
+   {
+    "file": "files/onest-cyrillic-wght-normal.woff2",
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+   },
+   {
+    "file": "files/onest-cyrillic-ext-wght-normal.woff2",
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+   }
+  ]
+ },
+ "files": {
+  "files/onest-cyrillic-ext-wght-normal.woff2": {
+   "sha256": "268f03691b3d06e57abcf20f9277e314ea8784298983aab5b40c1b91965027e1",
+   "size": 10540,
+   "role": "render"
+  },
+  "files/onest-cyrillic-wght-normal.woff2": {
+   "sha256": "68e5e01d6265bd68967746d4f5a9d18d0e6cbb5d15583c7082d6384ab1229b27",
+   "size": 15860,
+   "role": "render"
+  },
+  "files/onest-latin-wght-normal.woff2": {
+   "sha256": "052df74533250c2e0ca0c4bdd32de594e107d99c1648e63820ef9c6142067828",
+   "size": 33760,
+   "role": "render"
+  },
+  "licenses/OFL.txt": {
+   "sha256": "a2a09da98a3d0d1ec79fc2d6deeac748b20a8153e26699552e7b59b5a40b63a3",
+   "size": 4378,
+   "role": "license"
+  }
+ }
+}

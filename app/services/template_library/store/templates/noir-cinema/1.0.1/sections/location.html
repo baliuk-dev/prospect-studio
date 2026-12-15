@@ -1,0 +1,15 @@
+{% import "components/macros.html" as m with context %}
+{% set where = place_text(biz) %}
+<div class="nc-wrap nc-location">
+<div class="nc-location__text">
+{{ m.head(s, c, 'Локація') }}
+{% if where %}<p class="nc-location__addr" data-reveal>{{ icon('map') }}<span>{{ where }}</span></p>{% else %}{{ m.ph(s, 'address') }}{% endif %}
+{% if c.directions %}<div class="nc-prose" data-reveal{{ ed(c, 'directions') }}>{{ c.directions|paras }}</div>{% else %}{{ m.ph(s, 'directions') }}{% endif %}
+{% if c.show_map and map_url %}<a class="nc-btn nc-btn--line" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">{{ icon('route') }}<span>Прокласти маршрут</span></a>{% endif %}
+</div>
+<figure class="nc-location__media" data-reveal="mask">
+{% if image(c.image) %}{{ m.pic(c.image, where or s.title, 'nc-frame__img', c, 'image') }}{% else %}
+<div class="nc-mapframe" aria-hidden="true"><span class="nc-mapframe__grid"></span><span class="nc-mapframe__pin">{{ icon('map') }}</span>{% if biz.lat is not none and biz.lon is not none %}<span class="nc-mapframe__coords">{{ '%.4f' % biz.lat }}, {{ '%.4f' % biz.lon }}</span>{% endif %}</div>
+{% endif %}
+</figure>
+</div>

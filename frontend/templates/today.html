@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block topbar_actions %}
+<button type="button" class="btn btn--ghost" id="td-refresh">{{ icon('refresh', 18) }}<span>Оновити</span></button>
+{% endblock %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted"><span id="td-date"></span> Усе, що варто зробити сьогодні: прострочене, нагадування, кроки послідовностей, відповіді клієнтів і гарячі ліди без плану. Застосунок нічого не надсилає сам — кнопка «Зв'язатися» відкриває картку з готовим каналом і шаблоном.</p>
+</section>
+
+{% if upgrade_hint %}<p class="note note--warning" id="td-upgrade">{{ upgrade_hint }} Поки що тут лише нагадування, відповіді й гарячі ліди.</p>{% endif %}
+
+<div class="td-counts" id="td-counts" aria-live="polite"></div>
+
+<div class="lq-resume note" id="td-queue-resume" data-lq-resume hidden></div>
+<div class="td-queue">
+  <button type="button" class="btn btn--primary btn--sm btn--text" id="td-queue-start" disabled><span>Почати чергу</span></button>
+  <span class="muted small" id="td-queue-hint">Прострочене, сьогоднішнє, відповіді й гарячі ліди — картка за карткою: «Наступний ›» або Alt+→.</span>
+</div>
+
+<div class="td-grid">
+  <article class="card td-section is-overdue" id="td-overdue-card" data-reveal>
+    <div class="lf-head">
+      <h2 class="card__title">Прострочено<span class="lc-count" id="td-overdue-count"></span></h2>
+    </div>
+    <ul class="ag-list" id="td-overdue"><li class="muted small">Завантаження…</li></ul>
+  </article>
+
+  <article class="card td-section" id="td-today-card" data-reveal>
+    <div class="lf-head">
+      <h2 class="card__title">Сьогодні<span class="lc-count" id="td-today-count"></span></h2>
+      <a class="btn btn--ghost btn--sm btn--text" href="/leads/agenda"><span>Усі нагадування</span></a>
+    </div>
+    <ul class="ag-list" id="td-today"><li class="muted small">Завантаження…</li></ul>
+  </article>
+
+  <article class="card td-section" id="td-replies-card" data-reveal>
+    <div class="lf-head">
+      <h2 class="card__title">Клієнти відповіли<span class="lc-count" id="td-replies-count"></span></h2>
+    </div>
+    <p class="muted small">Відповідь за останні 7 днів, після якої ще не було твого контакту.</p>
+    <ul class="ag-list" id="td-replies"><li class="muted small">Завантаження…</li></ul>
+  </article>
+
+  <article class="card td-section" id="td-hot-card" data-reveal>
+    <div class="lf-head">
+      <h2 class="card__title">Гарячі ліди без плану<span class="lc-count" id="td-hot-count"></span></h2>
+      <a class="btn btn--ghost btn--sm btn--text" href="/leads?score_tier=HOT&amp;sort=score:desc"><span>Усі гарячі</span></a>
+    </div>
+    <p class="muted small">Нові ліди з високою оцінкою, без нагадування й без послідовності.</p>
+    <ul class="ag-list" id="td-hot"><li class="muted small">Завантаження…</li></ul>
+  </article>
+</div>
+
+<script type="application/json" id="crm-meta">{{ meta_json }}</script>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/crm.css">
+<link rel="stylesheet" href="/static/css/sequences.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/lead-queue.js" defer></script>
+<script src="/static/js/today.js" defer></script>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% import "components/macros.html" as m with context %}
+{% set shown = [] %}{% for f in c.images %}{% if image(f.image) %}{% set _ = shown.append(f) %}{% endif %}{% endfor %}
+<div class="cp-wrap cp-interior">
+{{ m.head(s, c) }}
+{% if shown %}
+<ul class="cp-mosaic cp-mosaic--{{ [shown|length, 5]|min }}">
+{% for f in shown %}
+<li class="cp-mosaic__item" data-reveal>
+<figure>{{ m.pic(f.image, f.alt or f.caption, 'cp-mosaic__img', f, 'image') }}{% if f.caption %}<figcaption{{ ed(f, 'caption') }}>{{ f.caption }}</figcaption>{% endif %}</figure>
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% if preview %}{% for f in c.images %}{% if f.image is not none and not image(f.image) %}<p class="ps-ph cp-ph"{{ ei(f, 'image') }}>Фото не знайдено: завантажте його знову</p>{% endif %}{% endfor %}{{ m.ph(s, 'images') }}{% endif %}
+</div>

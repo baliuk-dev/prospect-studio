@@ -1,0 +1,19 @@
+{% import "components/macros.html" as m with context %}
+{% set many = c['items']|length > 1 %}
+<div class="bs-wrap bs-reviews" data-carousel>
+{{ m.head(s, c, '', 'bs-head--center') }}
+{% if c['items'] %}
+<ul class="bs-quotes"{% if many %} data-track tabindex="0" aria-label="{{ c.heading or s.title }}: гортайте стрілками"{% endif %}>
+{% for i in c['items'] %}
+<li class="bs-quote">
+<figure>
+<span class="bs-quote__mark" aria-hidden="true">“</span>
+<blockquote><p{{ ed(i, 'quote') }}>{{ i.quote }}</p></blockquote>
+{% if i.author or i.source %}<figcaption class="bs-quote__by">{% if i.author %}<strong{{ ed(i, 'author') }}>{{ i.author }}</strong>{% endif %}{% if i.source %}<small{{ ed(i, 'source') }}>{{ i.source }}</small>{% endif %}</figcaption>{% endif %}
+</figure>
+</li>
+{% endfor %}
+</ul>
+{% if many %}<div class="bs-ctrl bs-ctrl--center"><button type="button" class="bs-round" data-prev aria-label="Попередній відгук">{{ icon('arrow-left') }}</button><span class="bs-count" data-count aria-live="polite"><b>1</b> / {{ c['items']|length }}</span><button type="button" class="bs-round" data-next aria-label="Наступний відгук">{{ icon('arrow') }}</button></div>{% endif %}
+{% else %}{{ m.ph(s, 'items') }}{% endif %}
+</div>

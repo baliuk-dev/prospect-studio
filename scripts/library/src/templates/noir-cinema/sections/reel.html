@@ -1,0 +1,20 @@
+{% import "components/macros.html" as m with context %}
+<div class="nc-reel">
+<div class="nc-wrap">{{ m.head(s, c, 'Кадри') }}</div>
+{% set shown = [] %}{% for f in c.images %}{% if image(f.image) %}{% set _ = shown.append(f) %}{% endif %}{% endfor %}
+{% if shown %}
+<div class="nc-strip" data-carousel>
+<div class="nc-strip__track" data-track data-drag tabindex="0" role="group" aria-label="{{ c.heading or s.title }}: стрічка кадрів, гортайте стрілками">
+{% for f in shown %}
+<figure class="nc-strip__frame">
+<span class="nc-strip__no" aria-hidden="true">{{ '%02d' % loop.index }}A</span>
+{{ m.pic(f.image, f.alt or f.caption, 'nc-strip__img', f, 'image') }}
+{% if f.caption %}<figcaption class="nc-strip__cap"{{ ed(f, 'caption') }}>{{ f.caption }}</figcaption>{% endif %}
+</figure>
+{% endfor %}
+</div>
+{% if shown|length > 1 %}<div class="nc-strip__nav"><button type="button" class="nc-round" data-prev aria-label="Попередні кадри">{{ icon('arrow-left') }}</button><button type="button" class="nc-round" data-next aria-label="Наступні кадри">{{ icon('arrow') }}</button></div>{% endif %}
+</div>
+{% endif %}
+{% if preview %}<div class="nc-wrap">{% for f in c.images %}{% if f.image is not none and not image(f.image) %}<p class="ps-ph nc-ph"{{ ei(f, 'image') }}>Фото не знайдено: завантажте його знову</p>{% endif %}{% endfor %}{{ m.ph(s, 'images') }}</div>{% endif %}
+</div>

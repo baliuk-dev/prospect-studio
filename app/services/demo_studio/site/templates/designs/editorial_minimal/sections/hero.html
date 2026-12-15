@@ -1,0 +1,27 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+{% set im = image(c.image) %}
+{% set where = place_text(biz) %}
+<div class="hero ed-hero ed-hero--{{ s.variant }}{% if not im %} hero--noimg{% endif %}">
+<div class="wrap">
+<div class="ed-hero__grid">
+<div class="ed-hero__kicker rv">
+{% if c.eyebrow %}<p class="eyebrow"{{ ed(c, 'eyebrow') }}>{{ c.eyebrow }}</p>{% endif %}
+<p class="ed-hero__no" aria-hidden="true">№ 01</p>
+</div>
+<h1 class="hero__title ed-title rv"{{ ed(c, 'title') }}>{{ c.title or biz.name }}</h1>
+<div class="ed-hero__lede">
+{% if c.subtitle %}<p class="hero__sub rv"{{ ed(c, 'subtitle') }}>{{ c.subtitle }}</p>{% else %}{{ m.ph(s, 'subtitle', 'rv') }}{% endif %}
+{{ m.btns(c.primary, c.secondary, 'rv') }}
+</div>
+{% if c.show_facts and (where or biz.phones or biz.hours) %}
+<dl class="ed-facts rv">
+{% if where %}<div><dt>Адреса</dt><dd>{{ where }}</dd></div>{% endif %}
+{% if biz.phones %}<div><dt>Телефон</dt><dd><a href="tel:{{ biz.phones[0] }}">{{ biz.phones[0]|phone }}</a></dd></div>{% endif %}
+{% if biz.hours %}<div><dt>Графік</dt><dd>{% for row in biz.hours[:3] %}{{ row.days }} {{ row.time }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}
+</dl>
+{% endif %}
+{% if im %}<figure class="ed-hero__media rv">{{ m.pic(c.image, biz.name, '', eager=True, own=c, fk='image') }}<figcaption>{{ biz.name }}{% if biz.city %}, {{ biz.city }}{% endif %}</figcaption></figure>{% elif preview %}<div class="ed-hero__media rv">{{ m.ph(s, 'image', 'ps-ph--img') }}</div>{% endif %}
+</div>
+</div>
+</div>

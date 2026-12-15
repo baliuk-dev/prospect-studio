@@ -1,0 +1,81 @@
+{
+ "format": 1,
+ "packages": {
+  "engine:core@1.0.0": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "1518e4bc78ac33b256b4ae7b6cc82429e0d8b2590ba4691d935329dc3e2b0037"
+  },
+  "engine:core@1.1.0": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "dfba95731d9cb0de7ba6eed3da80b527d3a1e8320f017fd1a7d2f462af1b9b12"
+  },
+  "font:commissioner@5.3.0": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "c10f956afbea89517f9f9f1d8c457b50ee405cc54d8f8e52977788e675543026"
+  },
+  "font:cormorant@5.3.0": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "bccc8cdd2ff3cc7a5b359d2feaab8d653db4ec3a341e1676d8c566faabedb7f6"
+  },
+  "font:golos-text@5.3.0": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "a4994b1b888a9127e3bd7d512223329120a062282201c488b8f531d1bd866e5d"
+  },
+  "font:manrope@5.3.0": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "ae4d959e938cfda444fd7cc85a12d4b9dd3c5da011fccc4412a2b9fb4cd516bf"
+  },
+  "font:montserrat@5.3.0": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "a7685bd83e136113eba05e426a64384f83a873d8e6a289a36501b5049ae21f86"
+  },
+  "font:noto-serif-display@5.3.0": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "5d09cf7ea971918a26d2e366a06af9cdbc6647680b44c4d796cd44c833df11c6"
+  },
+  "font:onest@5.3.1": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "2530acca52f0d39fae75d7ec6d0bb5f3cccae648799ab1b48361e8cf7bea1e9c"
+  },
+  "font:unbounded@5.3.0": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "75ee40e21cabadf9a20220e816111691f027d786735a5c272d7905f311fd80aa"
+  },
+  "template:aurora-glass@1.0.0": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "2ed295a011346ebdbf2b51865e4205ecf8ffada6ca887a47c01e532040119a52"
+  },
+  "template:aurora-glass@1.1.0": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "0e21fb10772b58c4e03df9b3733aadf780a4f2af4d76e6501be8e6a2416c3800"
+  },
+  "template:beauty-spa@1.0.0": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "4fb81654c5ff74f296a3ec46dc1e6ee0b5f22fd3eae5a599108f18d7752ed3d7"
+  },
+  "template:clinic-pure@1.0.0": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "6db2c9ec230c377d86416b6e102f0530bf4a7f474d1364cb76de2231a4257db5"
+  },
+  "template:noir-cinema@1.0.0": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "47f617afa3cfb19e7db1093b0a11230ead9436378ccb08a6b3bb077423455a56"
+  },
+  "template:noir-cinema@1.0.1": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "182a7fc0e5336bfa0b367f0da3ed886a12c529f30d732abdf555263adc6cf51a"
+  },
+  "template:noir-cinema@1.0.2": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "255b6d9d25dd946a3153eceee6ffd91a6b70d4d5c934a19a6f83b6cf59f4f769"
+  },
+  "vendor:three@0.187.0": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "41bd6b2c0633f030108089dd7612a025bd7e830827a0d3864f2555ae7ee0d7e8"
+  },
+  "vendor:three@0.187.1": {
+   "media": "32faf54c76982ba7ca3bfc86b549ad05e444888f950266e53e834092168507f9",
+   "render": "5d60e72c34811b5c64c12d5ca2059b8089fd68d980d41c44926f23e515681193"
+  }
+ }
+}

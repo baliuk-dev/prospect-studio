@@ -1,0 +1,14 @@
+{% import "components/macros.html" as m with context %}
+<div class="nc-wrap nc-questions">
+{{ m.head(s, c, 'Інтертитри') }}
+{% if c.items %}
+<div class="nc-faq">
+{% for i in c.items %}
+<details class="nc-faq__item" data-reveal>
+<summary><span class="nc-faq__q"{{ ed(i, 'question') }}>{{ i.question }}</span><span class="nc-faq__sign" aria-hidden="true"></span></summary>
+<div class="nc-prose nc-faq__a"{{ ed(i, 'answer') }}>{{ i.answer|paras }}</div>
+</details>
+{% endfor %}
+</div>
+{% else %}{{ m.ph(s, 'items') }}{% endif %}
+</div>

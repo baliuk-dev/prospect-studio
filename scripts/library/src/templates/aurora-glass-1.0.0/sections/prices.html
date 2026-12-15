@@ -1,0 +1,29 @@
+{% import "components/macros.html" as m with context %}
+{% set gs = groups(c.items) %}
+{% set tabs = gs|length > 1 %}
+<div class="ag-wrap ag-prices">
+{{ m.head(s, c, '', 'ag-head--split') }}
+{% if c.items %}
+<div class="ag-glass ag-prices__box{% if tabs %} ag-prices__box--tabs{% endif %}" data-tabs data-reveal>
+{% if tabs %}<div class="ag-prices__tabs" role="tablist" aria-label="{{ c.heading or s.title }}">
+{% for g in gs %}<button type="button" role="tab" class="ag-tab" id="{{ s.id }}-t{{ loop.index }}" aria-controls="{{ s.id }}-{{ g.key }}" data-tab="{{ g.key }}">{{ g.name or 'Інше' }}</button>{% endfor %}
+</div>{% endif %}
+{% for g in gs %}
+<div class="ag-prices__panel" id="{{ s.id }}-{{ g.key }}"{% if tabs %} role="tabpanel" aria-labelledby="{{ s.id }}-t{{ loop.index }}" data-panel="{{ g.key }}"{% endif %}>
+{% if g.name %}<h3 class="ag-prices__group">{{ g.name }}</h3>{% endif %}
+<ul class="ag-prices__list">
+{% for i in g['items'] %}
+<li class="ag-row">
+<span class="ag-row__name"><span{{ ed(i, 'name') }}>{{ i.name }}</span>{% if i.note %}<small{{ ed(i, 'note') }}>{{ i.note }}</small>{% endif %}</span>
+{% if i.duration %}<span class="ag-row__time"{{ ed(i, 'duration') }}>{{ i.duration }}</span>{% endif %}
+<span class="ag-row__dots" aria-hidden="true"></span>
+{% if i.price %}<span class="ag-row__price ag-price"{{ ed(i, 'price') }}>{{ i.price }}</span>{% endif %}
+</li>
+{% endfor %}
+</ul>
+</div>
+{% endfor %}
+</div>
+{% else %}{{ m.ph(s, 'items') }}{% endif %}
+{% if c.note %}<p class="ag-note" data-reveal="fade"{{ ed(c, 'note') }}>{{ c.note }}</p>{% endif %}
+</div>

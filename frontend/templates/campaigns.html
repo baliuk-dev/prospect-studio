@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Кампанія — збережений пошук «місця × категорії», який проходить увесь шлях сам: пошук в OpenStreetMap → перевірка сайтів знайдених бізнесів → оцінка лідів. Кампанію можна запускати вручну або за розкладом; після перезапуску застосунку вона продовжиться з того самого етапу.</p>
+</section>
+
+{% include "_finder_tabs.html" %}
+
+{% if upgrade_hint %}<p class="note note--warning" id="cp-upgrade">{{ upgrade_hint }}</p>{% endif %}
+{% if not worker_enabled %}
+<p class="note note--warning">Фонові завдання вимкнено (WORKER_ENABLED=false): кампанії збережуться, але пошук і перевірка не виконуватимуться, доки воркер не увімкнено.</p>
+{% elif not background %}
+<p class="note note--warning">Автоматичний перехід між етапами вимкнено (CAMPAIGNS_BACKGROUND=false): пошук виконається, але перевірку й оцінку треба буде запускати вручну.</p>
+{% endif %}
+
+<section class="grid grid--two" id="cp-root" data-max-units="{{ max_units }}"{% if not stage112 %} hidden{% endif %}>
+  <article class="card" data-reveal>
+    <h2 class="card__title" id="cp-form-title">Нова кампанія</h2>
+    <form class="form" id="cp-form" novalidate>
+      <label class="field"><span>Назва *</span><input type="text" name="name" maxlength="120" required placeholder="Наприклад: Перукарні Київщини"></label>
+      <div class="picker" id="cp-picker">
+        <label class="check" hidden><input type="checkbox" data-pk-all><span>Уся Україна</span></label>
+        <div class="picker__cascade">
+          <label class="field"><span>Область</span><select data-pk-region><option value="">Усі області</option></select></label>
+          <label class="field"><span>Район</span><select data-pk-raion disabled><option value="">Усі райони</option></select></label>
+          <label class="field"><span>Громада</span><select data-pk-hromada disabled><option value="">Усі громади</option></select></label>
+        </div>
+        <label class="field">
+          <span>Населені пункти *</span>
+          <input type="search" data-pk-search placeholder="Почни вводити назву (від 2 літер)" autocomplete="off">
+        </label>
+        <ul class="picker__results" data-pk-results hidden></ul>
+        <div class="chips" data-pk-chips></div>
+        <p class="muted small" data-pk-summary>Нічого не вибрано</p>
+      </div>
+      <fieldset class="field cp-fieldset">
+        <legend>Категорії *</legend>
+        <div class="lf-cats" id="cp-categories"><p class="muted small">Завантаження категорій…</p></div>
+      </fieldset>
+      <div class="grid grid--two">
+        <label class="field"><span>Розклад</span>
+          <select name="schedule_days">
+            <option value="">Лише вручну</option>
+            <option value="1">Щодня</option>
+            <option value="3">Кожні 3 дні</option>
+            <option value="7">Щотижня</option>
+            <option value="14">Кожні 2 тижні</option>
+            <option value="30">Щомісяця</option>
+          </select>
+        </label>
+        <div class="field cp-checks">
+          <label class="check"><input type="checkbox" name="verify" checked><span>Перевіряти сайти знайдених</span></label>
+          <label class="check"><input type="checkbox" name="recheck"><span>Перевіряти повторно вже перевірені</span></label>
+          <label class="check" id="cp-run-now-wrap"><input type="checkbox" name="run_now" checked><span>Запустити одразу після збереження</span></label>
+        </div>
+      </div>
+      <label class="field"><span>Нотатка</span><textarea class="is-plain" name="note" rows="2" maxlength="2000"></textarea></label>
+      <p class="muted small" id="cp-plan">Обери населені пункти і хоча б одну категорію</p>
+      <div class="form__actions">
+        <button type="submit" class="btn btn--primary btn--text" id="cp-save" disabled>{{ icon('search', 18) }}<span>Створити кампанію</span></button>
+        <button type="button" class="btn btn--ghost btn--text" id="cp-cancel-edit" hidden><span>Скасувати редагування</span></button>
+      </div>
+    </form>
+  </article>
+
+  <article class="card" data-reveal>
+    <div class="lf-head">
+      <h2 class="card__title">Кампанії</h2>
+      <button type="button" class="btn btn--ghost btn--sm btn--text" id="cp-refresh">{{ icon('refresh', 16) }}<span>Оновити</span></button>
+    </div>
+    <div class="cp-list" id="cp-list" aria-live="polite"><p class="muted">Завантаження…</p></div>
+    <p class="muted small">Етапи запуску: <strong>Пошук</strong> → <strong>Перевірка сайтів</strong> → <strong>Оцінка</strong>. Зупинка зберігає все, що вже знайдено й перевірено. Повторний пошук не створює дублікатів: наявні бізнеси лише оновлюються.</p>
+  </article>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/automation.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/geo-picker.js" defer></script>
+<script src="/static/js/campaigns.js" defer></script>
+{% endblock %}

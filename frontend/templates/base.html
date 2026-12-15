@@ -1,0 +1,109 @@
+{%- from "_macros.html" import icon -%}
+<!doctype html>
+<html lang="uk" data-sidebar="expanded">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>{% block title %}{{ page_title }}{% endblock %} · {{ app_name }}</title>
+  <script>
+    try {
+      if (localStorage.getItem("ps.sidebar") === "collapsed") {
+        document.documentElement.dataset.sidebar = "collapsed";
+      }
+    } catch (e) { /* storage is unavailable */ }
+    /* Stage 12.3: the browser's time zone for pages counted on the server (Dashboard). */
+    try {
+      document.cookie = "ps_tz=" + new Date().getTimezoneOffset() + "; path=/; max-age=31536000; SameSite=Lax";
+    } catch (e) { /* cookies are unavailable */ }
+  </script>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="stylesheet" href="/static/css/pages.css">
+</head>
+<body data-animations="{{ 'on' if ui.animations else 'off' }}" data-stage11="{{ 'on' if schema_stage11 else 'off' }}">
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" title="{{ app_name }}">
+        <span class="brand__mark">{{ icon('spark', 20) }}</span>
+        <span class="brand__name">{{ app_name }}</span>
+      </a>
+
+      <nav class="nav" aria-label="Головна навігація">
+        {% for item in nav_items %}
+        <a class="nav__link" href="{{ item.path }}" title="{{ item.label }}"{% if item.key == active %} aria-current="page"{% endif %}>
+          {{ icon(item.icon, 20) }}
+          <span class="nav__label">{{ item.label }}</span>
+          {% if not item.ready %}<span class="nav__tag">Етап {{ item.stage }}</span>{% endif %}
+        </a>
+        {% endfor %}
+      </nav>
+
+      <nav class="nav-views" id="nav-views" aria-label="Збережені вигляди" hidden></nav>
+
+      <div class="sidebar__foot">
+        <span class="sidebar__foot-text">v{{ app_version }} · локальний режим</span>
+      </div>
+    </aside>
+
+    <div class="scrim" data-nav-close></div>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" class="icon-btn" data-nav-toggle aria-label="Меню навігації" aria-controls="sidebar" aria-expanded="false">
+            {{ icon('menu', 20) }}
+          </button>
+          <div class="crumbs">
+            <span class="muted">{{ app_name }}</span>
+            <span class="crumbs__sep">/</span>
+            <strong>{{ page_title }}</strong>
+          </div>
+        </div>
+        <div class="topbar__actions">
+          <button type="button" class="cmdk-trigger" data-cmdk-open aria-keyshortcuts="Control+K" title="Швидкий пошук: ліди, вигляди, сторінки (Ctrl+K)">
+            {{ icon('search', 16) }}<span class="cmdk-trigger__text">Пошук</span><kbd>Ctrl K</kbd>
+          </button>
+          <button type="button" class="cmdk-trigger qa-trigger" data-quick-add aria-keyshortcuts="Alt+N" title="Швидко додати лід (Alt+N)">
+            {{ icon('plus', 16) }}<span class="cmdk-trigger__text">Лід</span>
+          </button>
+          {% if notify_ready %}
+          <div class="nt-wrap">
+            <button type="button" class="icon-btn nt-bell" id="nt-bell" data-poll="{{ notify_poll_seconds }}" aria-haspopup="true" aria-expanded="false" aria-controls="nt-panel" title="Сповіщення: кроки послідовностей і нагадування" aria-label="Сповіщення">
+              {{ icon('bell', 18) }}<span class="nt-badge" id="nt-badge" hidden>0</span>
+            </button>
+            <div class="nt-panel" id="nt-panel" role="dialog" aria-label="Сповіщення" hidden>
+              <div class="nt-panel__head">
+                <strong>Сповіщення</strong>
+                <button type="button" class="btn btn--ghost btn--sm btn--text" id="nt-read-all"><span>Позначити все прочитаним</span></button>
+              </div>
+              <ul class="nt-list" id="nt-list"><li class="nt-empty">Завантаження…</li></ul>
+              <div class="nt-panel__foot">
+                <a href="/today">Мій день</a>
+                <button type="button" class="btn btn--text btn--sm" id="nt-desktop"><span>Сповіщення на робочому столі</span></button>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+          {% block topbar_actions %}{% endblock %}
+        </div>
+      </header>
+
+      <main class="content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="/static/js/app.js" defer></script>
+  <script src="/static/js/command-palette.js" defer></script>
+  <script src="/static/js/quick-add.js" defer></script>
+  {% if notify_ready %}<script src="/static/js/notifications.js" defer></script>{% endif %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>
+

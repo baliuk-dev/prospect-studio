@@ -1,0 +1,13 @@
+{% import "components/macros.html" as m with context %}
+{% set one = image(c.image) %}{% set two = image(c.image_2) %}
+<div class="ag-wrap ag-story{% if one or two or preview %} ag-story--media{% endif %}">
+<div class="ag-story__text">
+{{ m.head(s, c) }}
+{% if c.body %}<div class="ag-story__body" data-reveal{{ ed(c, 'body') }}>{{ c.body|paras }}</div>{% endif %}
+{% if c.facts %}<dl class="ag-stats">{% for f in c.facts %}<div class="ag-stat" data-reveal><dt{{ ed(f, 'label') }}>{{ f.label }}</dt><dd{{ ed(f, 'value') }}>{{ f.value }}</dd></div>{% endfor %}</dl>{% endif %}
+</div>
+{% if one or two or preview %}<div class="ag-story__media">
+<figure class="ag-capsule ag-story__a" data-parallax="slow">{% if one %}{{ m.pic(c.image, c.heading or s.title, 'ag-capsule__img', c, 'image') }}{% else %}{{ m.aura('ag-art--capsule') }}{{ m.ph(s, 'image', 'ag-ph--img') }}{% endif %}</figure>
+{% if two %}<figure class="ag-capsule ag-story__b" data-parallax="fast">{{ m.pic(c.image_2, c.heading or s.title, 'ag-capsule__img', c, 'image_2') }}</figure>{% endif %}
+</div>{% endif %}
+</div>

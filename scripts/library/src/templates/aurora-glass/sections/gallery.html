@@ -1,0 +1,19 @@
+{% import "components/macros.html" as m with context %}
+{% set shown = [] %}{% for f in c.images %}{% if image(f.image) %}{% set _ = shown.append(f) %}{% endif %}{% endfor %}
+{% set many = shown|length > 2 %}
+<div class="ag-gallery" data-carousel>
+<div class="ag-wrap ag-gallery__top">
+{{ m.head(s, c) }}
+{% if many %}<div class="ag-ctrl"><button type="button" class="ag-round" data-prev aria-label="Попередні фото">{{ icon('arrow-left') }}</button><button type="button" class="ag-round" data-next aria-label="Наступні фото">{{ icon('arrow') }}</button></div>{% endif %}
+</div>
+{% if shown %}
+<ul class="ag-orbit{% if many %} ag-orbit--scroll{% else %} ag-wrap{% endif %}"{% if many %} data-track tabindex="0" aria-label="{{ c.heading or s.title }}: гортайте стрілками"{% endif %}>
+{% for f in shown %}
+<li class="ag-orbit__item ag-orbit__item--{{ loop.index0 % 3 }}">
+<figure class="ag-orbit__fig">{{ m.pic(f.image, f.alt or f.caption, 'ag-orbit__img', f, 'image') }}{% if f.caption %}<figcaption class="ag-glass"{{ ed(f, 'caption') }}>{{ f.caption }}</figcaption>{% endif %}</figure>
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% if preview %}<div class="ag-wrap">{% for f in c.images %}{% if f.image is not none and not image(f.image) %}<p class="ps-ph ag-ph"{{ ei(f, 'image') }}>Фото не знайдено: завантажте його знову</p>{% endif %}{% endfor %}{{ m.ph(s, 'images', '', 'Додайте фото продукту, проєктів чи простору') }}</div>{% endif %}
+</div>

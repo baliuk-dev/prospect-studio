@@ -1,0 +1,19 @@
+{% if s.variant != 'cards' %}{% include "common/sections/pricing.html" %}{% else %}
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+{% set gs = groups(c.items) %}
+<div class="wrap">
+{{ m.head(s, c) }}
+{% if c.items %}
+<div class="grid mm-prices">
+{% for g in gs %}
+<div class="card mm-price rv hv" data-tilt>
+<p class="mm-price__group"{{ ed(g, 'name') }}>{{ g.name or (c.heading or s.title) }}</p>
+<ul>{% for i in g['items'] %}<li><span class="mm-price__name">{{ edt(i, 'name') }}{% if i.duration %}<small{{ ed(i, 'duration') }}>{{ i.duration }}</small>{% endif %}{% if i.note %}<small{{ ed(i, 'note') }}>{{ i.note }}</small>{% endif %}</span><span class="price"{{ ed(i, 'price') }}>{{ i.price }}</span></li>{% endfor %}</ul>
+</div>
+{% endfor %}
+</div>
+{% if c.note %}<p class="note rv"{{ ed(c, 'note') }}>{{ c.note }}</p>{% endif %}
+{% else %}{{ m.empty(s, 'items', 3) }}{% endif %}
+</div>
+{% endif %}

@@ -1,0 +1,18 @@
+{% import "components/macros.html" as m with context %}
+{% set a = action(c.primary) %}{% set b = action(c.secondary) %}
+<div class="ag-wrap ag-booking">
+<span class="ag-halo" aria-hidden="true"><i></i><i></i><i></i></span>
+<div class="ag-glass ag-glass--strong ag-booking__panel" data-reveal data-glow>
+<div class="ag-booking__main">
+<p class="ag-kicker"><span class="ag-kicker__orb" aria-hidden="true"></span><span class="ag-kicker__n" aria-hidden="true"></span>{% if c.heading %}<span class="ag-kicker__t">{{ s.title }}</span>{% endif %}</p>
+<h2 class="ag-h2"{{ ed(c, 'heading') }}>{{ c.heading or s.title }}</h2>
+{% if c.lede %}<p class="ag-lede"{{ ed(c, 'lede') }}>{{ c.lede }}</p>{% else %}{{ m.ph(s, 'lede') }}{% endif %}
+{% if a or b %}<div class="ag-actions">{{ m.btn(c.primary, 'ag-btn--solid') }}{{ m.btn(c.secondary, 'ag-btn--glass') }}</div>{% else %}{{ m.ph(s, 'channels') }}{% endif %}
+{% if c.note %}<div class="ag-booking__note"{{ ed(c, 'note') }}>{{ c.note|paras }}</div>{% else %}{{ m.ph(s, 'note') }}{% endif %}
+</div>
+{% if biz.phones or biz.hours %}<div class="ag-booking__side">
+{% if biz.phones %}<p class="ag-booking__label">Телефон</p><ul class="ag-booking__phones">{% for p in biz.phones %}<li><a href="tel:{{ p }}">{{ icon('phone') }}<span>{{ p|phone }}</span></a></li>{% endfor %}</ul>{% endif %}
+{% if biz.hours %}<p class="ag-booking__label">Графік</p>{{ m.hours('ag-hours ag-hours--card') }}{% endif %}
+</div>{% endif %}
+</div>
+</div>

@@ -1,0 +1,6 @@
+PSScenes bundle: Three.js 0.187.0 (MIT, licenses/three.txt) and the scene presets of
+PROSPECT STUDIO (scripts/library/scenes, entry index2.js), built with esbuild 0.28.2 (minified IIFE, legal comments kept).
+sha256 cc0a17e982ab4bd0e03e3ade73e057425b1c01848510e76748917a727e5b44c6
+Package version 0.187.1 is the library's own second build of the scenes; the Three.js inside is
+the same upstream 0.187.0 (upstream_version), unchanged. The glass preset uses the simplex noise
+of Ashima Arts / Stefan Gustavson (MIT) in its shader.

@@ -1,0 +1,15 @@
+{% set booking = sections|selectattr('type', 'equalto', 'booking')|first %}
+<header class="cp-header" data-header>
+<div class="cp-header__in">
+<a class="cp-brand" href="#top"><span class="cp-brand__mark" aria-hidden="true"><i></i><i></i></span><span class="cp-brand__name">{{ biz.name }}</span></a>
+<nav class="cp-nav" id="cp-nav" aria-label="Меню сайту">
+<ul class="cp-nav__list">{% for s in nav %}<li><a href="#{{ s.id }}">{{ s.title }}</a></li>{% endfor %}</ul>
+{% if biz.phones %}<p class="cp-nav__phone"><a href="tel:{{ biz.phones[0] }}">{{ icon('phone') }}<span>{{ biz.phones[0]|phone }}</span></a></p>{% endif %}
+</nav>
+<div class="cp-header__end">
+{% if biz.phones %}<a class="cp-header__tel" href="tel:{{ biz.phones[0] }}">{{ icon('phone') }}<span>{{ biz.phones[0]|phone }}</span></a>{% endif %}
+{% if booking %}<a class="cp-btn cp-btn--solid cp-btn--sm cp-header__cta" href="#{{ booking.id }}">Записатися</a>{% endif %}
+<button class="cp-burger" type="button" aria-controls="cp-nav" aria-expanded="false" data-menu-toggle><span class="cp-sr">Меню</span><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+</div>
+</div>
+</header>

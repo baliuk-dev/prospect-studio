@@ -1,0 +1,10 @@
+{% set booking = sections|selectattr('type', 'equalto', 'booking')|first %}
+<header class="nc-header" data-header>
+<a class="nc-brand" href="#top"><span class="nc-brand__mark" aria-hidden="true"></span><span class="nc-brand__name">{{ biz.name }}</span></a>
+<nav class="nc-nav" id="nc-nav" aria-label="Меню сайту">
+<ol class="nc-nav__list">{% for s in nav %}<li><a href="#{{ s.id }}"><small aria-hidden="true">{{ '%02d' % loop.index }}</small><span>{{ s.title }}</span></a></li>{% endfor %}</ol>
+{% if biz.phones %}<p class="nc-nav__phone"><a href="tel:{{ biz.phones[0] }}">{{ biz.phones[0]|phone }}</a></p>{% endif %}
+</nav>
+{% if booking %}<a class="nc-btn nc-btn--ticket nc-header__cta" href="#{{ booking.id }}">{{ icon('calendar') }}<span>{{ booking.title }}</span></a>{% endif %}
+<button class="nc-burger" type="button" aria-controls="nc-nav" aria-expanded="false" data-menu-toggle><span class="nc-sr">Меню</span><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+</header>

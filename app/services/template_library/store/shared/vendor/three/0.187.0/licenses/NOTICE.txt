@@ -1,0 +1,3 @@
+PSScenes bundle: Three.js 0.187.0 (MIT, licenses/three.txt) and the scene presets of
+PROSPECT STUDIO (scripts/library/scenes), built with esbuild 0.28.2 (minified IIFE, legal comments kept).
+sha256 218b8b22a53e2babeed53fb670529e8f346ad85643afc360ee4dabec5c4d4924

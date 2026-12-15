@@ -1,0 +1,425 @@
+{
+ "schema_version": 1,
+ "meta": {
+  "title": "Кав'ярня «Ранок» & Co — Кафе, Львів",
+  "description": "Тестове демо",
+  "language": "uk",
+  "generator": "Prospect Studio",
+  "generated_at": "2026-01-15T09:30:00Z",
+  "show_demo_note": false
+ },
+ "business": {
+  "id": 1,
+  "name": "Кав'ярня «Ранок» & Co",
+  "category": "Кав'ярня",
+  "city": "Львів",
+  "region": "Львівська область",
+  "address": "вул. Тестова, 1",
+  "phones": [
+   "+380671234567",
+   "+380501112233"
+  ],
+  "emails": [
+   "hello@example.com"
+  ],
+  "socials": [
+   {
+    "platform": "instagram",
+    "url": "https://instagram.com/ranok_test",
+    "label": "@ranok_test"
+   },
+   {
+    "platform": "telegram",
+    "url": "https://t.me/ranok_test",
+    "label": "@ranok_test"
+   },
+   {
+    "platform": "viber",
+    "url": "viber://chat?number=%2B380671234567",
+    "label": "Viber"
+   }
+  ],
+  "website": "https://example.com",
+  "hours": [
+   {
+    "days": "Пн–Пт",
+    "time": "08:00–20:00"
+   },
+   {
+    "days": "Сб–Нд",
+    "time": "09:00–18:00"
+   }
+  ],
+  "hours_source": "OpenStreetMap",
+  "facts": [
+   {
+    "key": "cuisine",
+    "label": "Кухня: кава, десерти",
+    "source": "OpenStreetMap"
+   },
+   {
+    "key": "outdoor_seating",
+    "label": "Літня тераса",
+    "source": "OpenStreetMap"
+   },
+   {
+    "key": "wifi",
+    "label": "Wi-Fi",
+    "source": "OpenStreetMap"
+   }
+  ],
+  "lat": 49.8397,
+  "lon": 24.0297
+ },
+ "category": "cafe",
+ "design_system": "editorial_minimal",
+ "theme": {
+  "palette": "paper",
+  "colors": {
+   "background": "#f4f1ea",
+   "surface": "#fbfaf6",
+   "text": "#141414",
+   "muted": "#5f5b53",
+   "accent": "#c2381b",
+   "accent_2": "#1f3a5f",
+   "line": "#cfc8ba"
+  },
+  "fonts": {
+   "heading": "grotesk",
+   "body": "book_serif"
+  },
+  "spacing": "regular",
+  "radius": "sharp",
+  "container": "wide"
+ },
+ "components": {
+  "button": "rounded",
+  "card": "glass",
+  "header": "sticky",
+  "footer": "detailed"
+ },
+ "animation": {
+  "enabled": true,
+  "intensity": "expressive",
+  "smooth_scroll": false,
+  "hover": false
+ },
+ "responsive": {
+  "mobile_menu": "drawer",
+  "call_bar": true,
+  "mobile_columns": 1,
+  "reduce_decor": true
+ },
+ "sections": [
+  {
+   "id": "s-hero-2",
+   "title": "Hero — перший екран 2",
+   "visible": true,
+   "in_nav": true,
+   "order": 1,
+   "variant": "full",
+   "preset": null,
+   "settings": {
+    "background": "default",
+    "align": "start",
+    "width": "narrow",
+    "spacing": "airy",
+    "columns": 2,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "fade-up",
+    "stagger": true,
+    "duration": "fast",
+    "delay": 0,
+    "hover": "glow"
+   },
+   "type": "hero",
+   "content": {
+    "eyebrow": "Тест · Львів",
+    "title": "Ранок <script>alert(1)</script>",
+    "subtitle": "Абзац один.\n\nАбзац два з переносом\nрядка.",
+    "image": 1,
+    "primary": {
+     "kind": "call",
+     "label": "Зателефонувати",
+     "target": ""
+    },
+    "secondary": {
+     "kind": "email",
+     "label": "Написати",
+     "target": ""
+    },
+    "show_facts": true
+   }
+  },
+  {
+   "id": "s-about-2",
+   "title": "Про нас 2",
+   "visible": true,
+   "in_nav": true,
+   "order": 2,
+   "variant": "media",
+   "preset": null,
+   "settings": {
+    "background": "muted",
+    "align": "center",
+    "width": "normal",
+    "spacing": "compact",
+    "columns": 3,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "slide-in",
+    "stagger": false,
+    "duration": "normal",
+    "delay": 120,
+    "hover": "zoom"
+   },
+   "type": "about",
+   "content": {
+    "heading": "Заголовок «about» №1",
+    "lede": "Вступ <b>не HTML</b> & «лапки»\nдругий рядок",
+    "body": "Текст про заклад.\n\nЩе абзац.",
+    "image": 2,
+    "image_2": 3,
+    "facts": [
+     {
+      "label": "Відкрито",
+      "value": "2015"
+     },
+     {
+      "label": "Місць",
+      "value": "40"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s-services-2",
+   "title": "Послуги 2",
+   "visible": true,
+   "in_nav": true,
+   "order": 3,
+   "variant": "cards",
+   "preset": null,
+   "settings": {
+    "background": "accent",
+    "align": "start",
+    "width": "wide",
+    "spacing": "normal",
+    "columns": 4,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "scale-in",
+    "stagger": true,
+    "duration": "slow",
+    "delay": 400,
+    "hover": "none"
+   },
+   "type": "services",
+   "content": {
+    "heading": "Заголовок «services» №2",
+    "lede": "Вступ <b>не HTML</b> & «лапки»\nдругий рядок",
+    "items": [
+     {
+      "title": "Послуга 1",
+      "text": "Опис",
+      "price": "100 грн",
+      "duration": "30 хв",
+      "icon": "coffee",
+      "image": 4
+     },
+     {
+      "title": "Послуга 2",
+      "text": "Опис",
+      "price": "200 грн",
+      "duration": "30 хв",
+      "icon": "cup",
+      "image": 5
+     },
+     {
+      "title": "Послуга 3",
+      "text": "Опис",
+      "price": "300 грн",
+      "duration": "30 хв",
+      "icon": "utensils",
+      "image": 6
+     },
+     {
+      "title": "Послуга 4",
+      "text": "Опис",
+      "price": "400 грн",
+      "duration": "30 хв",
+      "icon": "wine",
+      "image": 7
+     }
+    ]
+   }
+  },
+  {
+   "id": "s-menu-2",
+   "title": "Меню 2",
+   "visible": true,
+   "in_nav": true,
+   "order": 4,
+   "variant": "cards",
+   "preset": null,
+   "settings": {
+    "background": "contrast",
+    "align": "center",
+    "width": "narrow",
+    "spacing": "airy",
+    "columns": 2,
+    "show_heading": false
+   },
+   "animation": {
+    "effect": "reveal",
+    "stagger": false,
+    "duration": "fast",
+    "delay": 0,
+    "hover": "lift"
+   },
+   "type": "menu",
+   "content": {
+    "heading": "Заголовок «menu» №3",
+    "lede": "Вступ <b>не HTML</b> & «лапки»\nдругий рядок",
+    "items": [
+     {
+      "group": "Кава",
+      "name": "Позиція 1",
+      "description": "Опис позиції",
+      "price": "51 грн",
+      "tag": "Хіт",
+      "image": 5
+     },
+     {
+      "group": "Кава",
+      "name": "Позиція 2",
+      "description": "Опис позиції",
+      "price": "52 грн",
+      "tag": "",
+      "image": 6
+     },
+     {
+      "group": "Десерти",
+      "name": "Позиція 3",
+      "description": "Опис позиції",
+      "price": "53 грн",
+      "tag": "",
+      "image": 7
+     },
+     {
+      "group": "Десерти",
+      "name": "Позиція 4",
+      "description": "Опис позиції",
+      "price": "54 грн",
+      "tag": "",
+      "image": 8
+     },
+     {
+      "group": "Десерти",
+      "name": "Позиція 5",
+      "description": "Опис позиції",
+      "price": "55 грн",
+      "tag": "",
+      "image": 1
+     }
+    ],
+    "note": "Ціни тестові"
+   }
+  },
+  {
+   "id": "s-gallery-2",
+   "title": "Галерея 2",
+   "visible": true,
+   "in_nav": true,
+   "order": 5,
+   "variant": "masonry",
+   "preset": null,
+   "settings": {
+    "background": "default",
+    "align": "start",
+    "width": "normal",
+    "spacing": "compact",
+    "columns": 3,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "none",
+    "stagger": true,
+    "duration": "normal",
+    "delay": 120,
+    "hover": "glow"
+   },
+   "type": "gallery",
+   "content": {
+    "heading": "Заголовок «gallery» №4",
+    "lede": "Вступ <b>не HTML</b> & «лапки»\nдругий рядок",
+    "images": [
+     {
+      "image": 5,
+      "caption": "Фото 0",
+      "alt": "Опис фото 0"
+     },
+     {
+      "image": 6,
+      "caption": "Фото 1",
+      "alt": "Опис фото 1"
+     },
+     {
+      "image": 7,
+      "caption": "Фото 2",
+      "alt": "Опис фото 2"
+     },
+     {
+      "image": 8,
+      "caption": "Фото 3",
+      "alt": "Опис фото 3"
+     },
+     {
+      "image": 1,
+      "caption": "Фото 4",
+      "alt": "Опис фото 4"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s-hidden",
+   "title": "Прихована",
+   "visible": false,
+   "in_nav": true,
+   "order": 6,
+   "variant": "accordion",
+   "preset": null,
+   "settings": {
+    "background": "default",
+    "align": "start",
+    "width": "normal",
+    "spacing": "normal",
+    "columns": 3,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "fade-up",
+    "stagger": true,
+    "duration": "normal",
+    "delay": 0,
+    "hover": "lift"
+   },
+   "type": "faq",
+   "content": {
+    "heading": "Не показувати",
+    "lede": "",
+    "items": [
+     {
+      "question": "?",
+      "answer": "!"
+     }
+    ]
+   }
+  }
+ ]
+}

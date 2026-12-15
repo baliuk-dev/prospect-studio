@@ -1,0 +1,96 @@
+{
+ "format": "ps-shared/1",
+ "kind": "font",
+ "id": "cormorant",
+ "version": "5.3.0",
+ "status": "released",
+ "title": "Cormorant Variable 5.3.0",
+ "license": "OFL-1.1",
+ "license_file": "licenses/OFL.txt",
+ "source": "npm:@fontsource-variable/cormorant@5.3.0 sha512-S3/jFZ2+Erx8ML5+lo71rYKqVpJF13CZ3yWX7xfjQk1wFcPhT9Gp+l2tnNSLOx5Mzjn3mQmVPutpvx91O2VqpQ==",
+ "font": {
+  "family": "Cormorant Variable",
+  "subsets": [
+   "latin",
+   "cyrillic",
+   "cyrillic-ext"
+  ],
+  "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№",
+  "verified_by": "scripts/library/build.mjs (cmap WOFF2), 2026-11-09",
+  "faces": [
+   {
+    "file": "files/cormorant-latin-wght-normal.woff2",
+    "weight": "300 700",
+    "style": "normal",
+    "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+   },
+   {
+    "file": "files/cormorant-cyrillic-wght-normal.woff2",
+    "weight": "300 700",
+    "style": "normal",
+    "unicode_range": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+   },
+   {
+    "file": "files/cormorant-cyrillic-ext-wght-normal.woff2",
+    "weight": "300 700",
+    "style": "normal",
+    "unicode_range": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+   },
+   {
+    "file": "files/cormorant-latin-wght-italic.woff2",
+    "weight": "300 700",
+    "style": "italic",
+    "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+   },
+   {
+    "file": "files/cormorant-cyrillic-wght-italic.woff2",
+    "weight": "300 700",
+    "style": "italic",
+    "unicode_range": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+   },
+   {
+    "file": "files/cormorant-cyrillic-ext-wght-italic.woff2",
+    "weight": "300 700",
+    "style": "italic",
+    "unicode_range": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+   }
+  ]
+ },
+ "files": {
+  "files/cormorant-cyrillic-ext-wght-italic.woff2": {
+   "sha256": "3792cec536fb3b2f03fa490b6f47ce2ecbc54d0777d16e64330f1f193dc59f8b",
+   "size": 24876,
+   "role": "render"
+  },
+  "files/cormorant-cyrillic-ext-wght-normal.woff2": {
+   "sha256": "a5b592533efe6d846672c97c62d4a1d25b7f4614f35c7db387e2bbb5b34e8d2d",
+   "size": 23100,
+   "role": "render"
+  },
+  "files/cormorant-cyrillic-wght-italic.woff2": {
+   "sha256": "8c18ac3689771ce85ad2592351a763123ea543530f2d4bafdb43233fba3b1d96",
+   "size": 22208,
+   "role": "render"
+  },
+  "files/cormorant-cyrillic-wght-normal.woff2": {
+   "sha256": "cd2f59cc00e177e6263f413dc1995ca1648023a1c94e5d5e2dbeea8dac443229",
+   "size": 22048,
+   "role": "render"
+  },
+  "files/cormorant-latin-wght-italic.woff2": {
+   "sha256": "6083e8c70461baccba95129ff8c91624f81b7d29a806a18b5d5916eaa44f03c3",
+   "size": 38140,
+   "role": "render"
+  },
+  "files/cormorant-latin-wght-normal.woff2": {
+   "sha256": "766e1b19fa74895763cef708f4b360b887e5a836725869ca672a0753bf19bd53",
+   "size": 35340,
+   "role": "render"
+  },
+  "licenses/OFL.txt": {
+   "sha256": "b3b86ac85c923f617069d9b33081c7e27a0c17d9f44807095fb9dad6cb081d15",
+   "size": 4496,
+   "role": "license"
+  }
+ }
+}

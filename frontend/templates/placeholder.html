@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">{{ item.summary }}</p>
+</section>
+
+<article class="card empty" data-reveal>
+  <div class="empty__icon">{{ icon(item.icon, 28) }}</div>
+  <h2>Модуль з'явиться на Етапі {{ item.stage }}</h2>
+  <p class="muted">Над цим розділом ще триває робота. Ось що в ньому буде:</p>
+  <ul class="feature-list">
+    {% for feature in item.features %}
+    <li>{{ icon('check', 16) }}<span>{{ feature }}</span></li>
+    {% endfor %}
+  </ul>
+  <a class="btn btn--ghost" href="/">{{ icon('arrow', 18) }}<span>До Dashboard</span></a>
+</article>
+{% endblock %}
+

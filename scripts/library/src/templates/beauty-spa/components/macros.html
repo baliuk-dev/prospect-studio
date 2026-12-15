@@ -1,0 +1,49 @@
+{# beauty-spa: shared pieces. Every value is escaped (autoescape); ed / ea / ei / ep add the
+   visual-editing attributes in the editor only. Placeholders ("Додайте ...") exist only in the
+   editor preview, never on a client page; `text` replaces the generic hint of a content type
+   with this template's own words. #}
+
+{% macro ph(s, key, cls="", text="") -%}
+{%- set base = placeholder(s, key) -%}
+{%- if base %}<p class="ps-ph bs-ph {{ cls }}" data-ps-field="{{ key }}"{{ ep(s, key) }}>{{ icon('plus') }}<span>{{ text or base }}</span></p>{% endif -%}
+{%- endmacro %}
+
+{% macro head(s, c, ph_text="", cls="") -%}
+<header class="bs-head {{ cls }}">
+<p class="bs-kicker" data-reveal="fade"><span class="bs-kicker__line" aria-hidden="true"></span><span>{{ s.title }}</span></p>
+<h2 class="bs-h2" data-reveal{{ ed(c, 'heading') }}>{{ c.heading or s.title }}</h2>
+{% if c.lede %}<p class="bs-lede" data-reveal{{ ed(c, 'lede') }}>{{ c.lede }}</p>{% else %}{{ ph(s, 'lede', '', ph_text) }}{% endif %}
+</header>
+{%- endmacro %}
+
+{% macro btn(a, cls="bs-btn--solid") -%}
+{%- set r = action(a) -%}
+{%- if r and r.href %}<a class="bs-btn {{ cls }}" href="{{ r.href }}"{% if r.external %} target="_blank" rel="noopener noreferrer"{% endif %}{{ ea(a) }}>{% if r.icon %}{{ icon(r.icon) }}{% endif %}<span{{ ed(a, 'label') }}>{{ r.label }}</span></a>
+{%- elif r and r.missing %}<span class="ps-ph bs-ph bs-ph--btn"{{ ea(a) }}>{{ r.missing }}</span>{% endif -%}
+{%- endmacro %}
+
+{% macro pic(id, alt, cls, own, key, s=None, eager=False) -%}
+{%- set im = image(id) -%}
+{%- if im %}<img class="{{ cls }}" src="{{ im.url }}" alt="{{ alt }}"{% if im.width and im.height %} width="{{ im.width }}" height="{{ im.height }}"{% endif %} loading="{{ 'eager' if eager else 'lazy' }}" decoding="async"{{ ei(own, key) }}>
+{%- elif s is not none %}{{ ph(s, key, 'bs-ph--img') }}{% endif -%}
+{%- endmacro %}
+
+{% macro phones(cls="") -%}
+{%- for p in biz.phones %}<a class="{{ cls }}" href="tel:{{ p }}">{{ p|phone }}</a>{% endfor -%}
+{%- endmacro %}
+
+{% macro socials(cls="bs-socials") -%}
+{%- if biz.socials %}<ul class="{{ cls }}">{% for so in biz.socials %}<li><a href="{{ so.url }}" target="_blank" rel="noopener noreferrer">{{ icon(so.platform if so.platform in platform_icons else 'link') }}<span>{{ so.label or platform_labels[so.platform] }}</span></a></li>{% endfor %}</ul>{% endif -%}
+{%- endmacro %}
+
+{% macro hours(cls="bs-hours") -%}
+{%- if biz.hours %}<dl class="{{ cls }}">{% for row in biz.hours %}<div><dt>{{ row.days or 'Графік' }}</dt><dd>{{ row.time }}</dd></div>{% endfor %}</dl>{% endif -%}
+{%- endmacro %}
+
+{# the round seal "Записатися" of the first screen: circular text on an inline SVG path #}
+{% macro seal(href) -%}
+<a class="bs-seal" href="{{ href }}" aria-label="Записатися">
+<svg class="bs-seal__ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><path id="bs-seal-path" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1 -94 0"></path></defs><text><textPath href="#bs-seal-path" textLength="290" lengthAdjust="spacing">Записатися · Ваш час для себе · </textPath></text></svg>
+<span class="bs-seal__core" aria-hidden="true">{{ icon('arrow') }}</span>
+</a>
+{%- endmacro %}

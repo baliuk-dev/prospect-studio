@@ -1,0 +1,27 @@
+{% import "components/macros.html" as m with context %}
+{% set gs = groups(c.items) %}
+<div class="nc-wrap nc-programme">
+{{ m.head(s, c, 'Програма вечора') }}
+{% if c.items %}
+<div class="nc-prog" data-tabs>
+{% if gs|length > 1 %}<div class="nc-prog__tabs" role="tablist" aria-label="Розділи меню">{% for g in gs %}<button type="button" role="tab" class="nc-prog__tab" id="{{ s.id }}-tab-{{ g.key }}" aria-controls="{{ s.id }}-{{ g.key }}" data-tab="{{ g.key }}">{{ g.name or 'Інше' }}</button>{% endfor %}</div>{% endif %}
+{% for g in gs %}
+<div class="nc-prog__panel" id="{{ s.id }}-{{ g.key }}"{% if gs|length > 1 %} role="tabpanel" aria-labelledby="{{ s.id }}-tab-{{ g.key }}" data-panel="{{ g.key }}"{% endif %}>
+{% if g.name and gs|length == 1 %}<h3 class="nc-prog__group">{{ g.name }}</h3>{% endif %}
+<ol class="nc-prog__list">
+{% for i in g['items'] %}
+<li class="nc-dish{% if image(i.image) %} nc-dish--pic{% endif %}" data-reveal>
+{% if image(i.image) %}{{ m.pic(i.image, i.name, 'nc-dish__img', i, 'image') }}{% endif %}
+<div class="nc-dish__body">
+<p class="nc-dish__line"><span class="nc-dish__name"{{ ed(i, 'name') }}>{{ i.name }}</span>{% if i.tag %}<span class="nc-dish__tag"{{ ed(i, 'tag') }}>{{ i.tag }}</span>{% endif %}<span class="nc-dish__dots" aria-hidden="true"></span>{% if i.price %}<span class="nc-dish__price"{{ ed(i, 'price') }}>{{ i.price }}</span>{% endif %}</p>
+{% if i.description %}<p class="nc-dish__desc"{{ ed(i, 'description') }}>{{ i.description }}</p>{% endif %}
+</div>
+</li>
+{% endfor %}
+</ol>
+</div>
+{% endfor %}
+</div>
+{% else %}{{ m.ph(s, 'items') }}{% endif %}
+{% if c.note %}<p class="nc-note" data-reveal="fade"{{ ed(c, 'note') }}>{{ c.note }}</p>{% endif %}
+</div>

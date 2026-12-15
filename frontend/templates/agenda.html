@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block topbar_actions %}
+<button type="button" class="btn btn--ghost" id="ag-refresh">{{ icon('refresh', 18) }}<span>Оновити</span></button>
+{% endblock %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Нагадування з карток лідів: що прострочено, що треба зробити сьогодні й найближчими днями. «Сьогодні» рахується за часом твого комп'ютера.</p>
+</section>
+
+{% include "_leads_tabs.html" %}
+
+<div class="ag-bar">
+  <div class="crm-funnel" id="ag-scopes" role="group" aria-label="Розділ нагадувань">
+    <button type="button" class="crm-funnel__item" data-scope="overdue" aria-pressed="false">Прострочені <strong data-count="overdue">—</strong></button>
+    <button type="button" class="crm-funnel__item" data-scope="today" aria-pressed="false">Сьогодні <strong data-count="today">—</strong></button>
+    <button type="button" class="crm-funnel__item" data-scope="upcoming" aria-pressed="false">Найближчі <strong data-count="upcoming">—</strong></button>
+    <button type="button" class="crm-funnel__item" data-scope="done" aria-pressed="false">Виконані <strong data-count="done">—</strong></button>
+  </div>
+  <label class="field ag-days" id="ag-days-field"><span>Період</span>
+    <select id="ag-days" aria-label="Скільки днів наперед показувати">
+      <option value="3">3 дні</option>
+      <option value="7" selected>7 днів</option>
+      <option value="14">14 днів</option>
+      <option value="30">30 днів</option>
+    </select>
+  </label>
+</div>
+
+<article class="card ag-section" id="ag-section" data-reveal>
+  <div class="lf-head">
+    <h2 class="card__title" id="ag-title">Сьогодні</h2>
+    <span class="muted small" id="ag-total"></span>
+  </div>
+  <p class="muted small" id="ag-hint"></p>
+  <ul class="ag-list" id="ag-list" aria-live="polite"></ul>
+  <div class="ld-pager" id="ag-more-wrap" hidden>
+    <button type="button" class="btn btn--ghost btn--text" id="ag-more"><span>Показати ще</span></button>
+  </div>
+</article>
+
+<script type="application/json" id="crm-meta">{{ meta_json }}</script>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/crm.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/agenda.js" defer></script>
+{% endblock %}

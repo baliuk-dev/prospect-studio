@@ -1,0 +1,18 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+{% set im = image(c.image) %}
+<div class="hero hero--{{ s.variant }}{% if not im %} hero--noimg{% endif %}">
+{% if s.variant == 'full' %}<div class="hero__bg">{{ m.pic(c.image, biz.name, 'hero__img', eager=True, own=c, fk='image') }}</div>{% endif %}
+<div class="wrap hero__grid">
+<div class="hero__text">
+{% if c.eyebrow %}<p class="eyebrow rv"{{ ed(c, 'eyebrow') }}>{{ c.eyebrow }}</p>{% endif %}
+<h1 class="hero__title rv"{{ ed(c, 'title') }}>{{ c.title or biz.name }}</h1>
+{% if c.subtitle %}<p class="hero__sub rv"{{ ed(c, 'subtitle') }}>{{ c.subtitle }}</p>{% else %}{{ m.ph(s, 'subtitle', 'rv') }}{% endif %}
+{{ m.btns(c.primary, c.secondary, 'rv') }}
+{% if c.show_facts %}{{ m.quickfacts() }}{% endif %}
+</div>
+{% if s.variant != 'full' %}
+<div class="hero__media rv">{{ m.pic(c.image, biz.name, 'hero__img', s, 'image', eager=True, own=c, fk='image') }}</div>
+{% elif not im %}{{ m.ph(s, 'image') }}{% endif %}
+</div>
+</div>

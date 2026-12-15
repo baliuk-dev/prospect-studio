@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, badge %}
+
+{% block topbar_actions %}
+<button type="button" class="btn btn--ghost" data-refresh>
+  {{ icon('refresh', 18) }}<span>Оновити</span>
+</button>
+{% endblock %}
+
+{% block content %}
+{% set sys = dashboard.system %}
+
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Ключові показники з бази даних. Картка відкриває список саме цих лідів чи завдань.</p>
+</section>
+
+{# Stage 12.2: every KPI card opens the list behind its number (the same filter). #}
+{% set kpi_links = {
+  'leads_total': ('/leads', 'Відкрити всі ліди'),
+  'confirmed_no_website': ('/leads?website_status=MANUAL_CONFIRMED_NO_WEBSITE', 'Ліди без сайту, підтверджено вручну'),
+  'website_not_found': ('/leads?website_status=WEBSITE_NOT_FOUND', 'Ліди, для яких сайт не знайдено'),
+  'needs_verification': ('/verification?status=UNCERTAIN', 'Перевірка сайтів: статус «Невизначено»'),
+  'demo_sites': ('/demo-studio', 'Усі демо-сайти в Demo Studio'),
+  'active_jobs': ('/lead-finder#lf-jobs', 'Завдання пошуку в Lead Finder (перевірки сайтів — у розділі «Перевірка сайтів»)'),
+} %}
+<section class="grid grid--kpi" aria-label="Ключові показники">
+  {% for k in dashboard.kpis %}
+  {% set link = kpi_links.get(k.key) %}
+  {% if link %}<a class="card kpi kpi--link{% if k.value is none %} is-muted{% endif %}" href="{{ link[0] }}" title="{{ link[1] }}" data-reveal data-kpi="{{ k.key }}">{% else %}<article class="card kpi{% if k.value is none %} is-muted{% endif %}" data-reveal data-kpi="{{ k.key }}">{% endif %}
+    <div class="kpi__label">{{ k.label }}</div>
+    <div class="kpi__value" data-kpi-value{% if k.value is not none %} data-count="{{ k.value }}"{% endif %}>{{ k.value|number }}</div>
+    <div class="kpi__hint" data-kpi-hint>{{ k.hint }}</div>
+  {% if link %}</a>{% else %}</article>{% endif %}
+  {% endfor %}
+</section>
+
+{% set crm = dashboard.crm %}
+{% if crm %}
+<section class="crm-dash" aria-label="CRM" data-crm data-tz-offset="{{ dashboard.tz_offset }}">
+  <article class="card" data-reveal>
+    <div class="lf-head">
+      <h2 class="card__title">CRM · ліди</h2>
+      {# "Усього лідів" is already the first KPI card above: not repeated here. #}
+      <a class="btn btn--ghost btn--sm btn--text" href="/leads"><span>Відкрити «Ліди»</span></a>
+    </div>
+    <div class="crm-dash__kpis">
+      <a class="crm-dash__kpi" href="/leads?crm_status=NEW" data-status="NEW" data-crm-kpi="new"><span>Нові</span><strong>{{ crm.new|number }}</strong></a>
+      <a class="crm-dash__kpi" href="/leads?crm_status=IN_WORK" data-status="CONTACTED" data-crm-kpi="in_work"><span>У роботі</span><strong>{{ crm.in_work|number }}</strong></a>
+      <a class="crm-dash__kpi" href="/leads?crm_status=INTERESTED" data-status="INTERESTED" data-crm-kpi="interested"><span>Зацікавлені</span><strong>{{ crm.interested|number }}</strong></a>
+      <a class="crm-dash__kpi" href="/leads?crm_status=CLIENT" data-status="CLIENT" data-crm-kpi="clients"><span>Клієнти</span><strong>{{ crm.clients|number }}</strong></a>
+      <a class="crm-dash__kpi" href="/leads?crm_status=REJECTED" data-status="REJECTED" data-crm-kpi="rejected"><span>Відмови</span><strong>{{ crm.rejected|number }}</strong></a>
+      <a class="crm-dash__kpi" href="/leads?crm_status=DO_NOT_CONTACT" data-status="DO_NOT_CONTACT" data-crm-kpi="do_not_contact"><span>Не контактувати</span><strong>{{ crm.do_not_contact|number }}</strong></a>
+    </div>
+  </article>
+
+  {% if stage11 %}
+  <article class="card" data-reveal data-top-leads>
+    <div class="lf-head">
+      <h2 class="card__title">З ким зв'язатися насамперед</h2>
+      <a class="btn btn--ghost btn--sm btn--text" href="/leads?crm_status=NEW&amp;crm_status=TO_CONTACT&amp;score_tier=HOT&amp;score_tier=WARM&amp;sort=score:desc"><span>Усі гарячі й теплі</span></a>
+    </div>
+    <ol class="top-leads" id="dash-top-leads"><li class="muted small">Завантаження…</li></ol>
+    <p class="muted small">Нові ліди та «До контакту» з найвищим балом. Чому саме такий бал — у картці ліда; правила — в Налаштування → Оцінка лідів.</p>
+  </article>
+  {% endif %}
+
+  <div class="grid grid--two">
+    <article class="card" data-reveal>
+      <h2 class="card__title">Наступні дії</h2>
+      <div class="crm-dash__kpis">
+        <a class="crm-dash__kpi{% if crm.overdue_reminders %} is-alert{% endif %}" href="/leads/agenda?scope=overdue" data-crm-kpi="overdue_reminders"><span>Прострочені</span><strong>{{ crm.overdue_reminders|number }}</strong></a>
+        <a class="crm-dash__kpi" href="/leads/agenda" data-crm-kpi="today_reminders"><span>На сьогодні</span><strong>{{ crm.today_reminders|number }}</strong></a>
+        <a class="crm-dash__kpi" href="/leads/agenda?scope=upcoming" data-crm-kpi="upcoming_reminders"><span>Наступні 7 днів</span><strong>{{ crm.upcoming_reminders|number }}</strong></a>
+      </div>
+      <h3 class="crm-dash__sub">Ліди за пріоритетом</h3>
+      {% set max_priority = crm.priorities|map(attribute='count')|max %}
+      <div class="crm-bars" data-crm-priorities>
+        {% for p in crm.priorities %}
+        <a class="crm-bar" href="/leads?priority={{ p.key }}" data-priority="{{ p.key }}">
+          <span>{{ p.label }}</span>
+          <span class="crm-bar__track"><span class="crm-bar__fill" style="width: {{ (p.count * 100 / max_priority)|round(1) if max_priority else 0 }}%"></span></span>
+          <span class="crm-bar__num">{{ p.count|number }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </article>
+
+    <article class="card" data-reveal>
+      <h2 class="card__title">Остання активність</h2>
+      <ul class="crm-feed" data-crm-feed>
+        {% for a in crm.recent_activity %}
+        <li>
+          <div>
+            {% if a.business_id %}<a href="/leads/{{ a.business_id }}">{{ a.business_name or ('Лід #' ~ a.business_id) }}</a>{% endif %}
+            <div class="crm-feed__text">{{ a.summary }}</div>
+          </div>
+          <time datetime="{{ a.created_at.isoformat() }}">{{ a.created_at.strftime('%d.%m %H:%M') }}</time>
+        </li>
+        {% else %}
+        <li class="muted">Поки що змін немає: зміни статусів, взаємодії й нагадування з'являться тут.</li>
+        {% endfor %}
+      </ul>
+    </article>
+  </div>
+</section>
+{% else %}
+<p class="note note--warning" data-reveal>Показники CRM з'являться після міграції бази: виконай <code>python -m alembic upgrade head</code>.</p>
+{% endif %}
+
+{# Stage 12.2: «Стан системи» and «Модулі платформи» moved off the Dashboard: the
+   diagnostics (database, migrations, version, paths) are in Налаштування; the modules
+   are the navigation itself. A clear warning stays here while migrations are missing. #}
+{% if sys.migrations != 'applied' %}
+<p class="note note--warning" data-reveal data-sys-warning>Міграції бази не застосовані. Виконай <code>python -m alembic upgrade head</code> і онови сторінку. Подробиці — в <a href="/settings">Налаштуваннях</a>.</p>
+{% endif %}
+
+<p class="muted small" data-reveal>
+  Оновлено: <time data-updated datetime="{{ dashboard.generated_at.isoformat() }}">{{ dashboard.generated_at.strftime('%H:%M:%S') }} UTC</time>
+</p>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/crm.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/dashboard.js" defer></script>
+{% endblock %}
+

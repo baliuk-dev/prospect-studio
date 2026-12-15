@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Довідник населених пунктів на основі офіційного КАТОТТГ: область, район, громада, населений пункт.</p>
+</section>
+
+{% include "_settings_tabs.html" %}
+
+<section class="grid grid--two">
+  <article class="card" data-reveal>
+    <h2 class="card__title">Стан довідника</h2>
+    <div id="geo-stats"><p class="muted">Завантаження…</p></div>
+  </article>
+
+  <article class="card" data-reveal>
+    <h2 class="card__title">Імпорт і оновлення</h2>
+    <p class="muted small">Завантаж файл Кодифікатора КАТОТТГ (.xlsx або .csv) з офіційного сайту Мінрозвитку або з data.gov.ua. Повторний імпорт оновлює довідник: нові об'єкти додаються, змінені оновлюються, зниклі з файла вимикаються, а не видаляються.</p>
+    <form id="geo-import-form" class="form" novalidate>
+      <label class="field">
+        <span>Файл КАТОТТГ (.xlsx або .csv)</span>
+        <input type="file" id="geo-file" accept=".xlsx,.csv">
+      </label>
+      <label class="field">
+        <span>Позначка версії (необов'язково)</span>
+        <input type="text" id="geo-label" maxlength="100" placeholder="Наприклад: КАТОТТГ, жовтень 2026">
+      </label>
+      <label class="check">
+        <input type="checkbox" id="geo-dry">
+        <span>Лише перевірити файл, нічого не зберігати</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="geo-force">
+        <span>Дозволити файл, значно менший за поточний довідник</span>
+      </label>
+      <div class="form__actions">
+        <button class="btn btn--primary btn--text" type="submit" id="geo-submit">
+          {{ icon('refresh', 18) }}<span>Імпортувати</span>
+        </button>
+        <span class="muted small" id="geo-status"></span>
+      </div>
+    </form>
+  </article>
+</section>
+
+<article class="card" id="geo-report" hidden>
+  <h2 class="card__title">Результат імпорту</h2>
+  <div id="geo-report-body"></div>
+</article>
+
+{#- UX sandbox: the test block «Вибір місця пошуку» (a demo of the picker from before Lead Finder
+    existed) is no longer shown here; the picker itself lives in Lead Finder and Campaigns. -#}
+<p class="muted small">Довідник використовується для вибору місця в <a href="/lead-finder">Lead Finder</a> і <a href="/lead-finder/campaigns">кампаніях пошуку</a>.</p>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/geography.js" defer></script>
+{% endblock %}
+

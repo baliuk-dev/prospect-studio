@@ -1,0 +1,17 @@
+{% import "components/macros.html" as m with context %}
+<div class="cp-wrap cp-faq">
+<div class="cp-faq__aside">
+{{ m.head(s, c) }}
+{% if biz.phones %}<div class="cp-ask" data-reveal><p class="cp-ask__t">Не знайшли відповіді?</p><p class="cp-ask__s">Зателефонуйте нам — відповімо на ваше запитання.</p><a class="cp-btn cp-btn--ghost cp-btn--sm" href="tel:{{ biz.phones[0] }}">{{ icon('phone') }}<span>{{ biz.phones[0]|phone }}</span></a></div>{% endif %}
+</div>
+{% if c.items %}
+<div class="cp-acc">
+{% for i in c.items %}
+<details class="cp-acc__item" data-reveal>
+<summary><span class="cp-acc__q"{{ ed(i, 'question') }}>{{ i.question }}</span><span class="cp-acc__sign" aria-hidden="true"></span></summary>
+<div class="cp-acc__a"{{ ed(i, 'answer') }}>{{ i.answer|paras }}</div>
+</details>
+{% endfor %}
+</div>
+{% else %}{{ m.ph(s, 'items') }}{% endif %}
+</div>

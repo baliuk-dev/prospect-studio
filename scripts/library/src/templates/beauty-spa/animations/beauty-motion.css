@@ -1,0 +1,50 @@
+/* beauty-spa motion: slow, like breathing. The opening of the first screen (the headline is
+   unveiled line by line, the photo settles out of a soft focus), the pebble that slowly changes its
+   outline, the still life that floats, the seal that turns, the ribbon of services that drifts,
+   the stage of the treatment menu that cross-fades (beauty.css) and the soft opening of FAQ
+   answers. Scroll reveal / parallax come from the engine (data-reveal, data-parallax).
+   Off with "Анімації шаблону" off (html.anim-off) or "Зменшити рух". */
+@keyframes bs-unveil { from { opacity: 0; transform: translate3d(0, .45em, 0); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 -20% 0); } }
+@keyframes bs-rise { from { opacity: 0; transform: translate3d(0, 1rem, 0); } to { opacity: 1; transform: none; } }
+@keyframes bs-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bs-focus { from { opacity: 0; transform: scale(1.06); filter: blur(14px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes bs-breathe { 0%, 100% { border-radius: 47% 53% 44% 56% / 38% 41% 59% 62%; }
+  33% { border-radius: 55% 45% 52% 48% / 44% 36% 64% 56%; } 66% { border-radius: 43% 57% 48% 52% / 35% 46% 54% 65%; } }
+@keyframes bs-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -.7rem, 0); } }
+@keyframes bs-turn { to { transform: rotate(360deg); } }
+@keyframes bs-drift { to { transform: translate3d(-50%, 0, 0); } }
+@keyframes bs-glow { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the first screen */
+  html:not(.anim-off) .bs-hero__eyebrow { animation: bs-rise 1s var(--bs-ease) .1s both; }
+  html:not(.anim-off) .bs-hero__title { animation: bs-unveil 1.4s var(--bs-ease) .2s both; }
+  html:not(.anim-off) .bs-hero__sub { animation: bs-rise 1.1s var(--bs-ease) .55s both; }
+  html:not(.anim-off) .bs-hero .bs-actions { animation: bs-rise 1.1s var(--bs-ease) .7s both; }
+  html:not(.anim-off) .bs-facts { animation: bs-fade 1.2s ease .95s both; }
+  html:not(.anim-off) .bs-pebble, html:not(.anim-off) .bs-plate { animation: bs-focus 1.8s var(--bs-ease) .1s both; }
+  html:not(.anim-off) .bs-seal { animation: bs-rise 1.2s var(--bs-ease) 1s both; }
+  html:not(.anim-off) .bs-ribbon { animation: bs-fade 1.4s ease 1.1s both; }
+  /* ambient: slow and only transforms / border-radius of one element */
+  html:not(.anim-off) .bs-pebble { animation: bs-focus 1.8s var(--bs-ease) .1s both, bs-breathe 22s ease-in-out 2s infinite; }
+  html:not(.anim-off) .bs-plate__art { animation: bs-float 9s ease-in-out infinite; }
+  html:not(.anim-off) .bs-hero__halo { animation: bs-glow 12s ease-in-out infinite; }
+  html:not(.anim-off) .bs-seal__ring { animation: bs-turn 38s linear infinite; }
+  html:not(.anim-off) .bs-ribbon__track { animation: bs-drift 70s linear infinite; }
+  html:not(.anim-off) .bs-ribbon:hover .bs-ribbon__track { animation-play-state: paused; }
+  /* intensity */
+  html[data-intensity="subtle"]:not(.anim-off) .bs-ribbon__track { animation-duration: 95s; }
+  html[data-intensity="subtle"]:not(.anim-off) .bs-pebble { animation-duration: 1.4s, 30s; }
+  html[data-intensity="expressive"]:not(.anim-off) .bs-ribbon__track { animation-duration: 42s; }
+  html[data-intensity="expressive"]:not(.anim-off) .bs-pebble { animation-duration: 2.2s, 12s; }
+  html[data-intensity="expressive"]:not(.anim-off) .bs-hero__title { animation-duration: 1.8s; }
+  html[data-intensity="expressive"]:not(.anim-off) .bs-seal__ring { animation-duration: 22s; }
+
+  /* FAQ answers open softly where the browser can animate to height: auto */
+  html:not(.anim-off) { interpolate-size: allow-keywords; }
+  html:not(.anim-off) .bs-acc__item::details-content { block-size: 0; overflow-y: clip;
+    transition: block-size .5s var(--bs-ease), content-visibility .5s allow-discrete; }
+  html:not(.anim-off) .bs-acc__item[open]::details-content { block-size: auto; }
+}
+/* with the motion off nothing turns or drifts: the seal and the ribbon simply stand */
+html.anim-off .bs-ribbon__track { transform: none; }

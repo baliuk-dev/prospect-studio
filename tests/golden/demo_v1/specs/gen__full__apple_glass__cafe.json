@@ -1,0 +1,363 @@
+{
+ "schema_version": 1,
+ "meta": {
+  "title": "Кав'ярня «Ранок» & Co — Кафе, Львів",
+  "description": "Тестовий опис закладу: кава, сніданки й тиша.",
+  "language": "uk",
+  "generator": "Prospect Studio",
+  "generated_at": "2026-01-15T09:30:00Z",
+  "show_demo_note": true
+ },
+ "business": {
+  "id": 1,
+  "name": "Кав'ярня «Ранок» & Co",
+  "category": "Кав'ярня",
+  "city": "Львів",
+  "region": "Львівська область",
+  "address": "вул. Тестова, 1",
+  "phones": [
+   "+380671234567",
+   "+380501112233"
+  ],
+  "emails": [
+   "hello@example.com"
+  ],
+  "socials": [
+   {
+    "platform": "instagram",
+    "url": "https://instagram.com/ranok_test",
+    "label": "@ranok_test"
+   },
+   {
+    "platform": "telegram",
+    "url": "https://t.me/ranok_test",
+    "label": "@ranok_test"
+   },
+   {
+    "platform": "viber",
+    "url": "viber://chat?number=%2B380671234567",
+    "label": "Viber"
+   }
+  ],
+  "website": "https://example.com",
+  "hours": [
+   {
+    "days": "Пн–Пт",
+    "time": "08:00–20:00"
+   },
+   {
+    "days": "Сб–Нд",
+    "time": "09:00–18:00"
+   }
+  ],
+  "hours_source": "OpenStreetMap",
+  "facts": [
+   {
+    "key": "cuisine",
+    "label": "Кухня: кава, десерти",
+    "source": "OpenStreetMap"
+   },
+   {
+    "key": "outdoor_seating",
+    "label": "Літня тераса",
+    "source": "OpenStreetMap"
+   },
+   {
+    "key": "wifi",
+    "label": "Wi-Fi",
+    "source": "OpenStreetMap"
+   }
+  ],
+  "lat": 49.8397,
+  "lon": 24.0297
+ },
+ "category": "cafe",
+ "design_system": "apple_glass",
+ "theme": {
+  "palette": "silver",
+  "colors": {
+   "background": "#f5f5f7",
+   "surface": "#ffffff",
+   "text": "#1d1d1f",
+   "muted": "#6e6e73",
+   "accent": "#0071e3",
+   "accent_2": "#a78bfa",
+   "line": "#d2d2d7"
+  },
+  "fonts": {
+   "heading": "display",
+   "body": "system"
+  },
+  "spacing": "airy",
+  "radius": "round",
+  "container": "regular"
+ },
+ "components": {
+  "button": "pill",
+  "card": "glass",
+  "header": "sticky",
+  "footer": "simple"
+ },
+ "animation": {
+  "enabled": true,
+  "intensity": "normal",
+  "smooth_scroll": true,
+  "hover": true
+ },
+ "responsive": {
+  "mobile_menu": "drawer",
+  "call_bar": true,
+  "mobile_columns": 1,
+  "reduce_decor": true
+ },
+ "sections": [
+  {
+   "id": "hero",
+   "title": "Головна",
+   "visible": true,
+   "in_nav": false,
+   "order": 1,
+   "variant": "centered",
+   "preset": null,
+   "settings": {
+    "background": "default",
+    "align": "start",
+    "width": "normal",
+    "spacing": "normal",
+    "columns": 3,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "scale-in",
+    "stagger": true,
+    "duration": "slow",
+    "delay": 0,
+    "hover": "lift"
+   },
+   "type": "hero",
+   "content": {
+    "eyebrow": "Кафе · Львів",
+    "title": "Кав'ярня «Ранок» & Co",
+    "subtitle": "",
+    "image": null,
+    "primary": {
+     "kind": "section",
+     "label": "Меню",
+     "target": "menu"
+    },
+    "secondary": {
+     "kind": "call",
+     "label": "Зателефонувати",
+     "target": ""
+    },
+    "show_facts": true
+   }
+  },
+  {
+   "id": "about",
+   "title": "Про заклад",
+   "visible": true,
+   "in_nav": true,
+   "order": 2,
+   "variant": "split",
+   "preset": null,
+   "settings": {
+    "background": "default",
+    "align": "start",
+    "width": "normal",
+    "spacing": "normal",
+    "columns": 3,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "fade-up",
+    "stagger": true,
+    "duration": "slow",
+    "delay": 0,
+    "hover": "lift"
+   },
+   "type": "about",
+   "content": {
+    "heading": "Про заклад",
+    "lede": "Тестовий опис закладу: кава, сніданки й тиша.",
+    "body": "",
+    "image": null,
+    "image_2": null,
+    "facts": [
+     {
+      "label": "Кухня",
+      "value": "кава, десерти"
+     }
+    ]
+   }
+  },
+  {
+   "id": "atmosphere",
+   "title": "Атмосфера",
+   "visible": true,
+   "in_nav": true,
+   "order": 3,
+   "variant": "media",
+   "preset": "atmosphere",
+   "settings": {
+    "background": "default",
+    "align": "start",
+    "width": "normal",
+    "spacing": "normal",
+    "columns": 3,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "fade-up",
+    "stagger": true,
+    "duration": "slow",
+    "delay": 0,
+    "hover": "lift"
+   },
+   "type": "about",
+   "content": {
+    "heading": "Атмосфера",
+    "lede": "",
+    "body": "",
+    "image": null,
+    "image_2": null,
+    "facts": []
+   }
+  },
+  {
+   "id": "menu",
+   "title": "Меню",
+   "visible": true,
+   "in_nav": true,
+   "order": 4,
+   "variant": "list",
+   "preset": "menu",
+   "settings": {
+    "background": "default",
+    "align": "center",
+    "width": "normal",
+    "spacing": "normal",
+    "columns": 3,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "fade-up",
+    "stagger": true,
+    "duration": "slow",
+    "delay": 0,
+    "hover": "lift"
+   },
+   "type": "menu",
+   "content": {
+    "heading": "Меню",
+    "lede": "",
+    "items": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "features",
+   "title": "Особливості",
+   "visible": true,
+   "in_nav": true,
+   "order": 5,
+   "variant": "grid",
+   "preset": "features",
+   "settings": {
+    "background": "default",
+    "align": "center",
+    "width": "normal",
+    "spacing": "normal",
+    "columns": 3,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "fade-up",
+    "stagger": true,
+    "duration": "slow",
+    "delay": 0,
+    "hover": "lift"
+   },
+   "type": "advantages",
+   "content": {
+    "heading": "Особливості",
+    "lede": "",
+    "items": [
+     {
+      "title": "Літня тераса",
+      "text": "",
+      "icon": "sun"
+     },
+     {
+      "title": "Wi-Fi",
+      "text": "",
+      "icon": "check"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gallery",
+   "title": "Галерея",
+   "visible": true,
+   "in_nav": true,
+   "order": 6,
+   "variant": "carousel",
+   "preset": null,
+   "settings": {
+    "background": "default",
+    "align": "center",
+    "width": "normal",
+    "spacing": "normal",
+    "columns": 3,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "fade-in",
+    "stagger": true,
+    "duration": "slow",
+    "delay": 0,
+    "hover": "lift"
+   },
+   "type": "gallery",
+   "content": {
+    "heading": "Галерея",
+    "lede": "",
+    "images": []
+   }
+  },
+  {
+   "id": "contact",
+   "title": "Контакти",
+   "visible": true,
+   "in_nav": true,
+   "order": 7,
+   "variant": "cards",
+   "preset": null,
+   "settings": {
+    "background": "default",
+    "align": "center",
+    "width": "normal",
+    "spacing": "normal",
+    "columns": 3,
+    "show_heading": true
+   },
+   "animation": {
+    "effect": "fade-up",
+    "stagger": true,
+    "duration": "slow",
+    "delay": 0,
+    "hover": "lift"
+   },
+   "type": "contact",
+   "content": {
+    "heading": "Контакти",
+    "lede": "",
+    "show_hours": true,
+    "show_map": true,
+    "show_socials": true,
+    "note": ""
+   }
+  }
+ ]
+}

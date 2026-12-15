@@ -1,0 +1,32 @@
+{#- Settings navigation (UX sandbox): five sections; «Контакт із клієнтом» and «Довідники» have
+    inner tabs. Every page keeps its own URL (/settings/profile, /templates, /arguments,
+    /categories, /geography), so links from the lead card and Ctrl+K keep working.
+    Exactly one aria-current="true": the innermost active link (the section of a page with inner
+    tabs is marked by a class only). -#}
+{%- set contact_tabs = ['profile', 'templates', 'arguments'] -%}
+{%- set reference_tabs = ['categories', 'geography'] -%}
+{%- if tab in contact_tabs %}{% set section = 'contact' %}{% elif tab in reference_tabs %}{% set section = 'references' %}{% else %}{% set section = tab %}{% endif -%}
+<link rel="stylesheet" href="/static/css/settings.css">
+<div class="st-nav">
+  <nav class="tabs st-sections" aria-label="Розділи налаштувань">
+    <a class="tabs__link" href="/settings"{% if section == 'general' %} aria-current="true"{% endif %}>Загальні</a>
+    <a class="tabs__link{% if section == 'contact' %} is-section{% endif %}" href="/settings/profile">Контакт із клієнтом</a>
+    <a class="tabs__link" href="/settings/scoring"{% if section == 'scoring' %} aria-current="true"{% endif %}>Оцінка лідів</a>
+    <a class="tabs__link{% if section == 'references' %} is-section{% endif %}" href="/settings/categories">Довідники</a>
+    <a class="tabs__link" href="/settings/backups"{% if section == 'backups' %} aria-current="true"{% endif %}>Резервні копії</a>
+  </nav>
+  {%- if section == 'contact' %}
+  <nav class="st-sub" aria-label="Контакт із клієнтом">
+    <a class="st-sub__link" href="/settings/profile"{% if tab == 'profile' %} aria-current="true"{% endif %}>Мої дані</a>
+    <a class="st-sub__link" href="/settings/templates"{% if tab == 'templates' %} aria-current="true"{% endif %}>Шаблони</a>
+    <a class="st-sub__link" href="/settings/arguments"{% if tab == 'arguments' %} aria-current="true"{% endif %}>Аргументи</a>
+    <span class="st-sub__hint">Мої дані підставляються в шаблони; аргументи показуються в брифі картки ліда.</span>
+  </nav>
+  {%- elif section == 'references' %}
+  <nav class="st-sub" aria-label="Довідники">
+    <a class="st-sub__link" href="/settings/categories"{% if tab == 'categories' %} aria-current="true"{% endif %}>Категорії</a>
+    <a class="st-sub__link" href="/settings/geography"{% if tab == 'geography' %} aria-current="true"{% endif %}>Географія</a>
+    <span class="st-sub__hint">Що й де шукати: категорії бізнесу та довідник населених пунктів КАТОТТГ.</span>
+  </nav>
+  {%- endif %}
+</div>

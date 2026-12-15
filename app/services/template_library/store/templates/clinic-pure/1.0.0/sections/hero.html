@@ -1,0 +1,30 @@
+{% import "components/macros.html" as m with context %}
+{% set where = place_text(biz) %}
+{% set booking = sections|selectattr('type', 'equalto', 'booking')|first %}
+{% set photo = image(c.image) %}
+{% set a = action(c.primary) %}{% set b = action(c.secondary) %}
+<div class="cp-hero{% if photo %} cp-hero--photo{% endif %}">
+<div class="cp-hero__aura" aria-hidden="true"><i></i><i></i></div>
+<div class="cp-wrap cp-hero__grid">
+<div class="cp-hero__copy">
+{% if c.eyebrow %}<p class="cp-pill"><span class="cp-pill__dot" aria-hidden="true"></span><span{{ ed(c, 'eyebrow') }}>{{ c.eyebrow }}</span></p>{% endif %}
+<h1 class="cp-hero__title"{{ ed(c, 'title') }}>{{ c.title or biz.name }}</h1>
+{% if c.subtitle %}<div class="cp-hero__sub"{{ ed(c, 'subtitle') }}>{{ c.subtitle|paras }}</div>{% else %}{{ m.ph(s, 'subtitle') }}{% endif %}
+{% if a or b %}<div class="cp-actions">{{ m.btn(c.primary, 'cp-btn--solid') }}{{ m.btn(c.secondary, 'cp-btn--ghost') }}</div>{% endif %}
+</div>
+<div class="cp-hero__media">
+<figure class="cp-arch">
+<span class="cp-arch__art" aria-hidden="true"><i></i><i></i><i></i></span>
+{% if photo or preview %}{{ m.pic(c.image, c.title or biz.name, 'cp-arch__img', c, 'image', s, eager=True) }}{% endif %}
+</figure>
+{% if booking %}<a class="cp-float" href="#{{ booking.id }}"><span class="cp-float__ic">{{ icon('calendar') }}</span><span class="cp-float__txt"><small>Перший крок</small><strong>Записатися на консультацію</strong></span>{{ icon('arrow') }}</a>{% endif %}
+</div>
+</div>
+{% if c.show_facts and (where or biz.phones or biz.hours) %}
+<ul class="cp-wrap cp-facts" aria-label="Коротко про клініку">
+{% if where %}<li><span class="cp-ico">{{ icon('map') }}</span><span><small>Адреса</small><span>{{ where }}</span></span></li>{% endif %}
+{% if biz.phones %}<li><span class="cp-ico">{{ icon('phone') }}</span><span><small>Телефон</small><a href="tel:{{ biz.phones[0] }}">{{ biz.phones[0]|phone }}</a></span></li>{% endif %}
+{% if biz.hours %}<li><span class="cp-ico">{{ icon('clock') }}</span><span><small>Графік</small><span>{% if biz.hours[0].days %}{{ biz.hours[0].days }} · {% endif %}{{ biz.hours[0].time }}</span></span></li>{% endif %}
+</ul>
+{% endif %}
+</div>

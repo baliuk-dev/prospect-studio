@@ -1,0 +1,21 @@
+{% import "components/macros.html" as m with context %}
+{% set many = c.items|length > 1 %}
+<div class="ag-wrap ag-reviews ag-cases" data-carousel>
+<div class="ag-reviews__top">
+{{ m.head(s, c) }}
+{% if many %}<div class="ag-ctrl"><button type="button" class="ag-round" data-prev aria-label="Попередній кейс">{{ icon('arrow-left') }}</button><span class="ag-count" data-count aria-live="polite"><b>1</b> / {{ c.items|length }}</span><button type="button" class="ag-round" data-next aria-label="Наступний кейс">{{ icon('arrow') }}</button></div>{% endif %}
+</div>
+{% if c.items %}
+<ul class="ag-quotes"{% if many %} data-track tabindex="0" aria-label="{{ c.heading or s.title }}: гортайте стрілками"{% endif %}>
+{% for i in c.items %}
+<li class="ag-quote">
+<figure class="ag-glass ag-quote__fig" data-glow>
+<span class="ag-quote__mark" aria-hidden="true">{{ icon('quote') }}</span>
+<blockquote><p{{ ed(i, 'quote') }}>{{ i.quote }}</p></blockquote>
+{% if i.author or i.source %}<figcaption class="ag-quote__by"><span class="ag-quote__mono" aria-hidden="true">{{ (i.author or i.source)|initials }}</span><span>{% if i.author %}<strong{{ ed(i, 'author') }}>{{ i.author }}</strong>{% endif %}{% if i.source %}<small{{ ed(i, 'source') }}>{{ i.source }}</small>{% endif %}</span></figcaption>{% endif %}
+</figure>
+</li>
+{% endfor %}
+</ul>
+{% else %}{{ m.ph(s, 'items') }}{% endif %}
+</div>

@@ -1,0 +1,544 @@
+{
+ "format": "ps-template/1",
+ "id": "aurora-glass",
+ "version": "1.1.0",
+ "status": "released",
+ "title": {
+  "uk": "Aurora Glass",
+  "en": "Aurora Glass"
+ },
+ "tagline": {
+  "uk": "Футуристичний преміум: багатошарове скло над живою 3D-аурою для технологічного бренду чи студії",
+  "en": "Futuristic premium: layered glass over a living 3D aura for a technology brand or a studio"
+ },
+ "description": {
+  "uk": "Сайт технологічного бренду чи студії зі скла й світла. На першому екрані — 3D-скло з переломленням і перламутром, що пливе по орбітах в аурі палітри, ловить світло курсора й розходиться від прокрутки; над ним — скляні панелі. Навігація-«пігулка», продукт і послуги як інтерактивні скляні картки, призматичне bento переваг, «консоль» можливостей, смуга-заклик із променем, галерея-орбіта, кейси, FAQ і контакти. Між секціями — світлові горизонти й перехід глибини. Unbounded і Manrope, чотири насичені палітри.",
+  "en": "A site of a technology brand or a studio made of glass and light. The first screen holds 3D glass with refraction and a pearly shimmer orbiting in an aura of the palette, catching the cursor light and drifting apart with the scroll, under glass panels. A pill navigation, product and services as interactive glass cards, a prismatic advantages bento, a capabilities console, a statement band with a beam, an orbit gallery, cases, FAQ and contacts. Light horizons and depth between sections. Unbounded and Manrope, four saturated palettes."
+ },
+ "categories": [
+  "tech_studio",
+  "shop"
+ ],
+ "tags": [
+  "dark",
+  "glass",
+  "aura",
+  "futuristic",
+  "premium",
+  "three_d",
+  "wide_sans"
+ ],
+ "compat": {
+  "library_format": 1,
+  "spec": 2
+ },
+ "dependencies": [
+  {
+   "kind": "engine",
+   "id": "core",
+   "version": "1.1.0"
+  },
+  {
+   "kind": "font",
+   "id": "unbounded",
+   "version": "5.3.0"
+  },
+  {
+   "kind": "font",
+   "id": "manrope",
+   "version": "5.3.0"
+  }
+ ],
+ "sections": [
+  {
+   "slot": "hero",
+   "type": "hero",
+   "variant": "aura",
+   "template": "sections/hero.html",
+   "required": true,
+   "text_limits": {
+    "title": 80,
+    "eyebrow": 60
+   }
+  },
+  {
+   "slot": "showcase",
+   "type": "services",
+   "variant": "showcase",
+   "template": "sections/showcase.html",
+   "max_items": 12,
+   "title": {
+    "uk": "Продукт і послуги",
+    "en": "Product and services"
+   }
+  },
+  {
+   "slot": "advantages",
+   "type": "advantages",
+   "variant": "prism",
+   "template": "sections/advantages.html",
+   "max_items": 8,
+   "title": {
+    "uk": "Переваги",
+    "en": "Advantages"
+   }
+  },
+  {
+   "slot": "capabilities",
+   "type": "services",
+   "variant": "console",
+   "template": "sections/capabilities.html",
+   "max_items": 8,
+   "title": {
+    "uk": "Можливості",
+    "en": "Capabilities"
+   }
+  },
+  {
+   "slot": "statement",
+   "type": "cta",
+   "variant": "beam",
+   "template": "sections/statement.html",
+   "title": {
+    "uk": "Заклик",
+    "en": "Statement"
+   }
+  },
+  {
+   "slot": "gallery",
+   "type": "gallery",
+   "variant": "orbit",
+   "template": "sections/gallery.html",
+   "max_items": 18,
+   "title": {
+    "uk": "Галерея",
+    "en": "Gallery"
+   }
+  },
+  {
+   "slot": "cases",
+   "type": "testimonials",
+   "variant": "cases",
+   "template": "sections/cases.html",
+   "max_items": 12,
+   "title": {
+    "uk": "Кейси й відгуки",
+    "en": "Cases and reviews"
+   }
+  },
+  {
+   "slot": "faq",
+   "type": "faq",
+   "variant": "glass",
+   "template": "sections/faq.html",
+   "max_items": 20,
+   "title": {
+    "uk": "Питання",
+    "en": "FAQ"
+   }
+  },
+  {
+   "slot": "contact",
+   "type": "booking",
+   "variant": "halo",
+   "template": "sections/contact.html",
+   "required": true,
+   "title": {
+    "uk": "Співпраця",
+    "en": "Work with us"
+   }
+  },
+  {
+   "slot": "contacts",
+   "type": "contact",
+   "variant": "aura",
+   "template": "sections/contacts.html",
+   "required": true,
+   "title": {
+    "uk": "Контакти",
+    "en": "Contacts"
+   }
+  }
+ ],
+ "optional_sections": [
+  {
+   "slot": "story",
+   "type": "about",
+   "variant": "story",
+   "template": "sections/story.html",
+   "title": {
+    "uk": "Про нас",
+    "en": "About"
+   }
+  },
+  {
+   "slot": "team",
+   "type": "team",
+   "variant": "crew",
+   "template": "sections/team.html",
+   "max_items": 12,
+   "title": {
+    "uk": "Команда",
+    "en": "Team"
+   }
+  },
+  {
+   "slot": "plans",
+   "type": "pricing",
+   "variant": "glass",
+   "template": "sections/plans.html",
+   "max_items": 60,
+   "title": {
+    "uk": "Пакети й ціни",
+    "en": "Plans and prices"
+   }
+  },
+  {
+   "slot": "route",
+   "type": "location",
+   "variant": "route",
+   "template": "sections/route.html",
+   "title": {
+    "uk": "Як дістатися",
+    "en": "Getting here"
+   }
+  }
+ ],
+ "styles": [
+  "styles/aurora.css"
+ ],
+ "scripts": [
+  "scripts/aurora.js"
+ ],
+ "palettes": {
+  "borealis": {
+   "label": {
+    "uk": "Північне сяйво",
+    "en": "Northern lights"
+   },
+   "mood": "dark",
+   "colors": {
+    "background": "#070b15",
+    "surface": "#0e1526",
+    "text": "#eaf2f8",
+    "muted": "#9aa9be",
+    "accent": "#6cf0c0",
+    "accent_2": "#8c6cff",
+    "line": "#1c2740"
+   },
+   "extra": {
+    "aura": "#2aa8ff"
+   }
+  },
+  "indigo": {
+   "label": {
+    "uk": "Глибокий індиго",
+    "en": "Deep indigo"
+   },
+   "mood": "dark",
+   "colors": {
+    "background": "#0a0820",
+    "surface": "#16113c",
+    "text": "#efedff",
+    "muted": "#a9a4d8",
+    "accent": "#a487ff",
+    "accent_2": "#3b82f6",
+    "line": "#2a2458"
+   },
+   "extra": {
+    "aura": "#22d3ee"
+   }
+  },
+  "lagoon": {
+   "label": {
+    "uk": "Лагуна",
+    "en": "Lagoon"
+   },
+   "mood": "dark",
+   "colors": {
+    "background": "#03141a",
+    "surface": "#08262d",
+    "text": "#e6fbfb",
+    "muted": "#8fbcc0",
+    "accent": "#34e3d4",
+    "accent_2": "#3d7bff",
+    "line": "#123a42"
+   },
+   "extra": {
+    "aura": "#b06cff"
+   }
+  },
+  "pearl": {
+   "label": {
+    "uk": "Перлина",
+    "en": "Pearl"
+   },
+   "mood": "light",
+   "colors": {
+    "background": "#f5f6fc",
+    "surface": "#ffffff",
+    "text": "#111433",
+    "muted": "#525877",
+    "accent": "#4434cc",
+    "accent_2": "#33bfd0",
+    "line": "#e1e4f2"
+   },
+   "extra": {
+    "aura": "#c4b5fd"
+   }
+  }
+ },
+ "default_palette": "borealis",
+ "typography": {
+  "heading": {
+   "font": "unbounded",
+   "weights": [
+    200,
+    300,
+    400,
+    500
+   ]
+  },
+  "body": {
+   "font": "manrope",
+   "weights": [
+    400,
+    500,
+    600,
+    700
+   ]
+  },
+  "scale": {
+   "h1": "clamp(2.35rem, 5.8vw, 5.9rem)",
+   "h2": "clamp(1.75rem, 3.3vw, 3.1rem)",
+   "h3": "clamp(1.02rem, 1.25vw, 1.2rem)",
+   "body": "1.0625rem"
+  }
+ },
+ "motion": {
+  "preset": "liquid",
+  "intensities": [
+   "subtle",
+   "normal",
+   "expressive"
+  ],
+  "default_intensity": "normal",
+  "scroll_driven": true,
+  "fallback": "js",
+  "files": [
+   "animations/aurora-motion.css"
+  ]
+ },
+ "scene": {
+  "preset": "glass",
+  "slot": "hero",
+  "poster": "images/glass-poster.webp",
+  "quality": [
+   "low",
+   "high"
+  ],
+  "params": {
+   "refraction": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "default": 0.6,
+    "label": {
+     "uk": "Переломлення скла",
+     "en": "Glass refraction"
+    }
+   },
+   "shimmer": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "default": 0.6,
+    "label": {
+     "uk": "Перламутр",
+     "en": "Pearly shimmer"
+    }
+   },
+   "speed": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "default": 0.35,
+    "label": {
+     "uk": "Швидкість руху",
+     "en": "Motion speed"
+    }
+   },
+   "cursor_light": {
+    "kind": "bool",
+    "default": true,
+    "label": {
+     "uk": "Світло за курсором",
+     "en": "Light follows the cursor"
+    }
+   }
+  }
+ },
+ "art": [
+  "aura",
+  "glass_forms",
+  "orbits",
+  "horizons",
+  "beam",
+  "grain"
+ ],
+ "licenses": [
+  {
+   "paths": [
+    "images/glass-poster.webp"
+   ],
+   "license": "generated",
+   "text": "licenses/NOTICE.txt",
+   "author": "PROSPECT STUDIO (процедурна графіка, scripts/library/make_art.py aurora, seed 2026)"
+  },
+  {
+   "paths": [
+    "sections/hero.html",
+    "sections/showcase.html",
+    "sections/advantages.html",
+    "sections/capabilities.html",
+    "sections/statement.html",
+    "sections/gallery.html",
+    "sections/cases.html",
+    "sections/faq.html",
+    "sections/contact.html",
+    "sections/contacts.html",
+    "sections/story.html",
+    "sections/team.html",
+    "sections/plans.html",
+    "sections/route.html",
+    "components/header.html",
+    "components/footer.html",
+    "components/callbar.html",
+    "components/macros.html",
+    "styles/aurora.css",
+    "animations/aurora-motion.css",
+    "scripts/aurora.js"
+   ],
+   "license": "own",
+   "text": "licenses/NOTICE.txt",
+   "author": "PROSPECT STUDIO"
+  }
+ ],
+ "files": {
+  "animations/aurora-motion.css": {
+   "sha256": "823ad1c848b0f2be1e111b79d115ceb91fc71cc9b9ce49be34ee4e86e1e06b7e",
+   "size": 9251,
+   "role": "render"
+  },
+  "components/callbar.html": {
+   "sha256": "d0bb43b924cc467a5b42ac733737c43f21a17617d8b37a38249c96a451214677",
+   "size": 386,
+   "role": "render"
+  },
+  "components/footer.html": {
+   "sha256": "0565eba0671bfc5f1e5b3380886a5e68ac80fdb5319ac26c1703b6518d154b40",
+   "size": 1613,
+   "role": "render"
+  },
+  "components/header.html": {
+   "sha256": "1d6308eebb3d04887137131c3a6cfb2055a76089924601ab40358003f3cca14a",
+   "size": 1766,
+   "role": "render"
+  },
+  "components/macros.html": {
+   "sha256": "70eeb2cec64172dd37aa96a2b158595f89d149877adbf3f1c55b1dded78f2474",
+   "size": 2883,
+   "role": "render"
+  },
+  "images/glass-poster.webp": {
+   "sha256": "a2ab5da3fe77d00654785cc43d5ec78e4f7736ed81f66cf99450666d14bbbb36",
+   "size": 94188,
+   "role": "render"
+  },
+  "licenses/NOTICE.txt": {
+   "sha256": "541c73d14ac553d4062af34207588bbf77c81c0f62b1ceadb5891916a9c3e88c",
+   "size": 921,
+   "role": "license"
+  },
+  "scripts/aurora.js": {
+   "sha256": "814cefde525918f3c1e3ce17628cacb95df5c292eff2be53853727f7caaf8f70",
+   "size": 7973,
+   "role": "render"
+  },
+  "sections/advantages.html": {
+   "sha256": "f367b4edaff0393488777f05db33d2bf25a172c271715f05151c21e18019b408",
+   "size": 815,
+   "role": "render"
+  },
+  "sections/capabilities.html": {
+   "sha256": "13d66bdc4ecd288c3cc596e742465d53e5f87619ae6d9ec97c42eededd0faf87",
+   "size": 2538,
+   "role": "render"
+  },
+  "sections/cases.html": {
+   "sha256": "1a0598f7d99057d684fbf7ca80334278082110b8094435ebe3c0b3f6ef6732ce",
+   "size": 1448,
+   "role": "render"
+  },
+  "sections/contact.html": {
+   "sha256": "c928b5ad7da50f06d1c250ef5df0ea088a19c098c7e7cfd9ece408803165a08b",
+   "size": 1713,
+   "role": "render"
+  },
+  "sections/contacts.html": {
+   "sha256": "349e4a481aaaa47a5dcd1af938c3a1aae1c88f5399596445fdd8ae124cb0dc09",
+   "size": 2290,
+   "role": "render"
+  },
+  "sections/faq.html": {
+   "sha256": "5fea1506cfb4d37fe25ac55e10180c3f6d32e99ece049e992a9831f8a78edf73",
+   "size": 541,
+   "role": "render"
+  },
+  "sections/gallery.html": {
+   "sha256": "b3a2d53dcf4409e38bda469a2a6a56ed902683bbd78327d71219bfcd9ebd6160",
+   "size": 1573,
+   "role": "render"
+  },
+  "sections/hero.html": {
+   "sha256": "dc8ad611a5495ef61ee3c5d6ec4eddde4b93cca20454855534944876cf76bd34",
+   "size": 2721,
+   "role": "render"
+  },
+  "sections/plans.html": {
+   "sha256": "4b9d7688356e5c337a19124576aa56733e2399523bb2749559901d08c0007850",
+   "size": 1592,
+   "role": "render"
+  },
+  "sections/route.html": {
+   "sha256": "b293962b5281825e20cb02fe65707fec9aff4f0fb536b673f052dc29754195f1",
+   "size": 1045,
+   "role": "render"
+  },
+  "sections/showcase.html": {
+   "sha256": "2c363791837999f0e878231bbc03a3ec711da5b955e9d8accb4099e43fa43404",
+   "size": 1595,
+   "role": "render"
+  },
+  "sections/statement.html": {
+   "sha256": "90b181e225a722f3d5eab67019f49a1cc8302ba03bc68c8b79565df493b9741d",
+   "size": 769,
+   "role": "render"
+  },
+  "sections/story.html": {
+   "sha256": "18b935f245fa76d622db2e49f6e9257b0d5055f15ee6dc214e66c0757ce2c616",
+   "size": 1081,
+   "role": "render"
+  },
+  "sections/team.html": {
+   "sha256": "fca20873dfdbd6ceacf519184a6da4aeaabb67a4209e7af7c23a3a802389c8d8",
+   "size": 1695,
+   "role": "render"
+  },
+  "styles/aurora.css": {
+   "sha256": "59780b21c83191cc07559d4d3748ecd4f8836913835c224bb05c8ae2c82d4bf7",
+   "size": 52202,
+   "role": "render"
+  }
+ }
+}

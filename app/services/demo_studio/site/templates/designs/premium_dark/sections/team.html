@@ -1,0 +1,16 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+<div class="wrap">
+{{ m.head(s, c, cls='pd-head') }}
+{% if c.members %}
+<div class="grid pd-team">
+{% for p in c.members %}
+<article class="pd-person rv hv">
+<div class="pd-person__photo">{% if image(p.photo) %}{{ m.pic(p.photo, p.name, own=p, fk='photo') }}{% else %}<span class="person__initials" aria-hidden="true"{{ ei(p, 'photo') }}>{{ p.name|initials }}</span>{% endif %}</div>
+<div class="pd-person__cap"><h3 class="person__name"{{ ed(p, 'name') }}>{{ p.name }}</h3>{% if p.role %}<p class="person__role"{{ ed(p, 'role') }}>{{ p.role }}</p>{% endif %}</div>
+{% if p.bio %}<p class="person__bio"{{ ed(p, 'bio') }}>{{ p.bio }}</p>{% endif %}
+</article>
+{% endfor %}
+</div>
+{% else %}{{ m.empty(s, 'members', 3, 'person') }}{% endif %}
+</div>

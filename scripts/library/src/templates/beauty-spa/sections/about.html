@@ -1,0 +1,12 @@
+{% import "components/macros.html" as m with context %}
+<div class="bs-wrap bs-about">
+<div class="bs-about__text">
+{{ m.head(s, c) }}
+{% if c.body %}<div class="bs-prose" data-reveal{{ ed(c, 'body') }}>{{ c.body|paras }}</div>{% endif %}
+{% if c.facts %}<dl class="bs-stats">{% for f in c.facts %}<div data-reveal><dd{{ ed(f, 'value') }}>{{ f.value }}</dd><dt{{ ed(f, 'label') }}>{{ f.label }}</dt></div>{% endfor %}</dl>{% endif %}
+</div>
+<div class="bs-about__media">
+{% if image(c.image) or preview %}<figure class="bs-stone bs-stone--a" data-parallax="slow">{{ m.pic(c.image, c.heading or s.title, 'bs-stone__img', c, 'image', s) }}</figure>{% endif %}
+{% if image(c.image_2) %}<figure class="bs-stone bs-stone--b" data-parallax>{{ m.pic(c.image_2, c.heading or s.title, 'bs-stone__img', c, 'image_2') }}</figure>{% endif %}
+</div>
+</div>

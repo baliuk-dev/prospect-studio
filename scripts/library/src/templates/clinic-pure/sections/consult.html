@@ -1,0 +1,12 @@
+{% import "components/macros.html" as m with context %}
+{% set a = action(c.primary) %}{% set b = action(c.secondary) %}
+<div class="cp-wrap">
+<div class="cp-band" data-reveal>
+<span class="cp-band__rings" aria-hidden="true"><i></i><i></i><i></i></span>
+<div class="cp-band__copy">
+<h2 class="cp-h2"{{ ed(c, 'heading') }}>{{ c.heading or s.title }}</h2>
+{% if c.text %}<p class="cp-band__text"{{ ed(c, 'text') }}>{{ c.text }}</p>{% else %}{{ m.ph(s, 'text') }}{% endif %}
+</div>
+{% if a or b %}<div class="cp-actions cp-band__actions">{{ m.btn(c.primary, 'cp-btn--light') }}{{ m.btn(c.secondary, 'cp-btn--line') }}</div>{% endif %}
+</div>
+</div>

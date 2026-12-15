@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block topbar_actions %}
+{% if stage114 %}<button type="button" class="btn btn--primary btn--text" id="sq-new">{{ icon('plus', 16) }}<span>Нова послідовність</span></button>{% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Послідовність — план дотиків до ліда: дзвінок сьогодні, повідомлення через 2 дні, нагадування ще через 4. Кроки з'являються в «Мій день» у свій день; застосунок нічого не надсилає сам. Послідовність зупиняється, коли клієнт відповів, ти змінив статус (наприклад, «Зацікавлений») або бізнес просив не контактувати.</p>
+</section>
+
+{% include "_leads_tabs.html" %}
+
+{% if upgrade_hint %}
+<p class="note note--warning" id="sq-upgrade">{{ upgrade_hint }}</p>
+{% else %}
+<div class="sq-layout" id="sq-root">
+  <article class="card" data-reveal>
+    <div class="lf-head">
+      <h2 class="card__title">Усі послідовності<span class="lc-count" id="sq-count"></span></h2>
+    </div>
+    <ul class="sq-list" id="sq-list"><li class="muted small">Завантаження…</li></ul>
+    <p class="muted small">Додати лідів: у списку лідів виділи потрібних і обери «Додати в послідовність», або в картці ліда.</p>
+  </article>
+
+  <div class="lc-col">
+    <article class="card" id="sq-editor-card" data-reveal>
+      <div class="lf-head">
+        <h2 class="card__title" id="sq-editor-title">Послідовність</h2>
+        <button type="button" class="btn btn--ghost btn--sm btn--text" id="sq-delete" hidden><span>Видалити</span></button>
+      </div>
+      <div class="sq-stats" id="sq-stats" hidden></div>
+      <form class="sq-form" id="sq-form" novalidate>
+        <div class="row">
+          <label class="field"><span>Назва</span><input type="text" name="name" maxlength="120" required placeholder="Наприклад: Знайомство без сайту"></label>
+          <label class="field"><span>Ніша (необов'язково)</span><select name="category_id" id="sq-category"></select></label>
+        </div>
+        <label class="field field--text"><span>Опис</span><textarea class="is-plain" name="description" rows="2" maxlength="1000" placeholder="Для кого і навіщо ця послідовність"></textarea></label>
+        <div class="sq-statuses">
+          <label class="check small"><input type="checkbox" name="is_active"><span>Активна (можна додавати лідів)</span></label>
+          <label class="check small"><input type="checkbox" name="stop_on_reply"><span>Зупиняти, коли клієнт відповів</span></label>
+        </div>
+        <fieldset class="field">
+          <legend class="small">Зупиняти, коли статус ліда стає:</legend>
+          <div class="sq-statuses" id="sq-stop-statuses"></div>
+          <span class="muted small">«Не контактувати» зупиняє завжди.</span>
+        </fieldset>
+        <div>
+          <h3 class="lf-sub">Кроки</h3>
+          <p class="muted small">«Через, днів» — пауза після попереднього кроку (для першого — після додавання). Кроки стають на сьогодні о {{ sequence_step_hour }}:00.</p>
+          <ol class="sq-steps" id="sq-steps"></ol>
+          <div class="form__actions">
+            <button type="button" class="btn btn--ghost btn--sm btn--text" id="sq-add-step">{{ icon('plus', 16) }}<span>Додати крок</span></button>
+            <span class="muted small" id="sq-total"></span>
+          </div>
+        </div>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary btn--sm btn--text" id="sq-save"><span>Зберегти</span></button>
+          <span class="muted small" id="sq-save-hint"></span>
+        </div>
+      </form>
+    </article>
+
+    <article class="card" id="sq-enr-card" data-reveal hidden>
+      <div class="lf-head">
+        <h2 class="card__title">Ліди в послідовності<span class="lc-count" id="sq-enr-count"></span></h2>
+      </div>
+      <div class="sq-filter" id="sq-enr-filter" role="group" aria-label="Стан"></div>
+      <ul class="sq-enrollments" id="sq-enrollments"></ul>
+      <div class="form__actions"><button type="button" class="btn btn--ghost btn--sm btn--text" id="sq-enr-more" hidden><span>Показати ще</span></button></div>
+    </article>
+  </div>
+</div>
+{% endif %}
+
+<script type="application/json" id="crm-meta">{{ meta_json }}</script>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/crm.css">
+<link rel="stylesheet" href="/static/css/sequences.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/sequences.js" defer></script>
+{% endblock %}

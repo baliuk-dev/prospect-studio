@@ -1,0 +1,13 @@
+{% import "macros.html" as m with context %}
+<footer class="ftr gl-ftr">
+<div class="wrap">
+<div class="gl-ftr__card">
+<p class="ftr__name"><span class="gl-dot" aria-hidden="true"></span>{{ biz.name }}</p>
+{% if m.place() %}<p class="ftr__muted">{{ m.place() }}</p>{% endif %}
+{% if biz.phones or biz.emails %}<p class="gl-ftr__contacts">{{ m.phones('ftr__link') }}{% for e in biz.emails %}<a class="ftr__link" href="mailto:{{ e }}">{{ e }}</a>{% endfor %}</p>{% endif %}
+{{ m.social_links() }}
+{% if site.components.footer == 'detailed' and nav %}{{ m.navlist('gl-ftr__nav') }}{% endif %}
+</div>
+<p class="ftr__copy">© {{ year }} {{ biz.name }}{% if meta.show_demo_note %} · Демонстраційна версія сайту{% endif %}</p>
+</div>
+</footer>

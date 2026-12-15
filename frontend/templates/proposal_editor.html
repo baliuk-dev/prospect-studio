@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Чернетку можна змінювати скільки завгодно; надіслану — лише повернувши в чернетку. Суми рахуються в копійках без округлень «на око»: так само їх побачить клієнт у PDF.</p>
+</section>
+
+{% include "_sales_tabs.html" %}
+
+{% if upgrade_hint %}
+<p class="note note--warning" id="pe-upgrade">{{ upgrade_hint }}</p>
+{% else %}
+<div id="pe-root" data-proposal-id="{{ proposal_id }}">
+  <p class="muted small" id="pe-loading">Завантаження…</p>
+
+  <article class="card pe-head" id="pe-head" hidden>
+    <div class="pe-head__main">
+      <div class="pe-head__number"><span id="pe-number"></span> <span id="pe-status"></span></div>
+      <div class="small" id="pe-client"></div>
+      <div class="small muted" id="pe-deal"></div>
+    </div>
+    <div class="pe-head__actions">
+      <a class="btn btn--ghost btn--sm btn--text" id="pe-print" href="#" target="_blank" rel="noopener">{{ icon('download', 16) }}<span>Друк / PDF</span></a>
+      <button type="button" class="btn btn--ghost btn--sm btn--text" id="pe-duplicate"><span>Копія</span></button>
+      <button type="button" class="btn btn--ghost btn--sm btn--text btn--danger" id="pe-delete"><span>Видалити</span></button>
+    </div>
+    <div class="pe-status-actions" id="pe-transitions"></div>
+    <label class="check small pe-crm" id="pe-crm-wrap"><input type="checkbox" id="pe-crm" checked><span>Оновлювати угоду й CRM-статус ліда («Надіслана» → «Переговори», «Прийнята» → «Клієнт»)</span></label>
+    <p class="note note--warning" id="pe-locked" hidden>Надіслану чи закриту пропозицію не змінюють: поверни її в чернетку або зроби копію.</p>
+    <p class="note note--warning" id="pe-dnc" hidden>Бізнес просив не контактувати: пропозицію не можна надіслати.</p>
+  </article>
+
+  <div class="pe-layout" id="pe-body" hidden>
+    <form class="pe-form" id="pe-form" novalidate>
+      <article class="card">
+        <h2 class="card__title">Основне</h2>
+        <label class="field"><span>Назва пропозиції</span><input type="text" name="title" maxlength="200" required></label>
+        <div class="pe-row">
+          <label class="field"><span>Дата</span><input type="date" name="issued_on" required></label>
+          <label class="field"><span>Дійсна до</span><input type="date" name="valid_until"></label>
+          <label class="field"><span>Валюта</span><select name="currency" id="pe-currency"></select></label>
+        </div>
+        <div class="pe-row pe-row--wide">
+          <label class="field"><span>Демо-сайт у пропозиції</span><select name="demo_site_id" id="pe-demo"></select></label>
+          <button type="button" class="btn btn--ghost btn--sm btn--text" id="pe-convert"><span>Перерахувати ціни за курсом</span></button>
+        </div>
+        <p class="muted small" id="pe-demo-hint"></p>
+      </article>
+
+      <article class="card">
+        <div class="lf-head">
+          <h2 class="card__title">Позиції<span class="lc-count" id="pe-items-count"></span></h2>
+        </div>
+        <ol class="pe-items" id="pe-items"></ol>
+        <div class="form__actions pe-add">
+          <label class="field pe-add__pick"><span>З каталогу</span><select id="pe-catalog"></select></label>
+          <button type="button" class="btn btn--ghost btn--sm btn--text" id="pe-add-catalog" disabled>{{ icon('plus', 16) }}<span>Додати</span></button>
+          <button type="button" class="btn btn--ghost btn--sm btn--text" id="pe-add-line">{{ icon('plus', 16) }}<span>Порожній рядок</span></button>
+        </div>
+        <p class="muted small">«Додаткові витрати» (домен, хостинг) не отримують знижку на всю пропозицію. Щомісячні послуги рахуються окремим підсумком.</p>
+      </article>
+
+      <article class="card">
+        <h2 class="card__title">Знижка й податок</h2>
+        <div class="pe-row">
+          <label class="field"><span>Знижка на послуги</span><select name="discount_kind" id="pe-discount-kind">
+            <option value="NONE">Без знижки</option><option value="PERCENT">Відсоток</option><option value="AMOUNT">Сума</option></select></label>
+          <label class="field" id="pe-discount-wrap"><span id="pe-discount-label">Розмір</span><input type="text" inputmode="decimal" name="discount_value" id="pe-discount" autocomplete="off"></label>
+        </div>
+        <div class="pe-row">
+          <label class="field"><span>Податок</span><select name="tax_mode" id="pe-tax-mode"></select></label>
+          <label class="field"><span>Назва</span><input type="text" name="tax_label" maxlength="40"></label>
+          <label class="field"><span>Ставка, %</span><input type="text" inputmode="decimal" name="tax_rate" autocomplete="off"></label>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="card__title">Текст для клієнта</h2>
+        <label class="field field--text"><span>Вступ</span><textarea class="is-plain" name="intro" rows="4" maxlength="3000" placeholder="Кілька речень: що пропонуєте і чому це вигідно саме цьому бізнесу"></textarea></label>
+        <label class="field field--text"><span>Умови</span><textarea class="is-plain" name="terms" rows="4" maxlength="5000" placeholder="Строки, етапи оплати, що входить у підтримку"></textarea></label>
+      </article>
+
+      <div class="pe-save" id="pe-save-bar">
+        <button type="submit" class="btn btn--primary btn--text" id="pe-save"><span>Зберегти</span></button>
+        <span class="muted small" id="pe-save-hint">Ctrl+S — зберегти</span>
+      </div>
+    </form>
+
+    <aside class="pe-side">
+      <article class="card pe-totals" aria-live="polite">
+        <h2 class="card__title">Підсумок</h2>
+        <dl class="pe-totals__list" id="pe-totals"></dl>
+        <p class="muted small" id="pe-words"></p>
+      </article>
+      <article class="card">
+        <h2 class="card__title">Історія статусів</h2>
+        <ol class="pe-history" id="pe-history"></ol>
+      </article>
+    </aside>
+  </div>
+</div>
+{% endif %}
+
+<script type="application/json" id="crm-meta">{{ meta_json }}</script>
+<script type="application/json" id="sales-meta">{{ sales_meta_json }}</script>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/crm.css">
+<link rel="stylesheet" href="/static/css/sales.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/sales-common.js" defer></script>
+<script src="/static/js/proposal-editor.js" defer></script>
+{% endblock %}

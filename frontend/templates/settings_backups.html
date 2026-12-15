@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Резервна копія — один ZIP-файл з усією базою (ліди, контакти, історія, нагадування, демо-сайти, мітки, налаштування) і завантаженими фото. Копії створюються автоматично щодня та перед кожним оновленням бази. Відновлення спершу зберігає поточний стан окремою копією, тож його завжди можна скасувати.</p>
+</section>
+
+{% include "_settings_tabs.html" %}
+
+{% if not sqlite %}
+<p class="note note--warning">Резервні копії працюють для бази SQLite (файл storage/prospect.db). Для іншої бази використовуй її власні засоби резервування.</p>
+{% else %}
+<div class="bk-page" id="bk-root" data-confirm-word="{{ confirm_word }}">
+  <section class="grid grid--two">
+    <article class="card" data-reveal>
+      <h2 class="card__title">Створити копію зараз</h2>
+      <form class="form bk-create" id="bk-create" novalidate>
+        <label class="field"><span>Примітка (необов'язково)</span><input type="text" name="note" maxlength="200" placeholder="Перед масовим імпортом"></label>
+        <label class="check small"><input type="checkbox" name="include_uploads" id="bk-uploads" checked><span>Разом із завантаженими фото демо-сайтів</span></label>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary btn--text" id="bk-create-go"><span>Створити копію</span></button>
+        </div>
+      </form>
+      <p class="muted small">Копію безпечно створювати під час роботи: база копіюється цілісним знімком, пошуки й перевірки не зупиняються.</p>
+    </article>
+
+    <article class="card" data-reveal>
+      <h2 class="card__title">Автоматичні копії</h2>
+      <dl class="facts" id="bk-info"><div class="facts__row"><dt>Стан</dt><dd class="muted">Завантаження…</dd></div></dl>
+      <details class="lc-details bk-upload">
+        <summary>Завантажити копію з файлу</summary>
+        <form class="form" id="bk-upload" novalidate>
+          <label class="field"><span>ZIP-файл резервної копії PROSPECT STUDIO</span><input type="file" name="file" accept=".zip,application/zip" required></label>
+          <div class="form__actions"><button type="submit" class="btn btn--ghost btn--sm btn--text" id="bk-upload-go"><span>Перевірити й додати до списку</span></button></div>
+        </form>
+        <p class="muted small">Файл повністю перевіряється (структура, контрольна сума, цілісність бази) і лише тоді з'являється у списку. Сам по собі він нічого не змінює.</p>
+      </details>
+    </article>
+  </section>
+
+  <article class="card" data-reveal>
+    <div class="lf-head">
+      <h2 class="card__title">Копії<span class="lc-count" id="bk-count"></span></h2>
+      <span class="muted small" id="bk-total"></span>
+    </div>
+    <div class="lf-table-wrap">
+      <table class="lf-table bk-table">
+        <thead>
+          <tr><th>Створено</th><th>Тип</th><th>Вміст</th><th>Розмір</th><th>Версія</th><th><span class="sr-only">Дії</span></th></tr>
+        </thead>
+        <tbody id="bk-rows"><tr><td colspan="6" class="muted">Завантаження…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="muted small">Старі автоматичні копії видаляються самі (кількість — у блоці «Автоматичні копії»); копії, створені вручну чи завантажені, — лише тобою. Зберігай важливі копії ще й поза комп'ютером: кнопка «Завантажити».</p>
+  </article>
+</div>
+
+<dialog class="dialog bk-restore" id="bk-restore-dialog">
+  <form class="form" id="bk-restore-form" novalidate>
+    <h2>Відновити копію?</h2>
+    <p class="dialog__lead" id="bk-restore-lead"></p>
+    <div id="bk-restore-check" class="bk-check"></div>
+    <ul class="bk-steps">
+      <li>Поточний стан бази й фото буде збережено окремою копією «Перед відновленням».</li>
+      <li>Застосунок стане недоступний на кілька секунд; пошуки й перевірки сайтів мають бути завершені.</li>
+      <li>Усі зміни, зроблені після створення цієї копії, зникнуть із робочої бази (але залишаться в копії «Перед відновленням»).</li>
+    </ul>
+    <label class="field"><span>Щоб підтвердити, введи <strong>{{ confirm_word }}</strong></span><input type="text" name="confirm" autocomplete="off" spellcheck="false" maxlength="40" required></label>
+    <div class="form__actions">
+      <button type="submit" class="btn btn--ghost btn--danger btn--text" id="bk-restore-go" disabled><span>Відновити</span></button>
+      <button type="button" class="btn btn--ghost btn--text" data-close><span>Скасувати</span></button>
+    </div>
+    <p class="muted small" id="bk-restore-progress" aria-live="polite"></p>
+  </form>
+</dialog>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/crm.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/settings-backups.js" defer></script>
+{% endblock %}

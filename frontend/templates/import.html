@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Завантаж CSV або Excel (.xlsx) зі своїми контактами: зістав колонки з полями, переглянь, що буде зроблено, і лише тоді імпортуй. Наявні ліди ніколи не перезаписуються: дублікати пропускаються або отримують лише нові контакти — як вибереш.</p>
+</section>
+
+{% include "_leads_tabs.html" %}
+
+{% if upgrade_hint %}<p class="note note--warning" id="im-upgrade">{{ upgrade_hint }}</p>{% endif %}
+
+<div id="im-root" data-max-mb="{{ max_mb }}" data-max-rows="{{ max_rows }}"{% if not stage112 %} hidden{% endif %}>
+<article class="card" data-reveal id="im-step-upload">
+  <h2 class="card__title">1. Файл</h2>
+  <form class="form im-upload" id="im-upload-form">
+    <label class="field"><span>CSV або XLSX (до {{ max_mb }} МБ, до {{ max_rows }} рядків)</span>
+      <input type="file" name="file" id="im-file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required>
+    </label>
+    <div class="form__actions">
+      <button type="submit" class="btn btn--primary btn--text" id="im-upload">{{ icon('upload', 18) }}<span>Завантажити</span></button>
+    </div>
+  </form>
+  <p class="muted small">Перший рядок — заголовки колонок. CSV: кодування UTF-8 або Windows-1251, роздільник визначається сам (; , табуляція). Формули Excel не виконуються — береться лише збережене значення.</p>
+</article>
+
+<article class="card" data-reveal id="im-step-map" hidden>
+  <div class="lf-head">
+    <h2 class="card__title">2. Колонки й параметри</h2>
+    <span class="muted small" id="im-file-info"></span>
+  </div>
+  <div class="lf-table-wrap">
+    <table class="lf-table">
+      <thead><tr><th>Колонка у файлі</th><th>Приклади значень</th><th>Поле в CRM</th></tr></thead>
+      <tbody id="im-columns"></tbody>
+    </table>
+  </div>
+  <form class="form im-options" id="im-options">
+    <fieldset class="field">
+      <legend>Якщо такий лід уже є в базі</legend>
+      <label class="check"><input type="radio" name="duplicates" value="skip" checked><span>Пропустити рядок (нічого не змінювати)</span></label>
+      <label class="check"><input type="radio" name="duplicates" value="add_contacts"><span>Додати до наявного ліда лише нові контакти</span></label>
+      <label class="check im-indent"><input type="checkbox" name="fill_empty"><span>…і заповнити порожні поля (сайт, адреса, область, категорія). Заповнені поля не змінюються.</span></label>
+      <label class="check"><input type="radio" name="duplicates" value="create"><span>Створити новий лід усе одно</span></label>
+    </fieldset>
+    <div class="grid grid--two">
+      <label class="field"><span>Місто, якщо в рядку порожньо</span><input type="text" name="default_city" maxlength="255"></label>
+      <label class="field"><span>Область, якщо в рядку порожньо</span><input type="text" name="default_region" maxlength="255"></label>
+      <label class="field"><span>Категорія, якщо не вказана або не знайдена</span><select name="category_id" id="im-category"><option value="">Без категорії</option></select></label>
+      <label class="field"><span>Додати мітку всім імпортованим</span><select name="tag_id" id="im-tag"><option value="">Без мітки</option></select></label>
+      <label class="field"><span>CRM-статус нових лідів</span>
+        <select name="crm_status"><option value="NEW">Новий</option><option value="TO_CONTACT">Зв'язатися</option></select>
+      </label>
+    </div>
+    <div class="form__actions">
+      <button type="submit" class="btn btn--primary btn--text" id="im-preview">{{ icon('search', 18) }}<span>Перевірити файл</span></button>
+      <button type="button" class="btn btn--ghost btn--text" id="im-discard"><span>Скасувати імпорт</span></button>
+    </div>
+  </form>
+</article>
+
+<article class="card" data-reveal id="im-step-preview" hidden>
+  <div class="lf-head">
+    <h2 class="card__title" id="im-result-title">3. Попередній перегляд</h2>
+    <a class="btn btn--ghost btn--sm btn--text" id="im-report-csv" href="#" hidden>{{ icon('download', 16) }}<span>Звіт CSV</span></a>
+  </div>
+  <div class="facts im-summary" id="im-summary"></div>
+  <div class="lf-table-wrap">
+    <table class="lf-table">
+      <thead><tr><th>Рядок</th><th>Назва</th><th>Що буде / що зроблено</th><th>Пояснення</th></tr></thead>
+      <tbody id="im-rows"></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="im-rows-note"></p>
+  <div class="form__actions" id="im-apply-wrap">
+    <button type="button" class="btn btn--primary btn--text" id="im-apply" disabled>{{ icon('check', 18) }}<span>Імпортувати</span></button>
+    <span class="muted small">Імпорт виконується один раз і одним блоком: або все, або нічого.</span>
+  </div>
+</article>
+
+<article class="card" data-reveal>
+  <div class="lf-head">
+    <h2 class="card__title">Історія імпорту</h2>
+    <button type="button" class="btn btn--ghost btn--sm btn--text" id="im-history-refresh">{{ icon('refresh', 16) }}<span>Оновити</span></button>
+  </div>
+  <ul class="im-history" id="im-history"><li class="muted">Завантаження…</li></ul>
+</article>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/automation.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/import.js" defer></script>
+{% endblock %}

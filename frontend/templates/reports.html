@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block topbar_actions %}
+<div class="rp-x-wrap">
+  <button type="button" class="btn btn--primary btn--text rp-x-toggle" id="rp-export-open" aria-haspopup="true" aria-expanded="false" aria-controls="rp-export-panel" title="Звіт і ліди в Excel за поточними фільтрами">{{ icon('sheet', 16) }}<span>Експорт</span></button>
+  <div class="rp-x-panel" id="rp-export-panel" role="dialog" aria-label="Експорт в Excel" hidden>
+    <div class="rp-x-group">
+      <p class="rp-x-group__title">Звіт</p>
+      <button type="button" class="rp-x-item" id="rp-export-report" title="Увесь звіт одним файлом Excel" aria-label="Звіт в Excel">{{ icon('sheet', 16) }}<span>Увесь звіт</span><small>Усі розділи одним файлом Excel</small></button>
+      <details class="rp-x-pick" id="rp-x-pick">
+        <summary>Вибрати розділи звіту</summary>
+        <div class="rp-x-pick__list" id="rp-x-sections"><p class="muted small">Завантаження…</p></div>
+        <button type="button" class="btn btn--ghost btn--sm btn--text" id="rp-export-chosen" disabled><span>Завантажити вибрані</span></button>
+      </details>
+    </div>
+    <div class="rp-x-group">
+      <p class="rp-x-group__title">Ліди</p>
+      <button type="button" class="rp-x-item" id="rp-export-leads" title="Експорт лідів за цими фільтрами в Excel" aria-label="Експорт лідів в Excel">{{ icon('users', 16) }}<span>Ліди за фільтрами…</span><small id="rp-x-leads-hint">Обсяг, набір даних, аркуші й колонки — у наступному вікні</small></button>
+    </div>
+    <p class="rp-x-foot">Період і фільтри звіту застосовуються до кожного файла. Окрему секцію можна вивантажити кнопкою <strong>Excel</strong> у її заголовку.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="page-head page-head--compact rp-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted small">Звіти по базі лідів і CRM з фільтрами та вивантаження в Excel. Усі числа рахуються сервером із бази даних на момент запиту.</p>
+</section>
+
+{% include "_reports_tabs.html" %}
+
+<article class="card rp-filters-card" data-reveal>
+  <form class="rp-filters" id="rp-filters" autocomplete="off">
+    <div class="rp-bar">
+      <div class="rp-period" role="group" aria-label="Період">
+        <span class="rp-period__label">Період</span>
+        <div class="rp-period__chips" id="rp-period-chips"></div>
+        <div class="rp-period__custom" id="rp-custom" hidden>
+          <label class="field"><span>Від</span><input type="date" name="date_from" id="rp-date-from" min="2000-01-01" max="2100-12-31"></label>
+          <label class="field"><span>До (включно)</span><input type="date" name="date_to" id="rp-date-to" min="2000-01-01" max="2100-12-31"></label>
+        </div>
+      </div>
+      <div class="rp-bar__tools">
+        <button type="button" class="btn btn--ghost btn--sm btn--text rp-more-btn" id="rp-more-btn" aria-expanded="false" aria-controls="rp-more"><span id="rp-more-label">Фільтри</span></button>
+        <button type="button" class="btn btn--ghost btn--sm btn--text" id="rp-reset"><span>Скинути фільтри</span></button>
+      </div>
+    </div>
+    <div class="rp-filters__grid" id="rp-more" hidden>
+      <label class="field"><span>Область</span><select name="region" id="rp-region"><option value="">Усі області</option></select></label>
+      <label class="field"><span>Місто</span><select name="city" id="rp-city"><option value="">Усі міста</option></select></label>
+      <label class="field"><span>Категорія</span><select name="category_id" id="rp-category"></select></label>
+      <label class="field"><span>CRM-статус</span><select name="crm_status" id="rp-status"></select></label>
+      <label class="field"><span>Пріоритет</span><select name="priority" id="rp-priority"></select></label>
+      <label class="field"><span>Статус сайту</span>
+        <select name="website_status" id="rp-website">
+          <option value="">Усі</option>
+          <option value="UNCHECKED">Не перевірено</option>
+          <option value="WEBSITE_FOUND">Сайт знайдено</option>
+          <option value="WEBSITE_NOT_FOUND">Сайт не знайдено</option>
+          <option value="MANUAL_CONFIRMED_NO_WEBSITE">Без сайту (вручну)</option>
+          <option value="UNCERTAIN">Невизначено</option>
+          <option value="WEBSITE_BROKEN">Сайт не працює</option>
+        </select>
+      </label>
+      <label class="field"><span>Контакти</span>
+        <select name="contact" id="rp-contact">
+          <option value="">Будь-які</option>
+          <option value="phone">Є телефон</option>
+          <option value="email">Є email</option>
+          <option value="social">Є соцмережа</option>
+          <option value="any">Є хоч один</option>
+          <option value="none">Немає контактів</option>
+        </select>
+      </label>
+    </div>
+  </form>
+  <p class="rp-applied small" id="rp-applied" aria-live="polite"></p>
+</article>
+
+<div id="rp-state" aria-live="polite"></div>
+
+<div class="rp-report" id="rp-report" hidden>
+  <section class="card rp-hero" aria-labelledby="rp-hero-title">
+    <header class="rp-hero__head">
+      <h2 class="rp-hero__title" id="rp-hero-title">Огляд</h2>
+      <span class="rp-hero__period" id="rp-hero-period"></span>
+    </header>
+    <div class="rp-kpis" id="rp-kpis" aria-label="Ключові показники"></div>
+    <details class="rp-hero__more" id="rp-kpis-more-wrap">
+      <summary id="rp-kpis-more-label">Усі показники</summary>
+      <div class="rp-kpis-more" id="rp-kpis-more"></div>
+    </details>
+  </section>
+
+  <div class="rp-groups-tools">
+    <button type="button" class="btn btn--ghost btn--sm btn--text" id="rp-expand-all"><span>Розгорнути все</span></button>
+    <button type="button" class="btn btn--ghost btn--sm btn--text" id="rp-collapse-all"><span>Згорнути все</span></button>
+  </div>
+
+  <section class="card rp-group" data-group="sales">
+    <h2 class="rp-group__heading"><button type="button" class="rp-group__toggle" aria-expanded="true" aria-controls="rp-g-sales"><span class="rp-group__title">Воронка продажів</span><span class="rp-group__sum" data-sum></span><span class="rp-group__chev" aria-hidden="true"></span></button></h2>
+    <div class="rp-group__body rp-grid" id="rp-g-sales">
+      <article class="rp-section" data-section="funnel">
+        <header class="rp-section__head">
+          <div><h3 class="rp-section__title">Воронка CRM</h3><p class="muted small">Ліди за CRM-статусом і пріоритетом</p></div>
+          <button type="button" class="btn btn--ghost btn--sm btn--text rp-xl" data-export-section="funnel" title="Секція «Воронка CRM» в Excel">{{ icon('sheet', 14) }}<span>Excel</span></button>
+        </header>
+        <div data-body></div>
+      </article>
+      <article class="rp-section" data-section="timeline">
+        <header class="rp-section__head">
+          <div><h3 class="rp-section__title">Динаміка</h3><p class="muted small" data-sub>Нові ліди, взаємодії й зміни статусів</p></div>
+          <button type="button" class="btn btn--ghost btn--sm btn--text rp-xl" data-export-section="timeline" title="Секція «Динаміка» в Excel">{{ icon('sheet', 14) }}<span>Excel</span></button>
+        </header>
+        <div class="rp-series" role="group" aria-label="Показник" data-series></div>
+        <div data-body></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="card rp-group" data-group="activity">
+    <h2 class="rp-group__heading"><button type="button" class="rp-group__toggle" aria-expanded="true" aria-controls="rp-g-activity"><span class="rp-group__title">Активність і результати роботи</span><span class="rp-group__sum" data-sum></span><span class="rp-group__chev" aria-hidden="true"></span></button></h2>
+    <div class="rp-group__body rp-grid" id="rp-g-activity">
+      <article class="rp-section rp-section--wide" data-section="activity">
+        <header class="rp-section__head">
+          <div><h3 class="rp-section__title">Активність CRM</h3><p class="muted small" data-sub>Події за вибраний період</p></div>
+          <button type="button" class="btn btn--ghost btn--sm btn--text rp-xl" data-export-section="activity" title="Секція «Активність CRM» в Excel">{{ icon('sheet', 14) }}<span>Excel</span></button>
+        </header>
+        <div data-body></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="card rp-group" data-group="market">
+    <h2 class="rp-group__heading"><button type="button" class="rp-group__toggle" aria-expanded="false" aria-controls="rp-g-market"><span class="rp-group__title">Географія та категорії</span><span class="rp-group__sum" data-sum></span><span class="rp-group__chev" aria-hidden="true"></span></button></h2>
+    <div class="rp-group__body rp-grid" id="rp-g-market" hidden>
+      <article class="rp-section rp-section--wide" data-section="geography">
+        <header class="rp-section__head">
+          <div><h3 class="rp-section__title">Міста й області</h3><p class="muted small" data-sub>Де найбільше лідів</p></div>
+          <button type="button" class="btn btn--ghost btn--sm btn--text rp-xl" data-export-section="geography" title="Секція «Міста й області» в Excel">{{ icon('sheet', 14) }}<span>Excel</span></button>
+        </header>
+        <div data-body></div>
+      </article>
+      <article class="rp-section rp-section--wide" data-section="categories">
+        <header class="rp-section__head">
+          <div><h3 class="rp-section__title">Категорії</h3><p class="muted small">Ліди за категорією бізнесу</p></div>
+          <button type="button" class="btn btn--ghost btn--sm btn--text rp-xl" data-export-section="categories" title="Секція «Категорії» в Excel">{{ icon('sheet', 14) }}<span>Excel</span></button>
+        </header>
+        <div data-body></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="card rp-group" data-group="reach">
+    <h2 class="rp-group__heading"><button type="button" class="rp-group__toggle" aria-expanded="false" aria-controls="rp-g-reach"><span class="rp-group__title">Сайти та контакти</span><span class="rp-group__sum" data-sum></span><span class="rp-group__chev" aria-hidden="true"></span></button></h2>
+    <div class="rp-group__body rp-grid" id="rp-g-reach" hidden>
+      <article class="rp-section" data-section="websites">
+        <header class="rp-section__head">
+          <div><h3 class="rp-section__title">Сайти</h3><p class="muted small">Чинний статус сайту: ручні рішення окремо від автоматичних</p></div>
+          <button type="button" class="btn btn--ghost btn--sm btn--text rp-xl" data-export-section="websites" title="Секція «Сайти» в Excel">{{ icon('sheet', 14) }}<span>Excel</span></button>
+        </header>
+        <div data-body></div>
+      </article>
+      <article class="rp-section" data-section="contacts">
+        <header class="rp-section__head">
+          <div><h3 class="rp-section__title">Контакти</h3><p class="muted small">Без видалених контактів</p></div>
+          <button type="button" class="btn btn--ghost btn--sm btn--text rp-xl" data-export-section="contacts" title="Секція «Контакти» в Excel">{{ icon('sheet', 14) }}<span>Excel</span></button>
+        </header>
+        <div data-body></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="card rp-group rp-notes" data-group="notes">
+    <h2 class="rp-group__heading"><button type="button" class="rp-group__toggle" aria-expanded="false" aria-controls="rp-g-notes"><span class="rp-group__title">Як рахуються показники</span><span class="rp-group__sum" data-sum></span><span class="rp-group__chev" aria-hidden="true"></span></button></h2>
+    <div class="rp-group__body" id="rp-g-notes" hidden>
+      <ul class="rp-notes__list small muted" id="rp-notes"></ul>
+      <p class="small faint" id="rp-generated"></p>
+    </div>
+  </section>
+</div>
+
+<script type="application/json" id="crm-meta">{{ meta_json }}</script>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/crm.css">
+<link rel="stylesheet" href="/static/css/reports.css">
+<link rel="stylesheet" href="/static/css/export.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/charts.js" defer></script>
+<script src="/static/js/export-dialog.js" defer></script>
+<script src="/static/js/reports.js" defer></script>
+{% endblock %}

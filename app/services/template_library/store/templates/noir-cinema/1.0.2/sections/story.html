@@ -1,0 +1,14 @@
+{% import "components/macros.html" as m with context %}
+<div class="nc-wrap nc-story">
+{{ m.head(s, c, 'Історія') }}
+<div class="nc-story__grid">
+<div class="nc-story__text">
+{% if c.body %}<div class="nc-prose nc-prose--drop" data-reveal{{ ed(c, 'body') }}>{{ c.body|paras }}</div>{% endif %}
+{% if c.facts %}<dl class="nc-facts">{% for f in c.facts %}<div data-reveal><dt{{ ed(f, 'label') }}>{{ f.label }}</dt><dd{{ ed(f, 'value') }}>{{ f.value }}</dd></div>{% endfor %}</dl>{% endif %}
+</div>
+<div class="nc-story__media">
+{% if image(c.image) or preview %}<figure class="nc-frame nc-frame--a" data-parallax>{{ m.pic(c.image, c.heading or s.title, 'nc-frame__img', c, 'image', s) }}</figure>{% endif %}
+{% if image(c.image_2) %}<figure class="nc-frame nc-frame--b" data-parallax="fast">{{ m.pic(c.image_2, c.heading or s.title, 'nc-frame__img', c, 'image_2') }}</figure>{% endif %}
+</div>
+</div>
+</div>

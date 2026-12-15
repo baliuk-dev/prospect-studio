@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ p.number }} — {{ p.business.name }}</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/proposal-print.css">
+</head>
+<body>
+{%- set t = p.totals -%}
+{%- set labels = t.labels -%}
+{%- set services = one_time | selectattr("kind", "equalto", "SERVICE") | list -%}
+{%- set extras = one_time | selectattr("kind", "equalto", "EXTRA") | list -%}
+{%- set with_discount = p.items | selectattr("discount_bp") | list | length > 0 -%}
+<div class="pp-toolbar" role="toolbar" aria-label="Друк">
+  <a class="pp-btn" href="/proposals/{{ p.id }}">← До редактора</a>
+  <button type="button" class="pp-btn pp-btn--primary" id="pp-print">Друкувати / зберегти PDF</button>
+  <span class="pp-hint">У вікні друку обери «Зберегти як PDF». Щоб прибрати адресу й дату сторінки, вимкни «Колонтитули».</span>
+</div>
+
+<main class="pp-sheet">
+  {% if draft %}<p class="pp-draft">Чернетка — ще не надіслана клієнту</p>{% endif %}
+  <header class="pp-head">
+    <div class="pp-from">
+      <div class="pp-company">{{ profile.company or profile.name or app_name }}</div>
+      {% if profile.company and profile.name %}<div>{{ profile.name }}{% if profile.position %}, {{ profile.position }}{% endif %}</div>{% endif %}
+      <ul class="pp-contacts">
+        {% if profile.phone %}<li>{{ profile.phone }}</li>{% endif %}
+        {% if profile.email %}<li>{{ profile.email }}</li>{% endif %}
+        {% if profile.website %}<li>{{ profile.website }}</li>{% endif %}
+        {% if profile.telegram %}<li>Telegram: {{ profile.telegram }}</li>{% endif %}
+      </ul>
+    </div>
+    <div class="pp-meta">
+      <div class="pp-doc">Комерційна пропозиція</div>
+      <div class="pp-number">№ {{ p.number }}</div>
+      <div>від {{ p.issued_on.strftime("%d.%m.%Y") }}</div>
+      {% if p.valid_until %}<div>дійсна до {{ p.valid_until.strftime("%d.%m.%Y") }}</div>{% endif %}
+    </div>
+  </header>
+
+  <section class="pp-to">
+    <div class="pp-label">Для</div>
+    <div class="pp-client">{{ p.business.name }}</div>
+    {% if p.business.city_name or p.business.address %}<div class="pp-muted">{{ [p.business.city_name, p.business.address] | select | join(", ") }}</div>{% endif %}
+  </section>
+
+  <h1 class="pp-title">{{ p.title }}</h1>
+  {% if p.intro %}<p class="pp-text">{{ p.intro }}</p>{% endif %}
+
+  {% if one_time %}
+  <table class="pp-table">
+    <thead>
+      <tr><th class="pp-n">№</th><th>Послуга</th><th class="pp-num">К-сть</th><th class="pp-num">Ціна</th>{% if with_discount %}<th class="pp-num">Знижка</th>{% endif %}<th class="pp-num">Сума</th></tr>
+    </thead>
+    <tbody>
+      {% for item in services %}
+      <tr>
+        <td class="pp-n">{{ loop.index }}</td>
+        <td><div class="pp-item">{{ item.name }}</div>{% if item.description %}<div class="pp-desc">{{ item.description }}</div>{% endif %}</td>
+        <td class="pp-num">{{ item.quantity_label }} {{ item.unit }}</td>
+        <td class="pp-num">{{ item.unit_price_label }}</td>
+        {% if with_discount %}<td class="pp-num">{{ item.discount_label or "—" }}</td>{% endif %}
+        <td class="pp-num">{{ item.line_total_label }}</td>
+      </tr>
+      {% endfor %}
+      {% if extras %}
+      <tr class="pp-group"><td></td><td colspan="{{ 5 if with_discount else 4 }}">Додаткові витрати</td></tr>
+      {% for item in extras %}
+      <tr>
+        <td class="pp-n">{{ services | length + loop.index }}</td>
+        <td><div class="pp-item">{{ item.name }}</div>{% if item.description %}<div class="pp-desc">{{ item.description }}</div>{% endif %}</td>
+        <td class="pp-num">{{ item.quantity_label }} {{ item.unit }}</td>
+        <td class="pp-num">{{ item.unit_price_label }}</td>
+        {% if with_discount %}<td class="pp-num">{{ item.discount_label or "—" }}</td>{% endif %}
+        <td class="pp-num">{{ item.line_total_label }}</td>
+      </tr>
+      {% endfor %}
+      {% endif %}
+    </tbody>
+  </table>
+
+  <dl class="pp-totals">
+    {% if t.discount_minor or (t.extras_minor and t.subtotal_minor) %}
+    <div><dt>Послуги</dt><dd>{{ labels.subtotal }}</dd></div>
+    {% endif %}
+    {% if t.discount_minor %}<div><dt>Знижка{% if labels.discount_rate %} {{ labels.discount_rate }}{% endif %}</dt><dd>−{{ labels.discount }}</dd></div>{% endif %}
+    {% if t.extras_minor and (t.subtotal_minor or t.discount_minor) %}<div><dt>Додаткові витрати</dt><dd>{{ labels.extras }}</dd></div>{% endif %}
+    {% if p.tax_mode == "ADDED" %}
+    <div><dt>Разом без {{ p.tax_label }}</dt><dd>{{ labels.base }}</dd></div>
+    <div><dt>{{ p.tax_label }} {{ labels.tax_rate }}</dt><dd>{{ labels.tax }}</dd></div>
+    {% endif %}
+    <div class="pp-grand"><dt>Разом до сплати</dt><dd>{{ labels.total }}</dd></div>
+    {% if p.tax_mode == "INCLUDED" %}<div class="pp-small"><dt>у т. ч. {{ p.tax_label }} {{ labels.tax_rate }}</dt><dd>{{ labels.tax }}</dd></div>{% endif %}
+  </dl>
+  {% if t.total_in_words %}<p class="pp-words">Сума прописом: {{ t.total_in_words }}{% if p.tax_mode == "ADDED" %}, з {{ p.tax_label }}{% elif p.tax_mode == "INCLUDED" %}, у т. ч. {{ p.tax_label }}{% endif %}.</p>{% endif %}
+  {% endif %}
+
+  {% if monthly %}
+  <h2 class="pp-h2">Щомісячно</h2>
+  <table class="pp-table">
+    <thead><tr><th class="pp-n">№</th><th>Послуга</th><th class="pp-num">К-сть</th><th class="pp-num">Ціна</th>{% if with_discount %}<th class="pp-num">Знижка</th>{% endif %}<th class="pp-num">Сума на місяць</th></tr></thead>
+    <tbody>
+      {% for item in monthly %}
+      <tr>
+        <td class="pp-n">{{ loop.index }}</td>
+        <td><div class="pp-item">{{ item.name }}</div>{% if item.description %}<div class="pp-desc">{{ item.description }}</div>{% endif %}</td>
+        <td class="pp-num">{{ item.quantity_label }} {{ item.unit }}</td>
+        <td class="pp-num">{{ item.unit_price_label }}</td>
+        {% if with_discount %}<td class="pp-num">{{ item.discount_label or "—" }}</td>{% endif %}
+        <td class="pp-num">{{ item.line_total_label }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <dl class="pp-totals">
+    {% if p.tax_mode == "ADDED" %}<div><dt>{{ p.tax_label }} {{ labels.tax_rate }}</dt><dd>{{ labels.monthly_tax }}</dd></div>{% endif %}
+    <div class="pp-grand"><dt>Щомісяця</dt><dd>{{ labels.monthly_total }}</dd></div>
+    {% if p.tax_mode == "INCLUDED" %}<div class="pp-small"><dt>у т. ч. {{ p.tax_label }} {{ labels.tax_rate }}</dt><dd>{{ labels.monthly_tax }}</dd></div>{% endif %}
+  </dl>
+  {% endif %}
+
+  {% if p.demo and p.demo.share_url %}
+  <section class="pp-demo">
+    <div class="pp-label">Демо-версія сайту для вас</div>
+    <a href="{{ p.demo.share_url }}">{{ p.demo.share_url }}</a>
+  </section>
+  {% endif %}
+
+  {% if p.terms %}
+  <section>
+    <h2 class="pp-h2">Умови</h2>
+    <p class="pp-text">{{ p.terms }}</p>
+  </section>
+  {% endif %}
+
+  <footer class="pp-sign">
+    {% if profile.signature %}<p class="pp-text">{{ profile.signature }}</p>{% endif %}
+    <div class="pp-sign__line"><span>{{ profile.name or profile.company or "" }}</span><span class="pp-sign__place">підпис</span></div>
+  </footer>
+</main>
+<script src="/static/js/proposal-print.js" defer></script>
+</body>
+</html>

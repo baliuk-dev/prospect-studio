@@ -1,0 +1,12 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+<div class="wrap faq-wrap faq-wrap--{{ s.variant }}">
+{{ m.head(s, c) }}
+{% if c.items %}
+{% if s.variant == 'columns' %}
+<dl class="faq-cols">{% for q in c.items %}<div class="faq-col rv"><dt{{ ed(q, 'question') }}>{{ q.question }}</dt><dd{{ ed(q, 'answer') }}>{{ q.answer|paras }}</dd></div>{% endfor %}</dl>
+{% else %}
+<div class="faq">{% for q in c.items %}<details class="faq__item rv"><summary><span{{ ed(q, 'question') }}>{{ q.question }}</span>{{ icon('plus', 'faq__ic') }}</summary><div class="faq__a"{{ ed(q, 'answer') }}>{{ q.answer|paras }}</div></details>{% endfor %}</div>
+{% endif %}
+{% else %}{{ m.empty(s, 'items', 3, 'row', 'faq') }}{% endif %}
+</div>

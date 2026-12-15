@@ -1,0 +1,12 @@
+{% import "macros.html" as m with context %}
+<div class="mm-progress" data-progress aria-hidden="true"></div>
+<header class="hdr mm-hdr" data-header>
+<div class="wrap hdr__in">
+<a class="brand mm-brand" href="#top"><span class="mm-brand__mark" aria-hidden="true">{{ biz.name|initials }}</span><span class="mm-brand__name">{{ biz.name }}</span></a>
+<nav class="nav" id="site-nav" aria-label="Розділи сайту">
+{{ m.navlist() }}
+{{ m.header_btn('btn--primary nav__cta') }}
+</nav>
+<div class="hdr__end">{{ m.header_btn() }}{{ m.burger() }}</div>
+</div>
+</header>

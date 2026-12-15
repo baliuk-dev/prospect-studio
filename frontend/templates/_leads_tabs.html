@@ -1,0 +1,6 @@
+<nav class="tabs" aria-label="Розділи CRM">
+  <a class="tabs__link" href="/leads"{% if tab == 'leads' %} aria-current="true"{% endif %}>Ліди</a>
+  <a class="tabs__link" href="/leads/agenda"{% if tab == 'agenda' %} aria-current="true"{% endif %}>Заплановані дії</a>
+  <a class="tabs__link" href="/leads/sequences"{% if tab == 'sequences' %} aria-current="true"{% endif %}>Послідовності</a>
+  <a class="tabs__link" href="/leads/import"{% if tab == 'import' %} aria-current="true"{% endif %}>Імпорт</a>
+</nav>

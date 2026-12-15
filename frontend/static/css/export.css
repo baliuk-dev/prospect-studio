@@ -1,0 +1,49 @@
+/* Excel export dialog (stage 8), shared by Leads Database and Reports. */
+.dialog.xd { width: min(94vw, 720px); max-height: min(92vh, 900px); }
+.xd .form { gap: var(--space-3); }
+.xd-body { display: grid; gap: var(--space-3); }
+.xd-modes { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+.xd-modes legend { margin-bottom: 6px; padding: 0; font-size: 0.9rem; color: var(--text-dim); }
+.xd-mode {
+  display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius); background: var(--surface); cursor: pointer;
+  transition: border-color 0.18s var(--ease), background 0.18s var(--ease);
+}
+.xd-mode:hover { border-color: var(--border-strong); }
+.xd-mode:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.xd-mode.is-disabled { opacity: 0.55; cursor: not-allowed; }
+.xd-mode input { margin-top: 4px; accent-color: var(--accent); }
+.xd-mode__text { display: grid; gap: 2px; min-width: 0; }
+.xd-mode__count { font-size: 0.86rem; font-variant-numeric: tabular-nums; color: var(--text); }
+.xd-mode__count:empty { display: none; }
+.xd-mode__hint { font-size: 0.78rem; color: var(--text-dim); overflow-wrap: anywhere; }
+.xd-group { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; }
+.xd-group summary { cursor: pointer; font-size: 0.9rem; font-weight: 600; }
+.xd-group summary span { font-weight: 400; color: var(--text-dim); }
+.xd-group[open] summary { margin-bottom: var(--space-3); }
+.xd-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px 14px; }
+.xd-check { font-size: 0.88rem; color: var(--text); }
+.xd-check span { display: grid; }
+.xd-check small { color: var(--text-faint); }
+.xd-check .xd-hint { font-size: 0.74rem; }
+.xd-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--space-3); }
+.xd-status { min-height: 1.2em; color: var(--text-dim); }
+.xd-status[data-tone="warning"] { color: var(--warning); }
+.xd-status:empty { display: none; }
+.xd.is-busy .xd-body { opacity: 0.6; pointer-events: none; }
+.xd .note { margin-top: 0; }
+
+/* Topbar export buttons: icon only on a phone (the label stays in aria-label / title). */
+@media (max-width: 720px) { .btn--collapse span { display: none; } }
+
+/* Stage 12.3: presets and the real progress of a background export */
+.xd-presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin: 0; padding: 0; border: 0; }
+.xd-presets legend { margin-bottom: 6px; padding: 0; font-size: 0.9rem; color: var(--text-dim); }
+.xd-progress { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2, transparent); }
+.xd-progress[hidden] { display: none; }
+.xd-progress__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.xd-progress__phase { font-size: 0.92rem; }
+.xd-progress__time { font-variant-numeric: tabular-nums; color: var(--text-dim); font-size: 0.88rem; }
+.xd-progress__bar { width: 100%; height: 8px; accent-color: var(--accent); }
+.xd-progress__counts { font-size: 0.84rem; color: var(--text-dim); font-variant-numeric: tabular-nums; min-height: 1.2em; }
+@media (prefers-reduced-motion: reduce) { .xd-progress__bar:indeterminate { animation: none; } }

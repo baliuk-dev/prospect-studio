@@ -1,0 +1,86 @@
+{# Shared pieces of the demo site templates. Every value is escaped by autoescape.
+   ed() / ea() / ei() / ep() / edt() add the visual editing attributes (data-ps-*) in the
+   editor's editable preview only; in every other mode they output nothing. #}
+
+{% macro ph(s, key, cls="") -%}
+{%- set text = placeholder(s, key) -%}
+{%- if text %}<div class="ps-ph {{ cls }}" data-ps-field="{{ key }}"{{ ep(s, key) }}>{{ icon('plus', 'ps-ph__ic') }}<span>{{ text }}</span></div>{% endif -%}
+{%- endmacro %}
+
+{% macro ghosts(s, n=3, kind="card") -%}
+{%- if preview %}{% for i in range(n) %}<div class="ps-ghost ps-ghost--{{ kind }}" aria-hidden="true"><i></i><i></i><i></i></div>{% endfor %}{% endif -%}
+{%- endmacro %}
+
+{% macro empty(s, key, n=3, kind="card", grid="grid") -%}
+{%- if preview %}{{ ph(s, key) }}<div class="{{ grid }} ps-ghosts">{{ ghosts(s, n, kind) }}</div>{% endif -%}
+{%- endmacro %}
+
+{% macro head(s, c, eyebrow="", cls="", tag="h2") -%}
+{%- if s.settings.show_heading %}
+<div class="sec-head {{ cls }}">
+{% if eyebrow %}<p class="eyebrow rv">{{ eyebrow }}</p>{% endif %}
+<{{ tag }} class="sec-title rv"{{ ed(c, 'heading') }}>{{ c.heading or s.title }}</{{ tag }}>
+{% if c.lede %}<p class="lede rv"{{ ed(c, 'lede') }}>{{ c.lede }}</p>{% else %}{{ ph(s, 'lede', 'rv') }}{% endif %}
+</div>
+{%- endif %}
+{%- endmacro %}
+
+{% macro btn(a, cls="btn--primary") -%}
+{%- set r = action(a) -%}
+{%- if r and r.href %}<a class="btn {{ cls }}" href="{{ r.href }}"{% if r.external %} target="_blank" rel="noopener noreferrer"{% endif %} data-magnetic{{ ea(a) }}>{% if r.icon %}{{ icon(r.icon) }}{% endif %}<span{{ ed(a, 'label') }}>{{ r.label }}</span></a>
+{%- elif r and r.missing %}<span class="ps-ph ps-ph--btn"{{ ea(a) }}>{{ r.missing }}</span>{% endif -%}
+{%- endmacro %}
+
+{% macro btns(primary, secondary, cls="") -%}
+{%- set a = action(primary) -%}{%- set b = action(secondary) -%}
+{%- if a or b %}<div class="actions {{ cls }}">{{ btn(primary) }}{{ btn(secondary, 'btn--ghost') }}</div>{% endif -%}
+{%- endmacro %}
+
+{% macro pic(id, alt="", cls="", s=None, key=None, eager=False, own=None, fk=None) -%}
+{%- set im = image(id) -%}
+{%- if im %}<img class="{{ cls }}" src="{{ im.url }}" alt="{{ alt }}"{% if im.width and im.height %} width="{{ im.width }}" height="{{ im.height }}"{% endif %} loading="{{ 'eager' if eager else 'lazy' }}" decoding="async"{{ ei(own, fk) }}>
+{%- elif s is not none and key %}{{ ph(s, key, 'ps-ph--img ' ~ cls) }}{% endif -%}
+{%- endmacro %}
+
+{% macro img_missing(s, id, own=None, fk=None) -%}
+{%- if preview and id is not none and not image(id) %}<div class="ps-ph ps-ph--img"{{ ei(own, fk) }}>{{ icon('image', 'ps-ph__ic') }}<span>Фото не знайдено: завантажте його знову</span></div>{% endif -%}
+{%- endmacro %}
+
+{% macro social_links(cls="socials", labels=False) -%}
+{%- if biz.socials %}<ul class="{{ cls }}">{% for so in biz.socials %}<li><a href="{{ so.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ platform_labels[so.platform] }}{% if so.label %}: {{ so.label }}{% endif %}">{{ icon(so.platform if so.platform in platform_icons else 'link') }}{% if labels %}<span>{{ so.label or platform_labels[so.platform] }}</span>{% endif %}</a></li>{% endfor %}</ul>{% endif -%}
+{%- endmacro %}
+
+{% macro phones(cls="") -%}
+{%- for p in biz.phones %}<a class="{{ cls }}" href="tel:{{ p }}">{{ p|phone }}</a>{% endfor -%}
+{%- endmacro %}
+
+{% macro hours_table(cls="hours") -%}
+{%- if biz.hours %}<dl class="{{ cls }}">{% for row in biz.hours %}<div class="hours__row"><dt>{{ row.days or 'Графік' }}</dt><dd>{{ row.time }}</dd></div>{% endfor %}</dl>{% endif -%}
+{%- endmacro %}
+
+{% macro place() -%}{{ place_text(biz) }}{%- endmacro %}
+
+{% macro quickfacts(cls="qf") -%}
+{%- set where = place() -%}
+{%- if where or biz.phones or biz.hours %}
+<ul class="{{ cls }} rv">
+{% if where %}<li>{{ icon('map') }}<span>{{ where }}</span></li>{% endif %}
+{% if biz.phones %}<li>{{ icon('phone') }}<a href="tel:{{ biz.phones[0] }}">{{ biz.phones[0]|phone }}</a></li>{% endif %}
+{% if biz.hours %}<li>{{ icon('clock') }}<span>{% if biz.hours[0].days %}{{ biz.hours[0].days }} · {% endif %}{{ biz.hours[0].time }}</span></li>{% endif %}
+</ul>
+{%- endif %}
+{%- endmacro %}
+
+{% macro navlist(cls="nav__list", numbers=False) -%}
+<ul class="{{ cls }}">{% for s in nav %}<li><a href="#{{ s.id }}">{% if numbers %}<small>{{ '%02d' % loop.index }}</small>{% endif %}{{ s.title }}</a></li>{% endfor %}</ul>
+{%- endmacro %}
+
+{% macro burger() -%}
+<button class="burger" type="button" aria-controls="site-nav" aria-expanded="false" data-menu-toggle><span class="sr">Меню</span>{{ icon('menu', 'burger__open') }}{{ icon('close', 'burger__close') }}</button>
+{%- endmacro %}
+
+{% macro header_btn(cls="btn--primary btn--sm") -%}
+{%- if header_cta %}<a class="btn {{ cls }}" href="{{ header_cta.href }}"{% if header_cta.external %} target="_blank" rel="noopener noreferrer"{% endif %} data-magnetic>{% if header_cta.icon %}{{ icon(header_cta.icon) }}{% endif %}<span>{{ header_cta.label }}</span></a>{% endif -%}
+{%- endmacro %}
+
+{% macro meta_line(i) -%}{% if i.price or i.duration %}<p class="meta">{% if i.duration %}<span class="meta__dur"{{ ed(i, 'duration') }}>{{ i.duration }}</span>{% endif %}{% if i.price %}<span class="price"{{ ed(i, 'price') }}>{{ i.price }}</span>{% endif %}</p>{% endif %}{%- endmacro %}

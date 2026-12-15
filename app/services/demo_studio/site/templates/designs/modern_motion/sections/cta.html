@@ -1,0 +1,11 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+{% set heading = c.heading or s.title %}
+<div class="mm-cta">
+<div class="mm-marquee mm-marquee--big" aria-hidden="true"><div class="mm-marquee__track">{% for k in range(2) %}<span class="mm-marquee__set">{% for n in range(3) %}<span>{{ heading }}</span><span class="mm-star">✦</span>{% endfor %}</span>{% endfor %}</div></div>
+<div class="wrap mm-cta__in rv">
+<h2 class="mm-cta__title">{{ heading }}</h2>
+{% if c.text %}<p class="cta__sub"{{ ed(c, 'text') }}>{{ c.text }}</p>{% else %}{{ m.ph(s, 'text') }}{% endif %}
+{{ m.btns(c.primary, c.secondary, 'cta__actions') }}
+</div>
+</div>

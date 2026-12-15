@@ -1,0 +1,20 @@
+{% import "components/macros.html" as m with context %}
+{% set a = action(c.primary) %}{% set b = action(c.secondary) %}
+<div class="bs-wrap">
+<div class="bs-invite" data-reveal>
+<span class="bs-invite__leaf bs-invite__leaf--a" aria-hidden="true"></span><span class="bs-invite__leaf bs-invite__leaf--b" aria-hidden="true"></span>
+<div class="bs-invite__main">
+<p class="bs-kicker bs-kicker--center"><span class="bs-kicker__line" aria-hidden="true"></span><span>{{ s.title }}</span><span class="bs-kicker__line" aria-hidden="true"></span></p>
+<h2 class="bs-h2"{{ ed(c, 'heading') }}>{{ c.heading or s.title }}</h2>
+{% if c.lede %}<p class="bs-lede"{{ ed(c, 'lede') }}>{{ c.lede }}</p>{% else %}{{ m.ph(s, 'lede', '', 'Додайте кілька слів запрошення: як швидко підтвердите запис') }}{% endif %}
+{% if a or b %}<div class="bs-actions bs-actions--center">{{ m.btn(c.primary, 'bs-btn--solid') }}{{ m.btn(c.secondary, 'bs-btn--line') }}</div>{% else %}{{ m.ph(s, 'channels') }}{% endif %}
+</div>
+{% if c.note or biz.phones or biz.hours or preview %}
+<div class="bs-invite__details">
+{% if c.note %}<div class="bs-invite__note"><p class="bs-invite__h">Умови</p><div{{ ed(c, 'note') }}>{{ c.note|paras }}</div></div>{% else %}{{ m.ph(s, 'note', '', 'Додайте умови запису: передоплата, скасування, що взяти з собою') }}{% endif %}
+{% if biz.phones %}<div><p class="bs-invite__h">Телефон</p><p class="bs-invite__phones">{{ m.phones('bs-invite__tel') }}</p></div>{% endif %}
+{% if biz.hours %}<div><p class="bs-invite__h">Графік</p>{{ m.hours('bs-hours') }}</div>{% endif %}
+</div>
+{% endif %}
+</div>
+</div>

@@ -1,0 +1,33 @@
+/* noir-cinema motion: the opening of the first screen (shutter opens to letterbox, the title
+   comes into focus), the living details (grain, the "Показ" lamp, the scroll cue) and the
+   hover of film frames. Scroll reveal / parallax come from the engine (data-reveal,
+   data-parallax). Off with "Анімації шаблону" off (html.anim-off) or "Зменшити рух". */
+@keyframes nc-shutter-top { from { height: 50.5%; } to { height: 7vh; } }
+@keyframes nc-shutter-bottom { from { height: 50.5%; } to { height: 3vh; } }
+@keyframes nc-focus { from { opacity: 0; filter: blur(14px); letter-spacing: .04em; } to { opacity: 1; filter: blur(0); letter-spacing: -.025em; } }
+@keyframes nc-rise { from { opacity: 0; transform: translate3d(0, 1.6rem, 0); } to { opacity: 1; transform: none; } }
+@keyframes nc-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nc-grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); } }
+@keyframes nc-lamp { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .2; } }
+@keyframes nc-cue { from { transform: translateY(-100%); } to { transform: translateY(260%); } }
+@keyframes nc-flicker { 0%, 100% { opacity: .92; } 47% { opacity: .92; } 48% { opacity: .78; } 49% { opacity: .95; } 73% { opacity: .86; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.anim-off) .nc-letterbox--top { animation: nc-shutter-top 1.6s var(--nc-ease) .15s both; }
+  html:not(.anim-off) .nc-letterbox--bottom { animation: nc-shutter-bottom 1.6s var(--nc-ease) .15s both; }
+  html:not(.anim-off) .nc-hero__title { animation: nc-focus 1.8s var(--nc-ease) .7s both; }
+  html:not(.anim-off) .nc-hero__eyebrow { animation: nc-rise 1.1s var(--nc-ease) .55s both; }
+  html:not(.anim-off) .nc-hero__sub { animation: nc-rise 1.1s var(--nc-ease) 1.15s both; }
+  html:not(.anim-off) .nc-hero .nc-actions { animation: nc-rise 1.1s var(--nc-ease) 1.3s both; }
+  html:not(.anim-off) .nc-stub, html:not(.anim-off) .nc-viewfinder { animation: nc-fade 1.4s ease 1.6s both; }
+  html:not(.anim-off) .nc-still { animation: nc-fade 1.6s ease 1.2s both; }
+  html:not(.anim-off) .nc-hero__poster { animation: nc-flicker 6s steps(1) infinite; }
+  html:not(.anim-off) body.tpl-noir-cinema::after { animation: nc-grain .9s steps(4) infinite; }
+  html:not(.anim-off) .nc-rec::before { animation: nc-lamp 1.6s steps(1) infinite; }
+  html:not(.anim-off) .nc-cue span { animation: nc-cue 2.4s cubic-bezier(.6, 0, .4, 1) infinite; }
+  html[data-intensity="subtle"]:not(.anim-off) .nc-hero__title { animation-duration: 1.1s; }
+  html[data-intensity="subtle"]:not(.anim-off) .nc-hero__poster { animation: none; }
+  html[data-intensity="expressive"]:not(.anim-off) .nc-hero__title { animation-duration: 2.4s; }
+  html[data-intensity="expressive"]:not(.anim-off) .nc-strip__frame:nth-child(even) { translate: 0 1.2rem; }
+}

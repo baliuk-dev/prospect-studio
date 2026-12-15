@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block topbar_actions %}
+<a class="btn btn--primary btn--text btn--collapse" id="lc-demo-create" href="/demo-studio?business_id={{ business_id }}" title="Один клік: шаблон за категорією, дані з цієї картки, готове прев'ю" aria-label="Створити демо-сайт">{{ icon('spark', 16) }}<span>Створити демо-сайт</span></a>
+{% endblock %}
+
+{% block content %}
+<a class="lc-back" href="/leads" id="lc-back">{{ icon('arrow', 16) }}<span>До списку лідів</span></a>
+
+<div id="lc-root" data-business-id="{{ business_id }}">
+  <section class="card lc-head" id="lc-head" data-reveal>
+    <div class="lc-head__main">
+      <h1 id="lc-name">Завантаження…</h1>
+      <p class="lc-sub" id="lc-sub"></p>
+      <div class="lc-phone" id="lc-phone"></div>
+      <button type="button" class="wf-phone-alert" id="lc-phone-alert" aria-controls="lc-phone-matches" hidden></button>
+      <div class="lc-badges" id="lc-badges"></div>
+      <div class="lc-tags" id="lc-tags" aria-label="Мітки" hidden></div>
+    </div>
+    <div class="lc-crm">
+      <label class="field"><span>CRM-статус</span><select class="crm-select" id="lc-status" disabled></select></label>
+      <label class="field"><span>Пріоритет</span><select class="crm-select" id="lc-priority" disabled></select></label>
+      <p class="lc-prev" id="lc-prev"></p>
+    </div>
+    <div class="lc-quick" id="lc-quick" role="toolbar" aria-label="Швидкі дії"></div>
+  </section>
+
+  <section class="card wf-progress" id="lc-progress" aria-labelledby="wf-progress-title" aria-live="polite" hidden></section>
+
+  <div class="lc-banner is-empty" id="lc-banner" aria-live="polite"></div>
+
+  <div class="lc-grid">
+    <div class="lc-col">
+      <article class="card cm-connect" id="cm-connect" aria-labelledby="cm-connect-title" hidden>
+        <div class="lf-head">
+          <h2 class="card__title" id="cm-connect-title">Зв'язатися</h2>
+          <a class="small muted" href="/settings/templates">Шаблони</a>
+        </div>
+        <div id="cm-connect-body"><p class="muted small">Завантаження…</p></div>
+      </article>
+
+      <article class="card cm-brief" id="cm-brief" aria-labelledby="cm-brief-title" hidden>
+        <div class="lf-head">
+          <h2 class="card__title" id="cm-brief-title">Бриф перед контактом</h2>
+          <button type="button" class="btn btn--ghost btn--sm btn--text" id="cm-brief-copy"><span>Скопіювати</span></button>
+        </div>
+        <div id="cm-brief-body"><p class="muted small">Завантаження…</p></div>
+      </article>
+
+      <article class="card" id="lc-contacts-card">
+        <h2 class="card__title">Контакти<span class="lc-count" id="lc-contact-count"></span></h2>
+        <ul class="lc-contacts" id="lc-contacts"></ul>
+        <div class="wf-phones" id="lc-phone-matches" aria-live="polite" hidden></div>
+        <details class="lc-details" id="lc-contact-add">
+          <summary>Додати контакт</summary>
+          <form class="lc-mini-form" id="lc-contact-form" novalidate>
+            <div class="row">
+              <label class="field"><span>Тип</span><select name="type" id="lc-contact-type"></select></label>
+              <span></span>
+            </div>
+            <label class="field"><span>Значення</span><input type="text" name="value" maxlength="500" placeholder="+380 67 123 45 67, email, @профіль або посилання" required></label>
+            <label class="check small"><input type="checkbox" name="is_primary"><span>Зробити основним серед контактів цього типу</span></label>
+            <label class="check small"><input type="checkbox" name="verified"><span>Перевірений (я переконався, що контакт робочий)</span></label>
+            <div class="form__actions"><button type="submit" class="btn btn--primary btn--sm btn--text"><span>Додати</span></button></div>
+          </form>
+        </details>
+        <p class="muted small">Основний контакт обирається для кожного типу окремо; у списку лідів показується основний телефон, якщо його немає — email, Instagram тощо. Автоматично зібрані контакти не редагуються: додай правильне значення вручну.</p>
+      </article>
+
+      <article class="card" id="lc-site-card">
+        <h2 class="card__title">Сайт</h2>
+        <div class="lc-site" id="lc-site"></div>
+      </article>
+    </div>
+
+    <div class="lc-col">
+      <article class="card" id="lc-demos-card">
+        <h2 class="card__title">Демо-сайти<span class="lc-count" id="lc-demo-count"></span></h2>
+        <ul class="lc-demos" id="lc-demos"><li class="muted small">Завантаження…</li></ul>
+        <div class="lc-demo-smart" id="lc-demo-smart" hidden></div>
+        <div class="form__actions lc-demos__actions">
+          <a class="btn btn--ghost btn--sm btn--text" href="/demo-studio?business_id={{ business_id }}" title="Діалог Demo Studio: дизайн-системи старого формату або конкретна версія шаблону"><span>Більше варіантів</span></a>
+          <a class="btn btn--ghost btn--sm btn--text" href="/demo-studio"><span>Demo Studio</span></a>
+        </div>
+        <p class="muted small">Демо — окрема копія даних цієї картки: його редагування не змінює картку, CRM-статус чи статус сайту.</p>
+      </article>
+
+      <article class="card sl-card" id="sl-card" aria-labelledby="sl-card-title" hidden>
+        <div class="lf-head">
+          <h2 class="card__title" id="sl-card-title">Угоди й пропозиції</h2>
+          <a class="small muted" href="/proposals">Усі пропозиції</a>
+        </div>
+        <div id="sl-card-body"><p class="muted small">Завантаження…</p></div>
+      </article>
+
+      <article class="card" id="lc-timeline-card">
+        <div class="lf-head">
+          <h2 class="card__title">Нотатки й взаємодії<span class="lc-count" id="lc-int-count"></span></h2>
+          <button type="button" class="btn btn--ghost btn--sm btn--text" id="lc-int-order"><span>Спочатку старі</span></button>
+        </div>
+        <details class="lc-details lc-int-add" id="lc-int-add">
+          <summary>Додати запис вручну</summary>
+          <form class="lc-int-form" id="lc-int-form" novalidate>
+            <label class="field"><span>Тип</span><select name="kind" id="lc-int-kind"></select></label>
+            <label class="field"><span>Коли</span><input type="datetime-local" name="occurred_at" required></label>
+            <label class="field" id="lc-int-channel-field" hidden><span>Канал</span><select name="channel" id="lc-int-channel"></select></label>
+            <label class="field field--text"><span>Що сталося</span><textarea class="is-plain" name="text" rows="3" maxlength="5000" placeholder="Коротко: з ким говорили, що домовились, що далі" required></textarea></label>
+            <div class="form__actions">
+              <button type="submit" class="btn btn--primary btn--sm btn--text"><span>Додати запис</span></button>
+              <span class="muted small">Записи не видаляються під час змін картки, лише вручну.</span>
+            </div>
+          </form>
+        </details>
+        <ol class="lc-timeline" id="lc-timeline"></ol>
+        <div class="lc-more" id="lc-int-more" hidden></div>
+      </article>
+
+      <article class="card" id="lc-reminders-card">
+        <h2 class="card__title">Наступні дії<span class="lc-count" id="lc-rem-count"></span></h2>
+        <ul class="lc-rem-list" id="lc-reminders"></ul>
+        <form class="lc-mini-form" id="lc-rem-form" novalidate>
+          <label class="field"><span>Нова дія</span><input type="text" name="text" maxlength="1000" placeholder="Передзвонити, надіслати демо…" required></label>
+          <div class="row">
+            <label class="field"><span>Коли</span><input type="datetime-local" name="due_at" id="lc-rem-due" required></label>
+            <button type="submit" class="btn btn--primary btn--sm btn--text"><span>Запланувати</span></button>
+          </div>
+          <div id="lc-rem-presets"></div>
+        </form>
+        <p class="note note--warning" id="lc-rem-dnc" hidden>Бізнес просив не контактувати з ним: нові дії не плануються.</p>
+        <details class="lc-details" id="lc-done-wrap" hidden>
+          <summary id="lc-done-title">Виконані</summary>
+          <ul class="lc-rem-list" id="lc-done"></ul>
+        </details>
+      </article>
+
+      <article class="card sq-card" id="sq-card" aria-labelledby="sq-card-title" hidden>
+        <div class="lf-head">
+          <h2 class="card__title" id="sq-card-title">Послідовність дотиків</h2>
+          <a class="small muted" href="/leads/sequences">Усі послідовності</a>
+        </div>
+        <div id="sq-card-body"><p class="muted small">Завантаження…</p></div>
+      </article>
+
+      <details class="card lc-fold lc-score" id="lc-score" data-fold="score" aria-labelledby="lc-score-title" hidden>
+        <summary class="lc-fold__head"><h2 class="card__title" id="lc-score-title">Оцінка ліда</h2><span class="lc-fold__hint" id="lc-score-hint"></span></summary>
+        <div class="lc-fold__body">
+          <div id="lc-score-body"><p class="muted small">Завантаження…</p></div>
+          <p class="small"><a class="muted" href="/settings/scoring">Правила оцінки</a></p>
+        </div>
+      </details>
+
+      <details class="card lc-fold" id="lc-facts-card" data-fold="facts">
+        <summary class="lc-fold__head"><h2 class="card__title">Дані бізнесу</h2><span class="lc-fold__hint" id="lc-facts-hint"></span></summary>
+        <div class="lc-fold__body">
+          <dl class="lc-facts" id="lc-facts"></dl>
+          <details class="lc-details">
+            <summary>Редагувати дані</summary>
+            <form class="lc-mini-form" id="lc-edit-form" novalidate>
+              <label class="field"><span>Назва</span><input type="text" name="name" maxlength="255" required></label>
+              <label class="field"><span>Категорія</span><select name="category_id" id="lc-edit-category"></select></label>
+              <label class="field"><span>Місто</span><input type="text" name="city_name" maxlength="255"></label>
+              <label class="field"><span>Адреса</span><input type="text" name="address" maxlength="500"></label>
+              <div class="form__actions"><button type="submit" class="btn btn--primary btn--sm btn--text"><span>Зберегти</span></button></div>
+            </form>
+          </details>
+        </div>
+      </details>
+
+      <details class="card lc-fold" id="lc-history-card" data-fold="history">
+        <summary class="lc-fold__head"><h2 class="card__title">Історія статусів</h2><span class="lc-fold__hint" id="lc-history-hint"></span></summary>
+        <div class="lc-fold__body">
+          <ol class="lc-activity" id="lc-status-history"></ol>
+        </div>
+      </details>
+
+      <details class="card lc-fold" id="lc-tech-card" data-fold="tech">
+        <summary class="lc-fold__head"><h2 class="card__title">Технічна інформація</h2><span class="lc-fold__hint" id="lc-tech-hint"></span></summary>
+        <div class="lc-fold__body">
+          <div class="lc-meta" id="lc-meta"></div>
+          <h3 class="lf-sub">Джерела</h3>
+          <ul class="lc-sources" id="lc-sources"></ul>
+          <details class="lc-details">
+            <summary>Усі зміни картки</summary>
+            <ol class="lc-activity" id="lc-activity"></ol>
+          </details>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="crm-meta">{{ meta_json }}</script>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/crm.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/lead-queue.js" defer></script>
+<link rel="stylesheet" href="/static/css/comms.css">
+<link rel="stylesheet" href="/static/css/sequences.css">
+<script src="/static/js/demo-smart.js" defer></script>
+<script src="/static/js/lead-card.js" defer></script>
+<script src="/static/js/lead-comms.js" defer></script>
+<script src="/static/js/lead-sequence.js" defer></script>
+<link rel="stylesheet" href="/static/css/sales.css">
+<script src="/static/js/sales-common.js" defer></script>
+<script src="/static/js/lead-sales.js" defer></script>
+<script src="/static/js/lead-progress.js" defer></script>
+<script src="/static/js/lead-phones.js" defer></script>
+{% endblock %}

@@ -1,0 +1,407 @@
+{
+ "format": "ps-template/1",
+ "id": "noir-cinema",
+ "version": "1.0.1",
+ "status": "released",
+ "title": {
+  "uk": "Noir Cinema",
+  "en": "Noir Cinema"
+ },
+ "tagline": {
+  "uk": "Вечір як прем'єра: темний кінематографічний сайт для ресторану чи кафе",
+  "en": "An evening like a premiere: a dark cinematic site for a restaurant or cafe"
+ },
+ "description": {
+  "uk": "Сайт-фільм: промінь кінопроєктора з пилом у світлі на першому екрані, кадрування letterbox, сцени з римськими номерами, меню як програма сеансу, галерея-кіноплівка, відгуки як цитати критиків, бронювання у вигляді квитка та контакти як фінальні титри. Шрифти Cormorant і Commissioner, чотири палітри, анімації від прокрутки.",
+  "en": "A site as a film: a projector beam with dust in the light on the first screen, letterbox framing, scenes with Roman numerals, the menu as a screening programme, a film-strip gallery, reviews as critics' quotes, booking as a ticket and contacts as end credits. Cormorant and Commissioner fonts, four palettes, scroll-driven motion."
+ },
+ "categories": [
+  "restaurant",
+  "cafe",
+  "bar",
+  "coffee_shop"
+ ],
+ "tags": [
+  "dark",
+  "cinematic",
+  "premium",
+  "three_d",
+  "serif"
+ ],
+ "compat": {
+  "library_format": 1,
+  "spec": 2
+ },
+ "dependencies": [
+  {
+   "kind": "engine",
+   "id": "core",
+   "version": "1.0.0"
+  },
+  {
+   "kind": "font",
+   "id": "cormorant",
+   "version": "5.3.0"
+  },
+  {
+   "kind": "font",
+   "id": "commissioner",
+   "version": "5.3.0"
+  }
+ ],
+ "sections": [
+  {
+   "slot": "hero",
+   "type": "hero",
+   "variant": "premiere",
+   "template": "sections/hero.html",
+   "required": true,
+   "text_limits": {
+    "title": 90,
+    "eyebrow": 60
+   }
+  },
+  {
+   "slot": "story",
+   "type": "about",
+   "variant": "scene",
+   "template": "sections/story.html"
+  },
+  {
+   "slot": "programme",
+   "type": "menu",
+   "variant": "programme",
+   "template": "sections/programme.html",
+   "max_items": 60
+  },
+  {
+   "slot": "reel",
+   "type": "gallery",
+   "variant": "reel",
+   "template": "sections/reel.html",
+   "max_items": 24
+  },
+  {
+   "slot": "critics",
+   "type": "testimonials",
+   "variant": "critics",
+   "template": "sections/critics.html",
+   "max_items": 12
+  },
+  {
+   "slot": "ticket",
+   "type": "booking",
+   "variant": "ticket",
+   "template": "sections/ticket.html",
+   "required": true
+  },
+  {
+   "slot": "credits",
+   "type": "contact",
+   "variant": "credits",
+   "template": "sections/credits.html",
+   "required": true
+  }
+ ],
+ "optional_sections": [
+  {
+   "slot": "questions",
+   "type": "faq",
+   "variant": "intertitles",
+   "template": "sections/questions.html",
+   "max_items": 20
+  },
+  {
+   "slot": "location",
+   "type": "location",
+   "variant": "map_frame",
+   "template": "sections/location.html"
+  }
+ ],
+ "styles": [
+  "styles/noir.css"
+ ],
+ "scripts": [
+  "scripts/noir.js"
+ ],
+ "palettes": {
+  "ember": {
+   "label": {
+    "uk": "Жар кінопроєктора",
+    "en": "Projector ember"
+   },
+   "mood": "dark",
+   "colors": {
+    "background": "#0b0908",
+    "surface": "#16110e",
+    "text": "#f1e8dc",
+    "muted": "#a6978a",
+    "accent": "#e2a85c",
+    "accent_2": "#8e2f1d",
+    "line": "#2d241d"
+   }
+  },
+  "absinthe": {
+   "label": {
+    "uk": "Абсент",
+    "en": "Absinthe"
+   },
+   "mood": "dark",
+   "colors": {
+    "background": "#070b09",
+    "surface": "#0f1713",
+    "text": "#e7efe3",
+    "muted": "#90a595",
+    "accent": "#b9d46e",
+    "accent_2": "#2e6a4f",
+    "line": "#1f2c25"
+   }
+  },
+  "bordeaux": {
+   "label": {
+    "uk": "Бордо",
+    "en": "Bordeaux"
+   },
+   "mood": "dark",
+   "colors": {
+    "background": "#0e0709",
+    "surface": "#1a0d11",
+    "text": "#f4e5e3",
+    "muted": "#b39498",
+    "accent": "#d65a6f",
+    "accent_2": "#5f1626",
+    "line": "#33181f"
+   }
+  },
+  "silver_screen": {
+   "label": {
+    "uk": "Срібний екран",
+    "en": "Silver screen"
+   },
+   "mood": "dark",
+   "colors": {
+    "background": "#0a0a0b",
+    "surface": "#161618",
+    "text": "#edece8",
+    "muted": "#9c9a94",
+    "accent": "#dcd7ca",
+    "accent_2": "#5c5a53",
+    "line": "#28282c"
+   }
+  }
+ },
+ "default_palette": "ember",
+ "typography": {
+  "heading": {
+   "font": "cormorant",
+   "weights": [
+    300,
+    500,
+    600
+   ],
+   "italic": true
+  },
+  "body": {
+   "font": "commissioner",
+   "weights": [
+    300,
+    400,
+    500,
+    600
+   ]
+  },
+  "scale": {
+   "h1": "clamp(3rem, 9vw, 9.5rem)",
+   "h2": "clamp(2.2rem, 5.2vw, 5rem)",
+   "body": "1.0625rem"
+  }
+ },
+ "motion": {
+  "preset": "cinematic",
+  "intensities": [
+   "subtle",
+   "normal",
+   "expressive"
+  ],
+  "default_intensity": "normal",
+  "scroll_driven": true,
+  "fallback": "js",
+  "files": [
+   "animations/noir-motion.css"
+  ]
+ },
+ "scene": {
+  "preset": "projector",
+  "slot": "hero",
+  "poster": "images/projector-poster.webp",
+  "quality": [
+   "low",
+   "high"
+  ],
+  "params": {
+   "beam": {
+    "kind": "number",
+    "min": 0.2,
+    "max": 1,
+    "default": 0.75,
+    "label": {
+     "uk": "Яскравість променя",
+     "en": "Beam brightness"
+    }
+   },
+   "dust": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "default": 0.6,
+    "label": {
+     "uk": "Пил у світлі",
+     "en": "Dust in the light"
+    }
+   },
+   "speed": {
+    "kind": "number",
+    "min": 0,
+    "max": 1,
+    "default": 0.4,
+    "label": {
+     "uk": "Швидкість руху",
+     "en": "Motion speed"
+    }
+   },
+   "sweep": {
+    "kind": "bool",
+    "default": true,
+    "label": {
+     "uk": "Повільне коливання променя",
+     "en": "Slow beam sweep"
+    }
+   }
+  }
+ },
+ "art": [
+  "projector_beam",
+  "film_grain",
+  "letterbox",
+  "sprockets"
+ ],
+ "licenses": [
+  {
+   "paths": [
+    "images/projector-poster.webp"
+   ],
+   "license": "generated",
+   "text": "licenses/NOTICE.txt",
+   "author": "PROSPECT STUDIO (процедурна графіка, scripts/library/make_art.py)"
+  },
+  {
+   "paths": [
+    "sections/hero.html",
+    "sections/story.html",
+    "sections/programme.html",
+    "sections/reel.html",
+    "sections/critics.html",
+    "sections/ticket.html",
+    "sections/credits.html",
+    "sections/questions.html",
+    "sections/location.html",
+    "components/header.html",
+    "components/footer.html",
+    "components/macros.html",
+    "styles/noir.css",
+    "animations/noir-motion.css",
+    "scripts/noir.js"
+   ],
+   "license": "own",
+   "text": "licenses/NOTICE.txt",
+   "author": "PROSPECT STUDIO"
+  }
+ ],
+ "files": {
+  "animations/noir-motion.css": {
+   "sha256": "89f0d1ad8f2bf91217ca6069a9f9b5c903567cb70b44e2e727c159fb0b493a61",
+   "size": 3012,
+   "role": "render"
+  },
+  "components/footer.html": {
+   "sha256": "2e21a8c1706ada03bda895858a10bfe4e0c393fec0fd83964af256aec9501d95",
+   "size": 471,
+   "role": "render"
+  },
+  "components/header.html": {
+   "sha256": "87dae93473a595442ebee5676785ce31fcd27992869d5704f9cae8990a75c443",
+   "size": 1002,
+   "role": "render"
+  },
+  "components/macros.html": {
+   "sha256": "45b42569e73ef5720be8c72e7eff1f76cdda7b9621c365778f248f0bb2fce565",
+   "size": 2528,
+   "role": "render"
+  },
+  "images/projector-poster.webp": {
+   "sha256": "a07117c3626445074b7d1a53f5ef6e44e70255818a2cdd1e29fbd6edbb4a5b2e",
+   "size": 26574,
+   "role": "render"
+  },
+  "licenses/NOTICE.txt": {
+   "sha256": "c72eeb9180b2ed3f1d47adef2f1ccb9b53c2092568dcbe3987fbee8535a34d4b",
+   "size": 619,
+   "role": "license"
+  },
+  "scripts/noir.js": {
+   "sha256": "4323fc0e9b448c5d538f4e25062cfd84731471d497da925c7df32b1a63b3ec01",
+   "size": 4655,
+   "role": "render"
+  },
+  "sections/credits.html": {
+   "sha256": "688988bc96ba137964b6508405aa49b6ea32946088de1c2ee049555b6ca8f57a",
+   "size": 1436,
+   "role": "render"
+  },
+  "sections/critics.html": {
+   "sha256": "2945ba417ba7961988b882fc1788e943589a192f264c13b6f83992814a1fd019",
+   "size": 656,
+   "role": "render"
+  },
+  "sections/hero.html": {
+   "sha256": "91bb023709a423f4e5dc63c8c42a93eba539eaea0cb2c92e54e676bc320ef8bb",
+   "size": 2291,
+   "role": "render"
+  },
+  "sections/location.html": {
+   "sha256": "b47c5f353923b9847756dbb82f4384330018ddea9c024fcd444c8dd6cbbf48ed",
+   "size": 1191,
+   "role": "render"
+  },
+  "sections/programme.html": {
+   "sha256": "14808bf837adc30c3192a2a3aaa3815839d2603ebea449b3b1b5d3280e184dc2",
+   "size": 1742,
+   "role": "render"
+  },
+  "sections/questions.html": {
+   "sha256": "9e4f6fb32626175828834a2cff984d7e57ec3ae60936c05459a70117dbc51f58",
+   "size": 543,
+   "role": "render"
+  },
+  "sections/reel.html": {
+   "sha256": "8f0e81e46666f1dccaeaabb3f5215c28069695d3cfbead607c6b87059c28547f",
+   "size": 1473,
+   "role": "render"
+  },
+  "sections/story.html": {
+   "sha256": "49eb4d9f57f1669aabe1d5425e9efa87fdc0b70b63802c74cc25ba45c7ea7ef4",
+   "size": 913,
+   "role": "render"
+  },
+  "sections/ticket.html": {
+   "sha256": "4494b95f5d5ce4525d33d7e7c1dc6a4b84f90a675ad2e9ac12d5eb46e0d222a6",
+   "size": 1118,
+   "role": "render"
+  },
+  "styles/noir.css": {
+   "sha256": "d057b1f7b9d1867828398599e5c232c8b604a7caf7725705ee5fca47d9a22583",
+   "size": 31862,
+   "role": "render"
+  }
+ }
+}

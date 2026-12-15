@@ -1,0 +1,433 @@
+{
+ "format": "ps-template/1",
+ "id": "beauty-spa",
+ "version": "1.0.0",
+ "status": "released",
+ "title": {
+  "uk": "Beauty Spa",
+  "en": "Beauty Spa"
+ },
+ "tagline": {
+  "uk": "Тихий преміальний салон краси й SPA: кремові й природні відтінки, витончена антиква, делікатний рух",
+  "en": "A quiet premium beauty salon and spa: cream and natural tones, a refined serif, gentle motion"
+ },
+ "description": {
+  "uk": "Сайт салону краси, SPA чи косметології в манері модного журналу: великий заголовок антиквою і фото в «гальці», що повільно дихає, кругла печатка «Записатися», стрічка послуг, меню процедур із фото, що змінюється під курсором, принципи салону, майстри в паспарту, галерея-лукбук, відгуки по одному, картка-запрошення на запис і контакти з топографічною мапою. Без фото салону — натюрморт зі SPA-каменів і евкаліпта. Шрифти Noto Serif Display і Montserrat, чотири палітри (льон, шавлія, пудра й какао), делікатні анімації без 3D.",
+  "en": "A beauty salon, spa or cosmetology site in the manner of a fashion magazine: a large serif headline and a photo in a slowly breathing pebble, a round 'Book' seal, a ribbon of services, a treatment menu whose photo follows the cursor, the salon's principles, masters in passe-partout frames, a lookbook gallery, one review at a time, an invitation card for booking and contacts with a topographic map. Without photos of the salon: a still life of spa stones and eucalyptus. Noto Serif Display and Montserrat fonts, four palettes (linen, sage, powder and cacao), gentle motion without 3D."
+ },
+ "categories": [
+  "beauty_salon",
+  "spa"
+ ],
+ "tags": [
+  "light",
+  "warm",
+  "premium",
+  "beauty",
+  "spa",
+  "serif",
+  "editorial"
+ ],
+ "compat": {
+  "library_format": 1,
+  "spec": 2
+ },
+ "dependencies": [
+  {
+   "kind": "engine",
+   "id": "core",
+   "version": "1.0.0"
+  },
+  {
+   "kind": "font",
+   "id": "noto-serif-display",
+   "version": "5.3.0"
+  },
+  {
+   "kind": "font",
+   "id": "montserrat",
+   "version": "5.3.0"
+  }
+ ],
+ "sections": [
+  {
+   "slot": "hero",
+   "type": "hero",
+   "variant": "pebble",
+   "template": "sections/hero.html",
+   "required": true,
+   "text_limits": {
+    "title": 90,
+    "eyebrow": 60
+   }
+  },
+  {
+   "slot": "services",
+   "type": "services",
+   "variant": "menu",
+   "template": "sections/services.html",
+   "max_items": 16,
+   "title": {
+    "uk": "Послуги",
+    "en": "Services"
+   }
+  },
+  {
+   "slot": "principles",
+   "type": "advantages",
+   "variant": "principles",
+   "template": "sections/principles.html",
+   "max_items": 6,
+   "title": {
+    "uk": "Чому ми",
+    "en": "Why us"
+   }
+  },
+  {
+   "slot": "masters",
+   "type": "team",
+   "variant": "passepartout",
+   "template": "sections/masters.html",
+   "max_items": 12,
+   "title": {
+    "uk": "Майстри",
+    "en": "Masters"
+   }
+  },
+  {
+   "slot": "gallery",
+   "type": "gallery",
+   "variant": "lookbook",
+   "template": "sections/gallery.html",
+   "max_items": 18,
+   "title": {
+    "uk": "Галерея",
+    "en": "Gallery"
+   }
+  },
+  {
+   "slot": "reviews",
+   "type": "testimonials",
+   "variant": "single",
+   "template": "sections/reviews.html",
+   "max_items": 12,
+   "title": {
+    "uk": "Відгуки",
+    "en": "Reviews"
+   }
+  },
+  {
+   "slot": "booking",
+   "type": "booking",
+   "variant": "invitation",
+   "template": "sections/booking.html",
+   "required": true,
+   "title": {
+    "uk": "Запис",
+    "en": "Booking"
+   }
+  },
+  {
+   "slot": "contacts",
+   "type": "contact",
+   "variant": "topo",
+   "template": "sections/contacts.html",
+   "required": true,
+   "title": {
+    "uk": "Контакти",
+    "en": "Contacts"
+   }
+  }
+ ],
+ "optional_sections": [
+  {
+   "slot": "about",
+   "type": "about",
+   "variant": "philosophy",
+   "template": "sections/about.html",
+   "title": {
+    "uk": "Про салон",
+    "en": "About"
+   }
+  },
+  {
+   "slot": "prices",
+   "type": "pricing",
+   "variant": "card",
+   "template": "sections/prices.html",
+   "max_items": 60,
+   "title": {
+    "uk": "Прайс",
+    "en": "Prices"
+   }
+  },
+  {
+   "slot": "faq",
+   "type": "faq",
+   "variant": "accordion",
+   "template": "sections/faq.html",
+   "max_items": 20,
+   "title": {
+    "uk": "Питання",
+    "en": "FAQ"
+   }
+  }
+ ],
+ "styles": [
+  "styles/beauty.css"
+ ],
+ "scripts": [
+  "scripts/beauty.js"
+ ],
+ "palettes": {
+  "linen": {
+   "label": {
+    "uk": "Льон",
+    "en": "Linen"
+   },
+   "mood": "light",
+   "colors": {
+    "background": "#f8f3ec",
+    "surface": "#efe5d8",
+    "text": "#2c2420",
+    "muted": "#685a51",
+    "accent": "#94573c",
+    "accent_2": "#d8c3a8",
+    "line": "#e3d7c7"
+   }
+  },
+  "sage": {
+   "label": {
+    "uk": "Шавлія",
+    "en": "Sage"
+   },
+   "mood": "light",
+   "colors": {
+    "background": "#f5f4ed",
+    "surface": "#e6e9dc",
+    "text": "#232a22",
+    "muted": "#566052",
+    "accent": "#4e6a49",
+    "accent_2": "#c3cfb2",
+    "line": "#d9ddcc"
+   }
+  },
+  "powder": {
+   "label": {
+    "uk": "Пудра",
+    "en": "Powder"
+   },
+   "mood": "light",
+   "colors": {
+    "background": "#fbf4f1",
+    "surface": "#f3e4de",
+    "text": "#2f201e",
+    "muted": "#6e5652",
+    "accent": "#954a56",
+    "accent_2": "#e6c4bc",
+    "line": "#ecdbd4"
+   }
+  },
+  "cacao": {
+   "label": {
+    "uk": "Какао",
+    "en": "Cacao"
+   },
+   "mood": "dark",
+   "colors": {
+    "background": "#1e1814",
+    "surface": "#29211c",
+    "text": "#f2e9de",
+    "muted": "#b9a898",
+    "accent": "#d7a47c",
+    "accent_2": "#6e4d38",
+    "line": "#3a2f28"
+   }
+  }
+ },
+ "default_palette": "linen",
+ "typography": {
+  "heading": {
+   "font": "noto-serif-display",
+   "weights": [
+    300,
+    400,
+    500
+   ],
+   "italic": true
+  },
+  "body": {
+   "font": "montserrat",
+   "weights": [
+    400,
+    500,
+    600
+   ]
+  },
+  "scale": {
+   "h1": "clamp(2.75rem, 6.4vw, 6.5rem)",
+   "h2": "clamp(2.1rem, 4.2vw, 3.9rem)",
+   "h3": "clamp(1.3rem, 1.7vw, 1.65rem)",
+   "body": "1rem"
+  }
+ },
+ "motion": {
+  "preset": "breath",
+  "intensities": [
+   "subtle",
+   "normal",
+   "expressive"
+  ],
+  "default_intensity": "subtle",
+  "scroll_driven": true,
+  "fallback": "js",
+  "files": [
+   "animations/beauty-motion.css"
+  ]
+ },
+ "art": [
+  "stones_still_life",
+  "pebble",
+  "seal",
+  "topo_map",
+  "ribbon"
+ ],
+ "licenses": [
+  {
+   "paths": [
+    "sections/hero.html",
+    "sections/services.html",
+    "sections/principles.html",
+    "sections/masters.html",
+    "sections/gallery.html",
+    "sections/reviews.html",
+    "sections/booking.html",
+    "sections/contacts.html",
+    "sections/about.html",
+    "sections/prices.html",
+    "sections/faq.html",
+    "components/header.html",
+    "components/footer.html",
+    "components/callbar.html",
+    "components/macros.html",
+    "styles/beauty.css",
+    "animations/beauty-motion.css",
+    "scripts/beauty.js"
+   ],
+   "license": "own",
+   "text": "licenses/NOTICE.txt",
+   "author": "PROSPECT STUDIO"
+  },
+  {
+   "paths": [
+    "images/stones.webp"
+   ],
+   "license": "generated",
+   "text": "licenses/NOTICE.txt",
+   "source": "scripts/library/make_art.py beauty (seed 1928)",
+   "author": "PROSPECT STUDIO"
+  }
+ ],
+ "files": {
+  "animations/beauty-motion.css": {
+   "sha256": "726a976765d6000b5a2ab089d6fcee059dba2f1aff02f93be96b693e8ec9b4a2",
+   "size": 4192,
+   "role": "render"
+  },
+  "components/callbar.html": {
+   "sha256": "4172e6e6da50aee80393e94f9877e022fd191a2ae2b53dd93335c891c378fdec",
+   "size": 384,
+   "role": "render"
+  },
+  "components/footer.html": {
+   "sha256": "469407d3dfbb4dd990098d7933971ec61b436c26da2c78fe479692419bd43a41",
+   "size": 1568,
+   "role": "render"
+  },
+  "components/header.html": {
+   "sha256": "3a7a691cb84aa08b01fdab34dcf2d0d109ae23cf7ed44c706e74eab3f8ac0fc1",
+   "size": 1577,
+   "role": "render"
+  },
+  "components/macros.html": {
+   "sha256": "415224d950243ccbc0bd2519ecb2008a418805fb9545bb1780f30a1fde205340",
+   "size": 3250,
+   "role": "render"
+  },
+  "images/stones.webp": {
+   "sha256": "641afb97dabf146d1c7219108da52b3764ea6024af2a0461ff73355fcd337a78",
+   "size": 58380,
+   "role": "render"
+  },
+  "licenses/NOTICE.txt": {
+   "sha256": "29a1b5dc518d8a428d0920516117e6b8d4d99a1a7eeabd11924dda266624e88e",
+   "size": 891,
+   "role": "license"
+  },
+  "scripts/beauty.js": {
+   "sha256": "006128e65b21d537c3a4ac498becceb69cc0a323fc3d298585d823046ce4b4fb",
+   "size": 2532,
+   "role": "render"
+  },
+  "sections/about.html": {
+   "sha256": "3a59d38abf8e10c4a3c8d69626a1edf76d20e3a8adc61d0e31792e7315fb4950",
+   "size": 844,
+   "role": "render"
+  },
+  "sections/booking.html": {
+   "sha256": "317fe553f93c56bc12d3d25b621bff314bdc25187bb4327c764732a4ae095d5c",
+   "size": 1718,
+   "role": "render"
+  },
+  "sections/contacts.html": {
+   "sha256": "8efb20923564b84caff7ad7c396c5533b0c0a0f897671dc1c32ded0321130054",
+   "size": 1987,
+   "role": "render"
+  },
+  "sections/faq.html": {
+   "sha256": "0fc74981b198f9e3a137256743e37a243c642a6af52d58b99b208a959b5b633f",
+   "size": 510,
+   "role": "render"
+  },
+  "sections/gallery.html": {
+   "sha256": "64dfe4289cf740681e11b3b8589aa7970281ec6c4ef0b25411202a5aeeb12e1d",
+   "size": 1019,
+   "role": "render"
+  },
+  "sections/hero.html": {
+   "sha256": "337e49e9b61b86e8929cc94a727d976d01309013929f32e7afd4c8d955d78b4f",
+   "size": 2774,
+   "role": "render"
+  },
+  "sections/masters.html": {
+   "sha256": "7d0f2a7045ce9a55239e1978ee745a7afd805e715abdfc4ac01e6e7704f43451",
+   "size": 1767,
+   "role": "render"
+  },
+  "sections/prices.html": {
+   "sha256": "0290b1ecf0649344e28bcd077f9bb410ec2c8a0c8873bc962671077f912198b2",
+   "size": 1269,
+   "role": "render"
+  },
+  "sections/principles.html": {
+   "sha256": "b58ac89d8f04dd05cc8a80456470ba6d66104f2bb6f5b6e5d0914c31ffa7d9c7",
+   "size": 957,
+   "role": "render"
+  },
+  "sections/reviews.html": {
+   "sha256": "fe5234a2ca00511462eca08a0c27efbef6fb7904bb834a32fab5f0d81dc17f12",
+   "size": 1278,
+   "role": "render"
+  },
+  "sections/services.html": {
+   "sha256": "578ca7e015260d276e489ed3c79f5881c76a7af54d4ba02770c2c07e9744f843",
+   "size": 2330,
+   "role": "render"
+  },
+  "styles/beauty.css": {
+   "sha256": "3aec6934f5b6b8b4839cc31c20f6033d751f38cd6bb2110c3e6819f11b880170",
+   "size": 39696,
+   "role": "render"
+  }
+ }
+}

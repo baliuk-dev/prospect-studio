@@ -1,0 +1,20 @@
+{% import "macros.html" as m with context %}
+<footer class="ftr">
+<div class="wrap">
+{% if site.components.footer == 'detailed' %}
+<div class="ftr__grid">
+<div class="ftr__brand"><p class="ftr__name">{{ biz.name }}</p>{% if biz.category or biz.city %}<p class="ftr__muted">{{ [biz.category, biz.city] | select | join(' · ') }}</p>{% endif %}{{ m.social_links() }}</div>
+<div class="ftr__col"><p class="ftr__h">Контакти</p>
+{% if m.place() %}<p>{{ m.place() }}</p>{% endif %}
+{{ m.phones('ftr__link') }}
+{% for e in biz.emails %}<a class="ftr__link" href="mailto:{{ e }}">{{ e }}</a>{% endfor %}
+</div>
+{% if biz.hours %}<div class="ftr__col"><p class="ftr__h">Графік</p>{{ m.hours_table('hours hours--compact') }}</div>{% endif %}
+{% if nav %}<div class="ftr__col"><p class="ftr__h">Розділи</p>{{ m.navlist('ftr__nav') }}</div>{% endif %}
+</div>
+{% else %}
+<div class="ftr__line"><p class="ftr__name">{{ biz.name }}</p>{{ m.phones('ftr__link') }}{{ m.social_links() }}</div>
+{% endif %}
+<p class="ftr__copy">© {{ year }} {{ biz.name }}{% if meta.show_demo_note %} · Демонстраційна версія сайту{% endif %}</p>
+</div>
+</footer>

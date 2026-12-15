@@ -1,0 +1,59 @@
+/* Stage 11.6: public demo pages and client feedback (editor block + «Публічні сторінки й відгуки»). */
+.pb-block { display: grid; gap: var(--space-3, 12px); min-width: 0; }
+.pb-state { display: flex; align-items: flex-start; gap: 8px; margin: 0; color: var(--text-dim); overflow-wrap: anywhere; }
+.pb-state.is-on { color: var(--text); }
+.pb-dot { width: 8px; height: 8px; flex: none; margin-top: 0.45em; border-radius: 50%; background: var(--text-faint); }
+.pb-state.is-on .pb-dot { background: var(--success, #34d399); box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18); }
+.pb-note { margin: 0; }
+.pb-link { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+.pb-url, .pb-fb__actions select {
+  min-width: 0; padding: 8px 12px; font: inherit; color: var(--text); background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); transition: border-color 0.18s var(--ease), background 0.18s var(--ease);
+}
+.pb-url { flex: 1 1 240px; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.82rem; }
+.pb-url:focus, .pb-fb__actions select:focus { outline: none; border-color: var(--accent); background: rgba(255, 255, 255, 0.07); }
+.pb-fb__actions select option { background: #12151d; color: var(--text); }
+.pb-link__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pb-actions { flex-wrap: wrap; }
+
+.pb-server__head, .pb-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3, 12px); margin-bottom: var(--space-3, 12px); }
+.pb-server__head h2, .pb-section-head h2 { margin: 0; }
+#pb-server { display: grid; gap: 8px; margin-bottom: var(--space-3, 12px); }
+.pb-address { display: grid; gap: 8px; }
+.pb-address .field { max-width: 560px; }
+.pb-address__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pb-address p { margin: 0; }
+
+.pb-status-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.pb-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 14px; font: inherit; font-size: 0.86rem;
+  color: var(--text-dim); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; cursor: pointer;
+}
+.pb-chip:hover { background: var(--surface-hover); color: var(--text); }
+.pb-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pb-chip[aria-pressed="true"] { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
+.pb-count { font-variant-numeric: tabular-nums; color: var(--text-faint); }
+
+.pb-fb-list, .pb-pages { display: grid; gap: var(--space-3, 12px); }
+.pb-fb, .pb-page { display: grid; gap: 8px; padding: var(--space-3, 12px) var(--space-4, 16px); border: 1px solid var(--border); border-radius: var(--radius, 12px); background: var(--surface-2, transparent); min-width: 0; }
+.pb-fb p, .pb-page p { margin: 0; }
+.pb-fb__head, .pb-page__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
+.pb-fb__lead, .pb-page__title { font-weight: 600; overflow-wrap: anywhere; }
+.pb-fb__when { margin-left: auto; }
+.pb-fb__comment { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pb-fb__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pb-fb__actions select { max-width: 100%; min-height: 36px; }
+.pb-more { margin-top: var(--space-3, 12px); }
+.pb-more[hidden] { display: none; }
+
+@media (max-width: 600px) {
+  .pb-fb__when { margin-left: 0; width: 100%; }
+  .pb-fb__actions > * { flex: 1 1 100%; }
+  .pb-link__actions > * { flex: 1 1 auto; }
+}
+
+/* Stage 12.2: «Надіслати клієнту» in the editor's client tab. */
+.pb-send { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.02); }
+.pb-send__title { margin: 0; font-size: 0.92rem; }
+.pb-send__url { overflow-wrap: anywhere; }
+.pb-send p { margin: 0; }

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Опубліковані демо відкриває окремий публічний сервер — він не має доступу до бази CRM і показує лише статичні сторінки. Відгуки клієнтів із форми на сторінці потрапляють сюди й записуються в історію ліда тільки після твоєї перевірки.</p>
+</section>
+
+{% include "_demo_tabs.html" %}
+
+{% if publishing_hint %}
+<p class="note note--warning" id="pb-upgrade" role="alert">{{ publishing_hint }}</p>
+{% else %}
+<div id="pb-root">
+  <article class="card pb-server" data-reveal aria-labelledby="pb-server-title">
+    <div class="pb-server__head">
+      <h2 id="pb-server-title">Публічний сервер</h2>
+      <button type="button" class="btn btn--ghost btn--sm btn--text" id="pb-refresh">{{ icon('refresh', 14) }}<span>Перевірити й оновити</span></button>
+    </div>
+    <div id="pb-server" aria-live="polite"><p class="small muted">Перевірка…</p></div>
+    <form class="pb-address" id="pb-address" autocomplete="off" novalidate>
+      <label class="field"><span>Адреса для клієнтів (тунель до публічного сервера)</span>
+        <input type="url" id="pb-base" maxlength="300" placeholder="https://назва.trycloudflare.com" inputmode="url"></label>
+      <div class="pb-address__actions">
+        <button type="submit" class="btn btn--primary btn--sm btn--text"><span>Зберегти адресу</span></button>
+        <button type="button" class="btn btn--ghost btn--sm btn--text" id="pb-base-clear"><span>Очистити</span></button>
+      </div>
+      <p class="small faint" id="pb-address-note">Порожньо — посилання відкриваються лише на цьому комп'ютері. Тунель запускай тільки до порту публічного сервера, ніколи — до порту PROSPECT STUDIO (див. README → «Публічні демо»).</p>
+    </form>
+  </article>
+
+  <article class="card" data-reveal aria-labelledby="pb-fb-title">
+    <div class="pb-section-head">
+      <h2 id="pb-fb-title">Відгуки клієнтів</h2>
+      <div class="pb-status-tabs" role="group" aria-label="Стан відгуків" id="pb-fb-tabs">
+        <button type="button" class="pb-chip" data-status="NEW" aria-pressed="true">Нові <span class="pb-count" data-count="NEW">0</span></button>
+        <button type="button" class="pb-chip" data-status="ACCEPTED" aria-pressed="false">Прийняті <span class="pb-count" data-count="ACCEPTED">0</span></button>
+        <button type="button" class="pb-chip" data-status="SPAM" aria-pressed="false">Спам <span class="pb-count" data-count="SPAM">0</span></button>
+      </div>
+    </div>
+    <div id="pb-feedback" aria-live="polite"><p class="small muted">Завантаження…</p></div>
+    <div class="pb-more" id="pb-more" hidden><button type="button" class="btn btn--ghost btn--sm btn--text" id="pb-more-btn"><span>Показати ще</span></button></div>
+  </article>
+
+  <article class="card" data-reveal aria-labelledby="pb-list-title">
+    <h2 id="pb-list-title">Опубліковані сторінки</h2>
+    <div id="pb-list"><p class="small muted">Завантаження…</p></div>
+  </article>
+</div>
+{% endif %}
+<script type="application/json" id="crm-meta">{{ meta_json }}</script>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/crm.css">
+<link rel="stylesheet" href="/static/css/publishing.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/demo-common.js" defer></script>
+<script src="/static/js/demo-publish.js" defer></script>
+<script src="/static/js/demo-public.js" defer></script>
+{% endblock %}

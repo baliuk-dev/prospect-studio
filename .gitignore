@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+storage/*.db
+storage/*.db-shm
+storage/*.db-wal
+storage/logs/
+storage/uploads/
+storage/exports/
+storage/demos/
+storage/backups/
+.ruff_cache/
+
+# Added before the first commit (baseline)
+.claude/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+storage/public_site/
+storage/imports/
+_tools/.tmp-demo-v1/

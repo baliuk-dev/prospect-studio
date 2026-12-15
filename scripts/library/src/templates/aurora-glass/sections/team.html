@@ -1,0 +1,22 @@
+{% import "components/macros.html" as m with context %}
+{% set many = c.members|length > 3 %}
+<div class="ag-masters" data-carousel>
+<div class="ag-wrap ag-masters__top">
+{{ m.head(s, c) }}
+{% if many %}<div class="ag-ctrl"><button type="button" class="ag-round" data-prev aria-label="Попередні учасники команди">{{ icon('arrow-left') }}</button><button type="button" class="ag-round" data-next aria-label="Наступні учасники команди">{{ icon('arrow') }}</button></div>{% endif %}
+</div>
+{% if c.members %}
+<ul class="ag-team{% if many %} ag-team--scroll{% else %} ag-wrap ag-team--n{{ c.members|length }}{% endif %}"{% if many %} data-track tabindex="0" aria-label="{{ c.heading or s.title }}: гортайте стрілками"{% endif %}>
+{% for i in c.members %}
+<li class="ag-master" data-reveal>
+<figure class="ag-capsule ag-master__photo">{% if image(i.photo) %}{{ m.pic(i.photo, i.name, 'ag-capsule__img', i, 'photo') }}{% else %}{{ m.aura('ag-art--capsule') }}<span class="ag-master__mono" aria-hidden="true">{{ i.name|initials }}</span>{% endif %}<span class="ag-capsule__ring" aria-hidden="true"></span></figure>
+<div class="ag-master__body">
+{% if i.role %}<p class="ag-master__role"{{ ed(i, 'role') }}>{{ i.role }}</p>{% endif %}
+{% if i.name %}<h3 class="ag-h3 ag-master__name"{{ ed(i, 'name') }}>{{ i.name }}</h3>{% endif %}
+{% if i.bio %}<p class="ag-master__bio"{{ ed(i, 'bio') }}>{{ i.bio }}</p>{% endif %}
+</div>
+</li>
+{% endfor %}
+</ul>
+{% else %}<div class="ag-wrap">{{ m.ph(s, 'members', '', 'Додайте команду: ім’я, роль і фото (зі згоди)') }}</div>{% endif %}
+</div>

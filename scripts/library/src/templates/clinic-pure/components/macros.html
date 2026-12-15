@@ -1,0 +1,45 @@
+{# clinic-pure: shared pieces. Every value is escaped (autoescape); ed / ea / ei / ep add the
+   visual-editing attributes in the editor only. Placeholders ("Додайте ...") exist only in the
+   editor preview, never on a client page; `text` replaces the generic hint of a content type
+   where this template uses the type for something else (equipment, visit steps). #}
+
+{% macro ph(s, key, cls="", text="") -%}
+{%- set base = placeholder(s, key) -%}
+{%- if base %}<p class="ps-ph cp-ph {{ cls }}" data-ps-field="{{ key }}"{{ ep(s, key) }}>{{ icon('plus') }}<span>{{ text or base }}</span></p>{% endif -%}
+{%- endmacro %}
+
+{% macro head(s, c, ph_text="") -%}
+<header class="cp-head">
+<p class="cp-index" data-reveal="fade"><span class="cp-index__n" aria-hidden="true"></span>{% if c.heading %}<span class="cp-index__t">{{ s.title }}</span>{% endif %}</p>
+<h2 class="cp-h2" data-reveal{{ ed(c, 'heading') }}>{{ c.heading or s.title }}</h2>
+{% if c.lede %}<p class="cp-lede" data-reveal{{ ed(c, 'lede') }}>{{ c.lede }}</p>{% else %}{{ ph(s, 'lede', '', ph_text) }}{% endif %}
+</header>
+{%- endmacro %}
+
+{% macro btn(a, cls="cp-btn--solid") -%}
+{%- set r = action(a) -%}
+{%- if r and r.href %}<a class="cp-btn {{ cls }}" href="{{ r.href }}"{% if r.external %} target="_blank" rel="noopener noreferrer"{% endif %}{{ ea(a) }}>{% if r.icon %}{{ icon(r.icon) }}{% endif %}<span{{ ed(a, 'label') }}>{{ r.label }}</span></a>
+{%- elif r and r.missing %}<span class="ps-ph cp-ph cp-ph--btn"{{ ea(a) }}>{{ r.missing }}</span>{% endif -%}
+{%- endmacro %}
+
+{% macro pic(id, alt, cls, own, key, s=None, eager=False) -%}
+{%- set im = image(id) -%}
+{%- if im %}<img class="{{ cls }}" src="{{ im.url }}" alt="{{ alt }}"{% if im.width and im.height %} width="{{ im.width }}" height="{{ im.height }}"{% endif %} loading="{{ 'eager' if eager else 'lazy' }}" decoding="async"{{ ei(own, key) }}>
+{%- elif s is not none %}{{ ph(s, key, 'cp-ph--img') }}{% endif -%}
+{%- endmacro %}
+
+{% macro meta(i) -%}
+{%- if i.duration or i.price %}<dl class="cp-meta">{% if i.duration %}<div><dt>Тривалість</dt><dd{{ ed(i, 'duration') }}>{{ i.duration }}</dd></div>{% endif %}{% if i.price %}<div><dt>Вартість</dt><dd{{ ed(i, 'price') }}>{{ i.price }}</dd></div>{% endif %}</dl>{% endif -%}
+{%- endmacro %}
+
+{% macro phones(cls="") -%}
+{%- for p in biz.phones %}<a class="{{ cls }}" href="tel:{{ p }}">{{ p|phone }}</a>{% endfor -%}
+{%- endmacro %}
+
+{% macro socials(cls="cp-socials") -%}
+{%- if biz.socials %}<ul class="{{ cls }}">{% for so in biz.socials %}<li><a href="{{ so.url }}" target="_blank" rel="noopener noreferrer">{{ icon(so.platform if so.platform in platform_icons else 'link') }}<span>{{ so.label or platform_labels[so.platform] }}</span></a></li>{% endfor %}</ul>{% endif -%}
+{%- endmacro %}
+
+{% macro hours(cls="cp-hours") -%}
+{%- if biz.hours %}<dl class="{{ cls }}">{% for row in biz.hours %}<div><dt>{{ row.days or 'Графік' }}</dt><dd>{{ row.time }}</dd></div>{% endfor %}</dl>{% endif -%}
+{%- endmacro %}

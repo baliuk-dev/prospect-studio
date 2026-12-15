@@ -1,0 +1,18 @@
+{% import "components/macros.html" as m with context %}
+{% set a = action(c.primary) %}{% set b = action(c.secondary) %}
+<div class="nc-wrap">
+<article class="nc-ticket" data-reveal>
+<div class="nc-ticket__main">
+<p class="nc-kicker"><span class="nc-num" aria-hidden="true"></span><span class="nc-kicker__txt">Квиток</span></p>
+<h2 class="nc-h2"{{ ed(c, 'heading') }}>{{ c.heading or s.title }}</h2>
+{% if c.lede %}<p class="nc-lede"{{ ed(c, 'lede') }}>{{ c.lede }}</p>{% else %}{{ m.ph(s, 'lede') }}{% endif %}
+{% if c.note %}<div class="nc-prose nc-ticket__note"{{ ed(c, 'note') }}>{{ c.note|paras }}</div>{% else %}{{ m.ph(s, 'note') }}{% endif %}
+</div>
+<div class="nc-ticket__stub">
+<p class="nc-ticket__admit" aria-hidden="true">Admit one</p>
+{% if a or b %}<div class="nc-actions nc-actions--stack">{{ m.btn(c.primary, 'nc-btn--light') }}{{ m.btn(c.secondary, 'nc-btn--line') }}</div>{% else %}{{ m.ph(s, 'channels') }}{% endif %}
+{% if biz.phones %}<p class="nc-ticket__phones">{{ m.phones('nc-ticket__phone') }}</p>{% endif %}
+<p class="nc-ticket__code" aria-hidden="true"></p>
+</div>
+</article>
+</div>

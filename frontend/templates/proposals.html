@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block topbar_actions %}
+{% if stage115 %}<button type="button" class="btn btn--primary btn--text" id="pr-new">{{ icon('plus', 16) }}<span>Нова пропозиція</span></button>{% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Комерційна пропозиція — документ для клієнта з номером, послугами, цінами, знижкою й умовами. Склади її з каталогу послуг, роздрукуй або збережи в PDF і надішли клієнту. Статус пропозиції рухає угоду й CRM-статус ліда: «Надіслана» → «Переговори», «Прийнята» → «Клієнт».</p>
+</section>
+
+{% include "_sales_tabs.html" %}
+
+{% if upgrade_hint %}
+<p class="note note--warning" id="pr-upgrade">{{ upgrade_hint }}</p>
+{% else %}
+<article class="card" id="pr-root" data-reveal>
+  <div class="sl-toolbar">
+    <div class="sl-chips" id="pr-filter" role="group" aria-label="Статус пропозиції"></div>
+    <input type="search" class="sl-search" id="pr-q" maxlength="200" placeholder="Номер, назва або клієнт" aria-label="Пошук пропозицій" autocomplete="off">
+  </div>
+  <div class="lf-table-wrap">
+    <table class="lf-table sl-table">
+      <thead><tr><th>Номер</th><th>Клієнт і назва</th><th class="sl-num">Сума</th><th>Статус</th><th>Дійсна до</th><th>Змінено</th></tr></thead>
+      <tbody id="pr-rows"><tr><td colspan="6" class="muted small">Завантаження…</td></tr></tbody>
+    </table>
+  </div>
+  <div class="form__actions"><button type="button" class="btn btn--ghost btn--sm btn--text" id="pr-more" hidden><span>Показати ще</span></button><span class="muted small" id="pr-total"></span></div>
+</article>
+{% endif %}
+
+<dialog class="dialog sl-dialog" id="pr-dialog" aria-labelledby="pr-dialog-title">
+  <form class="form" id="pr-form" method="dialog" novalidate>
+    <h2 id="pr-dialog-title">Нова комерційна пропозиція</h2>
+    <div class="field sl-lead-pick">
+      <label for="pr-lead-q">Клієнт (лід)</label>
+      <input type="search" id="pr-lead-q" maxlength="200" placeholder="Почни вводити назву бізнесу" autocomplete="off">
+      <ul class="sl-lead-results" id="pr-lead-results" role="listbox" aria-label="Знайдені ліди"></ul>
+      <p class="small" id="pr-lead-picked" hidden></p>
+    </div>
+    <fieldset class="field">
+      <legend class="small">Послуги з каталогу (можна змінити потім)</legend>
+      <div class="sl-pick-list" id="pr-services"><p class="muted small">Завантаження…</p></div>
+    </fieldset>
+    <label class="field"><span>Валюта</span><select id="pr-currency"></select></label>
+    <p class="note note--warning" id="pr-dialog-error" hidden></p>
+    <div class="form__actions">
+      <button type="submit" class="btn btn--primary btn--text" id="pr-create" disabled><span>Створити чернетку</span></button>
+      <button type="button" class="btn btn--ghost btn--text" id="pr-cancel"><span>Скасувати</span></button>
+    </div>
+  </form>
+</dialog>
+
+<script type="application/json" id="crm-meta">{{ meta_json }}</script>
+<script type="application/json" id="sales-meta">{{ sales_meta_json }}</script>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/crm.css">
+<link rel="stylesheet" href="/static/css/sales.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/sales-common.js" defer></script>
+<script src="/static/js/proposals.js" defer></script>
+{% endblock %}

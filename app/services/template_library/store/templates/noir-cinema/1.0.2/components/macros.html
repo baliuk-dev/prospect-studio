@@ -1,0 +1,40 @@
+{# noir-cinema: shared pieces. Every value is escaped (autoescape); ed / ea / ei / ep add the
+   visual-editing attributes in the editor only. Placeholders ("Додайте ...") exist only in
+   the editor preview, never on a client page. #}
+
+{% macro ph(s, key, cls="") -%}
+{%- set text = placeholder(s, key) -%}
+{%- if text %}<p class="ps-ph nc-ph {{ cls }}" data-ps-field="{{ key }}"{{ ep(s, key) }}>{{ icon('plus') }}<span>{{ text }}</span></p>{% endif -%}
+{%- endmacro %}
+
+{% macro head(s, c, kicker="") -%}
+<header class="nc-head">
+<p class="nc-kicker" data-reveal="fade"><span class="nc-num" aria-hidden="true"></span>{% if kicker %}<span class="nc-kicker__txt">{{ kicker }}</span>{% endif %}</p>
+<h2 class="nc-h2" data-reveal="mask"{{ ed(c, 'heading') }}>{{ c.heading or s.title }}</h2>
+{% if c.lede %}<p class="nc-lede" data-reveal{{ ed(c, 'lede') }}>{{ c.lede }}</p>{% else %}{{ ph(s, 'lede') }}{% endif %}
+</header>
+{%- endmacro %}
+
+{% macro btn(a, cls="nc-btn--light") -%}
+{%- set r = action(a) -%}
+{%- if r and r.href %}<a class="nc-btn {{ cls }}" href="{{ r.href }}"{% if r.external %} target="_blank" rel="noopener noreferrer"{% endif %}{{ ea(a) }}>{% if r.icon %}{{ icon(r.icon) }}{% endif %}<span{{ ed(a, 'label') }}>{{ r.label }}</span></a>
+{%- elif r and r.missing %}<span class="ps-ph nc-ph nc-ph--btn"{{ ea(a) }}>{{ r.missing }}</span>{% endif -%}
+{%- endmacro %}
+
+{% macro pic(id, alt, cls, own, key, s=None, eager=False) -%}
+{%- set im = image(id) -%}
+{%- if im %}<img class="{{ cls }}" src="{{ im.url }}" alt="{{ alt }}"{% if im.width and im.height %} width="{{ im.width }}" height="{{ im.height }}"{% endif %} loading="{{ 'eager' if eager else 'lazy' }}" decoding="async"{{ ei(own, key) }}>
+{%- elif s is not none %}{{ ph(s, key, 'nc-ph--img') }}{% endif -%}
+{%- endmacro %}
+
+{% macro phones(cls="") -%}
+{%- for p in biz.phones %}<a class="{{ cls }}" href="tel:{{ p }}">{{ p|phone }}</a>{% endfor -%}
+{%- endmacro %}
+
+{% macro socials(cls="nc-socials") -%}
+{%- if biz.socials %}<ul class="{{ cls }}">{% for so in biz.socials %}<li><a href="{{ so.url }}" target="_blank" rel="noopener noreferrer">{{ icon(so.platform if so.platform in platform_icons else 'link') }}<span>{{ so.label or platform_labels[so.platform] }}</span></a></li>{% endfor %}</ul>{% endif -%}
+{%- endmacro %}
+
+{% macro hours(cls="nc-hours") -%}
+{%- if biz.hours %}<dl class="{{ cls }}">{% for row in biz.hours %}<div><dt>{{ row.days or 'Графік' }}</dt><dd>{{ row.time }}</dd></div>{% endfor %}</dl>{% endif -%}
+{%- endmacro %}

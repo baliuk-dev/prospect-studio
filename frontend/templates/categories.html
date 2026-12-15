@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block topbar_actions %}
+<button type="button" class="btn btn--primary btn--text btn--collapse" data-add title="Додати категорію" aria-label="Додати категорію">
+  {{ icon('plus', 16) }}<span>Додати категорію</span>
+</button>
+{% endblock %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Категорії визначають, що саме шукати. Бізнес підходить до категорії, якщо збігається хоча б один тег. Пошукові фрази допоможуть джерелам, які шукають за назвою.</p>
+</section>
+
+{% include "_settings_tabs.html" %}
+
+<div class="cat-list" id="cat-list"><p class="muted">Завантаження…</p></div>
+
+<dialog class="dialog" id="cat-dialog">
+  <form id="cat-form" class="form" novalidate>
+    <h2 id="cat-dialog-title">Нова категорія</h2>
+    <label class="field">
+      <span>Назва</span>
+      <input type="text" id="cat-name" maxlength="120" required>
+    </label>
+    <label class="field">
+      <span>Теги OpenStreetMap (по одному в рядку)</span>
+      <textarea id="cat-tags" rows="5" placeholder="amenity=cafe&#10;shop=*"></textarea>
+      <small class="muted">Формат ключ=значення. Знак * означає будь-яке значення.</small>
+    </label>
+    <label class="field">
+      <span>Пошукові фрази (по одній в рядку)</span>
+      <textarea id="cat-phrases" rows="4" placeholder="кафе&#10;cafe"></textarea>
+    </label>
+    <p class="note note--warning" id="cat-error" hidden></p>
+    <div class="form__actions">
+      <button type="submit" class="btn btn--primary btn--text" id="cat-save"><span>Зберегти</span></button>
+      <button type="button" class="btn btn--ghost btn--text" data-cancel><span>Скасувати</span></button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/categories.js" defer></script>
+{% endblock %}
+

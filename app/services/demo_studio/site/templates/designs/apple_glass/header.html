@@ -1,0 +1,11 @@
+{% import "macros.html" as m with context %}
+<header class="hdr gl-hdr" data-header>
+<div class="gl-hdr__bar">
+<a class="brand" href="#top"><span class="gl-dot" aria-hidden="true"></span>{{ biz.name }}</a>
+<nav class="nav" id="site-nav" aria-label="Розділи сайту">
+{{ m.navlist() }}
+{{ m.header_btn('btn--primary nav__cta') }}
+</nav>
+<div class="hdr__end">{{ m.header_btn() }}{{ m.burger() }}</div>
+</div>
+</header>

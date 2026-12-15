@@ -1,0 +1,8 @@
+aurora-glass 1.1.0 — шаблон PROSPECT STUDIO (технологічний бренд, студія).
+Розмітка, стилі, скрипти й анімації — власна робота PROSPECT STUDIO.
+images/glass-poster.webp — процедурна графіка (scripts/library/make_art.py aurora, seed 2026),
+та сама, що в 1.0.0: жодних фотографій чи сторонніх зображень. Аура, зерно, орбіти, промені — CSS.
+3D-сцена glass (скло з переломленням) — процедурна: геометрія й шейдери PROSPECT STUDIO
+у пакеті vendor three 0.187.1 (шум у шейдері — simplex noise Ashima Arts / Stefan Gustavson, MIT).
+Шрифти Unbounded і Manrope (SIL OFL 1.1) та Three.js (MIT) — окремі пакети бібліотеки
+з власними ліцензіями.

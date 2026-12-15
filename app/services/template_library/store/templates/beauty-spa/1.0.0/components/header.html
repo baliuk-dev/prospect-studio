@@ -1,0 +1,25 @@
+{% import "components/macros.html" as m with context %}
+{% set booking = sections|selectattr('type', 'equalto', 'booking')|first %}
+{% set where = place_text(biz) %}
+<header class="bs-header" data-header>
+<div class="bs-header__in">
+<button class="bs-menu" type="button" aria-controls="bs-nav" aria-expanded="false" data-menu-toggle><span class="bs-menu__icon" aria-hidden="true"><i></i><i></i></span><span class="bs-menu__label">Меню</span></button>
+<a class="bs-brand" href="#top">{{ biz.name }}</a>
+<div class="bs-header__end">
+{% if biz.phones %}<a class="bs-header__tel" href="tel:{{ biz.phones[0] }}">{{ icon('phone') }}<span>{{ biz.phones[0]|phone }}</span></a>{% endif %}
+{% if booking %}<a class="bs-btn bs-btn--solid bs-btn--sm bs-header__cta" href="#{{ booking.id }}">Записатися</a>{% endif %}
+</div>
+</div>
+<nav class="bs-nav" id="bs-nav" aria-label="Меню сайту">
+<div class="bs-nav__in">
+<ol class="bs-nav__list">{% for s in nav %}<li><a href="#{{ s.id }}"><span class="bs-nav__n" aria-hidden="true">{{ '%02d' % loop.index }}</span><span class="bs-nav__t">{{ s.title }}</span></a></li>{% endfor %}</ol>
+<div class="bs-nav__aside">
+<p class="bs-nav__name">{{ biz.name }}</p>
+{% if where %}<p class="bs-nav__addr">{{ where }}</p>{% endif %}
+{% if biz.phones %}<p class="bs-nav__phones">{{ m.phones('bs-nav__tel') }}</p>{% endif %}
+{{ m.hours('bs-hours bs-hours--nav') }}
+{% if booking %}<a class="bs-btn bs-btn--solid" href="#{{ booking.id }}"><span>Записатися</span>{{ icon('arrow') }}</a>{% endif %}
+</div>
+</div>
+</nav>
+</header>

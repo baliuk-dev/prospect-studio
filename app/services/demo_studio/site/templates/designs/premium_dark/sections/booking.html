@@ -1,0 +1,15 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+{% set a = action(c.primary) %}{% set b = action(c.secondary) %}
+<div class="wrap">
+<div class="pd-booking rv">
+<div class="pd-booking__frame">
+<div class="pd-orn" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+{{ m.head(s, c, cls='pd-head') }}
+{% if c.note %}<div class="prose pd-booking__note"{{ ed(c, 'note') }}>{{ c.note|paras }}</div>{% else %}{{ m.ph(s, 'note') }}{% endif %}
+{% if a or b %}{{ m.btns(c.primary, c.secondary, 'pd-booking__actions') }}{% else %}{{ m.ph(s, 'channels') }}{% endif %}
+{% if biz.phones %}<p class="pd-booking__phones">{{ m.phones('pd-booking__phone') }}</p>{% endif %}
+{% if biz.hours %}{{ m.hours_table('hours pd-hours') }}{% endif %}
+</div>
+</div>
+</div>

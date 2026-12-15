@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, badge %}
+
+{% block content %}
+<section class="page-head page-head--compact" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted small">Персональні налаштування CRM: інтерфейс, контакт із клієнтом, оцінка лідів, довідники й резервні копії.</p>
+</section>
+
+{% include "_settings_tabs.html" %}
+
+<div class="st-general">
+  <nav class="st-hub" aria-label="Розділи налаштувань — коротко">
+    <div class="st-hub__item">
+      <a href="/settings/profile"><strong>Контакт із клієнтом</strong></a>
+      <span>Мої дані для підпису, шаблони повідомлень і скриптів, аргументи й заперечення.</span>
+      <small><a href="/settings/profile">Мої дані</a> · <a href="/settings/templates">Шаблони</a> · <a href="/settings/arguments">Аргументи</a></small>
+    </div>
+    <div class="st-hub__item">
+      <a href="/settings/scoring"><strong>Оцінка лідів</strong></a>
+      <span>Ваги факторів, штрафи, межі груп і цінність ніш для балу 0–100.</span>
+      <small><a href="/settings/scoring">Правила оцінки</a></small>
+    </div>
+    <div class="st-hub__item">
+      <a href="/settings/categories"><strong>Довідники</strong></a>
+      <span>Категорії бізнесу для пошуку й довідник населених пунктів КАТОТТГ.</span>
+      <small><a href="/settings/categories">Категорії</a> · <a href="/settings/geography">Географія</a></small>
+    </div>
+    <div class="st-hub__item">
+      <a href="/settings/backups"><strong>Резервні копії</strong></a>
+      <span>Копія бази й фото одним файлом, автоматичні копії, відновлення.</span>
+      <small><a href="/settings/backups">Копії й відновлення</a></small>
+    </div>
+  </nav>
+
+  <div class="st-row">
+    <article class="card" data-reveal>
+      <h2 class="card__title">Інтерфейс</h2>
+      <label class="toggle-row" for="ui-animations">
+        <span class="toggle-row__text">
+          <strong>Анімації інтерфейсу</strong>
+          <span class="muted small">Плавна поява блоків і лічильників. Вимкни, якщо інтерфейс працює повільно.</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="ui-animations" {% if ui.animations %}checked{% endif %}>
+          <span class="switch__track"></span>
+        </span>
+      </label>
+      <p class="muted small">Зміни зберігаються в базі автоматично.</p>
+    </article>
+
+    <article class="card" data-reveal>
+      <h2 class="card__title">Налаштування в інших розділах</h2>
+      <ul class="st-elsewhere">
+        <li><a href="/proposals/services#sv-settings-card"><strong>Комерційні пропозиції</strong><span>Курси валют, податок, термін дії, тексти нової КП</span><em>Продажі → Послуги</em></a></li>
+        <li><a href="/demo-studio/public"><strong>Публікація демо</strong><span>Адреса публічного сервера, опубліковані демо й відгуки</span><em>Demo Studio → Публічні</em></a></li>
+        <li><a href="/reports/analytics#an-goals-title"><strong>Цілі на місяць</strong><span>Плани для аналітики продажів</span><em>Звіти → Аналітика</em></a></li>
+      </ul>
+    </article>
+  </div>
+
+  <details class="card st-diag" id="st-diag"{% if info.migrations != 'applied' %} open{% endif %}>
+    <summary>
+      <span class="st-diag__title">Діагностика системи</span>
+      <span class="st-diag__meta">
+        <span>Версія {{ info.version }}</span>
+        <span>Міграції:
+          {% if info.migrations == 'applied' %}{{ badge('Застосовані', 'success') }}
+          {% elif info.migrations == 'not_applied' %}{{ badge('Не застосовані', 'warning') }}
+          {% else %}{{ badge('Невідомо', 'danger') }}{% endif %}</span>
+      </span>
+    </summary>
+    <div class="st-diag__body">
+      <dl class="facts">
+        <div class="facts__row"><dt>Версія</dt><dd>{{ info.version }}</dd></div>
+        <div class="facts__row">
+          <dt>Міграції</dt>
+          <dd>
+            {% if info.migrations == 'applied' %}{{ badge('Застосовані', 'success') }}
+            {% elif info.migrations == 'not_applied' %}{{ badge('Не застосовані', 'warning') }}
+            {% else %}{{ badge('Невідомо', 'danger') }}{% endif %}
+            <span class="muted small">{{ info.revision or '—' }}</span>
+          </dd>
+        </div>
+        <div class="facts__row"><dt>База даних</dt><dd class="path">{{ info.database_url }}</dd></div>
+        <div class="facts__row"><dt>Розмір бази</dt><dd>{{ info.db_size_bytes|filesize }}</dd></div>
+        <div class="facts__row"><dt>Сховище файлів</dt><dd class="path">{{ info.storage_dir }}</dd></div>
+        <div class="facts__row"><dt>Журнали</dt><dd class="path">{{ info.log_dir }}</dd></div>
+      </dl>
+      <p class="muted small">Шляхи змінюються через файл <code>.env</code> (див. <code>.env.example</code>).</p>
+    </div>
+  </details>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/settings.js" defer></script>
+{% endblock %}

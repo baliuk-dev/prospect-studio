@@ -1,0 +1,20 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+{% set shots = c.images | selectattr('image') | list %}
+<div class="wrap">
+{{ m.head(s, c) }}
+{% if shots %}
+{% if s.variant == 'carousel' %}
+<div class="carousel" data-carousel>
+<div class="carousel__track" data-track tabindex="0" aria-label="{{ c.heading or s.title }}">
+{% for g in shots %}{% if image(g.image) %}<figure class="shot rv hv"><div class="shot__img">{{ m.pic(g.image, g.alt or g.caption or c.heading or s.title, own=g, fk='image') }}</div>{% if g.caption %}<figcaption{{ ed(g, 'caption') }}>{{ g.caption }}</figcaption>{% endif %}</figure>{% else %}{{ m.img_missing(s, g.image, own=g, fk='image') }}{% endif %}{% endfor %}
+</div>
+<div class="carousel__nav"><button type="button" class="round-btn" data-prev aria-label="Попередні фото">{{ icon('arrow-left') }}</button><button type="button" class="round-btn" data-next aria-label="Наступні фото">{{ icon('arrow') }}</button></div>
+</div>
+{% else %}
+<div class="gallery gallery--{{ s.variant }}">
+{% for g in shots %}{% if image(g.image) %}<figure class="shot rv hv"><div class="shot__img">{{ m.pic(g.image, g.alt or g.caption or c.heading or s.title, own=g, fk='image') }}</div>{% if g.caption %}<figcaption{{ ed(g, 'caption') }}>{{ g.caption }}</figcaption>{% endif %}</figure>{% else %}{{ m.img_missing(s, g.image, own=g, fk='image') }}{% endif %}{% endfor %}
+</div>
+{% endif %}
+{% else %}{{ m.empty(s, 'images', 3, 'img') }}{% endif %}
+</div>

@@ -1,0 +1,16 @@
+{% import "components/macros.html" as m with context %}
+{% set where = place_text(biz) %}
+<div class="ag-wrap ag-contacts">
+{{ m.head(s, c, '', 'ag-head--split') }}
+<div class="ag-contacts__grid">
+<div class="ag-tiles">
+<div class="ag-glass ag-tile" data-reveal><span class="ag-orb">{{ icon('map') }}</span><h3 class="ag-tile__h">Адреса</h3>{% if where %}<p class="ag-tile__v">{{ where }}</p>{% if c.show_map and map_url %}<a class="ag-link" href="{{ map_url }}" target="_blank" rel="noopener noreferrer"><span>Відкрити на мапі</span>{{ icon('arrow-up-right') }}</a>{% endif %}{% else %}{{ m.ph(s, 'address') }}{% endif %}</div>
+<div class="ag-glass ag-tile" data-reveal><span class="ag-orb">{{ icon('phone') }}</span><h3 class="ag-tile__h">Телефон</h3>{% if biz.phones %}<p class="ag-tile__v ag-tile__list">{{ m.phones('ag-tile__tel') }}</p>{% else %}{{ m.ph(s, 'phone') }}{% endif %}</div>
+{% if biz.emails %}<div class="ag-glass ag-tile" data-reveal><span class="ag-orb">{{ icon('mail') }}</span><h3 class="ag-tile__h">E-mail</h3><p class="ag-tile__v ag-tile__list">{% for e in biz.emails %}<a href="mailto:{{ e }}">{{ e }}</a>{% endfor %}</p></div>{% endif %}
+{% if c.show_hours %}<div class="ag-glass ag-tile ag-tile--hours" data-reveal><span class="ag-orb">{{ icon('clock') }}</span><h3 class="ag-tile__h">Графік роботи</h3>{% if biz.hours %}{{ m.hours() }}{% if biz.hours_source %}<small class="ag-tile__src">За даними {{ biz.hours_source }}</small>{% endif %}{% else %}{{ m.ph(s, 'hours') }}{% endif %}</div>{% endif %}
+{% if c.show_socials and biz.socials %}<div class="ag-glass ag-tile" data-reveal><span class="ag-orb">{{ icon('chat') }}</span><h3 class="ag-tile__h">Соцмережі</h3>{{ m.socials() }}</div>{% endif %}
+</div>
+<div class="ag-locus" aria-hidden="true"><span class="ag-locus__aura"></span><span class="ag-locus__orbit"></span><span class="ag-locus__orbit ag-locus__orbit--2"></span><span class="ag-locus__pin">{{ icon('map') }}</span>{% if biz.lat is not none and biz.lon is not none %}<span class="ag-locus__coords">{{ '%.4f' % biz.lat }}° N · {{ '%.4f' % biz.lon }}° E</span>{% endif %}</div>
+</div>
+{% if c.note %}<p class="ag-note" data-reveal="fade"{{ ed(c, 'note') }}>{{ c.note }}</p>{% endif %}
+</div>

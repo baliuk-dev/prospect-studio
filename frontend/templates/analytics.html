@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Шлях лідів від пошуку до клієнта, результативність каналів, прогноз угод і цілі на місяць. Усі числа рахуються сервером із бази даних на момент запиту.</p>
+</section>
+
+{% include "_reports_tabs.html" %}
+
+{% if analytics_hint %}
+<p class="note note--warning" id="an-upgrade" role="alert">{{ analytics_hint }}</p>
+{% else %}
+<article class="card rp-filters-card" data-reveal>
+  <form class="rp-filters" id="an-filters" autocomplete="off">
+    <div class="rp-period" role="group" aria-label="Період">
+      <span class="rp-period__label">Період</span>
+      <div class="rp-period__chips" id="an-period-chips"></div>
+      <div class="rp-period__custom" id="an-custom" hidden>
+        <label class="field"><span>Від</span><input type="date" name="date_from" id="an-date-from" min="2000-01-01" max="2100-12-31"></label>
+        <label class="field"><span>До (включно)</span><input type="date" name="date_to" id="an-date-to" min="2000-01-01" max="2100-12-31"></label>
+      </div>
+    </div>
+    <div class="rp-filters__grid">
+      <label class="field"><span>Область</span><select name="region" id="an-region"><option value="">Усі області</option></select></label>
+      <label class="field"><span>Місто</span><select name="city" id="an-city"><option value="">Усі міста</option></select></label>
+      <label class="field"><span>Категорія</span><select name="category_id" id="an-category"></select></label>
+      <div class="rp-filters__actions">
+        <button type="button" class="btn btn--ghost btn--sm btn--text" id="an-reset"><span>Скинути фільтри</span></button>
+      </div>
+    </div>
+  </form>
+  <p class="rp-applied small" id="an-applied" aria-live="polite"></p>
+</article>
+
+<div id="an-state" aria-live="polite"></div>
+
+<div class="rp-report an-report" id="an-report" hidden>
+  <article class="card rp-section an-goals-card" aria-labelledby="an-goals-title">
+    <header class="rp-section__head">
+      <div><h2 class="card__title" id="an-goals-title">Цілі на місяць</h2><p class="muted small" id="an-goals-sub"></p></div>
+      <button type="button" class="btn btn--ghost btn--sm btn--text" id="an-goals-edit" aria-expanded="false" aria-controls="an-goals-form">{{ icon('sliders', 14) }}<span>Змінити цілі</span></button>
+    </header>
+    <form class="an-goals__form" id="an-goals-form" hidden novalidate autocomplete="off">
+      <div class="an-goals__fields">
+        <label class="field"><span>Ліди, з якими був контакт</span><input type="number" name="contacts" min="0" max="1000000" step="1" inputmode="numeric"></label>
+        <label class="field"><span>Створені демо</span><input type="number" name="demos" min="0" max="1000000" step="1" inputmode="numeric"></label>
+        <label class="field"><span>Надіслані КП</span><input type="number" name="proposals" min="0" max="1000000" step="1" inputmode="numeric"></label>
+        <label class="field"><span>Нові клієнти</span><input type="number" name="clients" min="0" max="1000000" step="1" inputmode="numeric"></label>
+        <label class="field"><span id="an-revenue-label">Виграні угоди, сума</span><input type="number" name="revenue" min="0" step="1" inputmode="numeric"></label>
+      </div>
+      <p class="small faint">Порожнє поле — без цілі. Сума — цілими одиницями основної валюти пропозицій.</p>
+      <div class="form__actions">
+        <button type="submit" class="btn btn--primary btn--sm btn--text"><span>Зберегти цілі</span></button>
+        <button type="button" class="btn btn--ghost btn--sm btn--text" id="an-goals-cancel"><span>Скасувати</span></button>
+      </div>
+    </form>
+    <div id="an-goals" data-body></div>
+  </article>
+
+  <article class="card rp-section" aria-labelledby="an-funnel-title">
+    <header class="rp-section__head">
+      <div><h2 class="card__title" id="an-funnel-title">Воронка: від пошуку до клієнта</h2><p class="muted small">Ліди, додані за період, і куди вони дійшли станом на зараз</p></div>
+    </header>
+    <div id="an-funnel" data-body></div>
+  </article>
+
+  <article class="card rp-section" aria-labelledby="an-channels-title">
+    <header class="rp-section__head">
+      <div><h2 class="card__title" id="an-channels-title">Канали контакту</h2><p class="muted small">Взаємодії за період (без нотаток)</p></div>
+    </header>
+    <div id="an-channels" data-body></div>
+    <h3 class="rp-sub">Результати взаємодій</h3>
+    <div id="an-outcomes"></div>
+  </article>
+
+  <article class="card rp-section" aria-labelledby="an-forecast-title">
+    <header class="rp-section__head">
+      <div><h2 class="card__title" id="an-forecast-title">Прогноз продажів</h2><p class="muted small" id="an-forecast-sub">Відкриті угоди за очікуваною датою закриття</p></div>
+    </header>
+    <div id="an-forecast" data-body></div>
+  </article>
+
+  <article class="card rp-notes">
+    <h2 class="card__title">Як рахуються показники</h2>
+    <ul class="rp-notes__list small muted" id="an-notes"></ul>
+    <p class="small faint" id="an-generated"></p>
+  </article>
+</div>
+{% endif %}
+
+<script type="application/json" id="crm-meta">{{ meta_json }}</script>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/crm.css">
+<link rel="stylesheet" href="/static/css/reports.css">
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/analytics.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/charts.js" defer></script>
+<script src="/static/js/sales-common.js" defer></script>
+<script src="/static/js/analytics.js" defer></script>
+{% endblock %}

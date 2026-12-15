@@ -1,0 +1,45 @@
+{
+ "format": "ps-shared/1",
+ "kind": "engine",
+ "id": "core",
+ "version": "1.0.0",
+ "status": "released",
+ "title": "Рушій анімацій і 3D PROSPECT STUDIO",
+ "license": "own",
+ "license_file": "licenses/LICENSE.txt",
+ "source": "PROSPECT STUDIO (scripts/library/src/engine)",
+ "entry": [
+  "files/engine.css",
+  "files/motion.js",
+  "files/scene-loader.js"
+ ],
+ "requires": [
+  {
+   "kind": "vendor",
+   "id": "three",
+   "version": "0.187.0"
+  }
+ ],
+ "files": {
+  "files/engine.css": {
+   "sha256": "b2ae817cad8e03bcae6a852663391a1f884919d922702461a2a237b91640a217",
+   "size": 3194,
+   "role": "render"
+  },
+  "files/motion.js": {
+   "sha256": "b2bba16e9d9568a5f0ea10bfa79568c933440a7359f4b8375c7ccba88535a56c",
+   "size": 2920,
+   "role": "render"
+  },
+  "files/scene-loader.js": {
+   "sha256": "752eb604a02193ebf52753bb7deb7390ee917a97fb1b656d1e815dcd9b792c34",
+   "size": 5676,
+   "role": "render"
+  },
+  "licenses/LICENSE.txt": {
+   "sha256": "c7cb2ad11bda2b834e65abc187748958d4d0d0b0c1db814db98b67f39d20c38b",
+   "size": 137,
+   "role": "license"
+  }
+ }
+}

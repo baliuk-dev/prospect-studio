@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Аргументи й відповіді на заперечення за нішами. Картка ліда показує в «Брифі перед контактом» спершу аргументи його ніші, потім загальні.</p>
+</section>
+
+{% include "_settings_tabs.html" %}
+
+{% if upgrade_hint %}<p class="note note--warning" id="ar-upgrade">{{ upgrade_hint }}</p>{% endif %}
+
+<div class="cm-page" id="ar-root"{% if not stage113 %} hidden{% endif %}>
+  <article class="card" data-reveal>
+    <div class="lf-head">
+      <h2 class="card__title">Бібліотека<span class="lc-count" id="ar-count"></span></h2>
+      <div class="cm-tools">
+        <label class="field field--inline"><span>Ніша</span><select id="ar-filter"><option value="">Усі</option><option value="common">Загальні (для всіх ніш)</option></select></label>
+        <button type="button" class="btn btn--primary btn--sm btn--text" id="ar-new">{{ icon('plus', 16) }}<span>Додати</span></button>
+      </div>
+    </div>
+    <form class="form cm-editor" id="ar-form" hidden novalidate>
+      <div class="grid grid--two">
+        <label class="field"><span>Тип</span><select name="kind"><option value="ARGUMENT">Аргумент</option><option value="OBJECTION">Заперечення клієнта</option></select></label>
+        <label class="field"><span>Ніша</span><select name="category_id" id="ar-category"><option value="">Усі ніші</option></select></label>
+      </div>
+      <label class="field"><span id="ar-title-label">Аргумент</span><input name="title" maxlength="200" required></label>
+      <label class="field"><span id="ar-body-label">Як сказати</span><textarea class="is-plain" name="body" rows="4" maxlength="3000" required></textarea></label>
+      <label class="check"><input type="checkbox" name="is_active" checked><span>Показувати в брифі</span></label>
+      <div class="form__actions">
+        <button type="submit" class="btn btn--primary btn--sm btn--text"><span>Зберегти</span></button>
+        <button type="button" class="btn btn--ghost btn--sm btn--text" id="ar-cancel"><span>Скасувати</span></button>
+      </div>
+    </form>
+    <div class="cm-groups" id="ar-list"><p class="muted small">Завантаження…</p></div>
+  </article>
+</div>
+<script type="application/json" id="crm-meta">{{ meta_json }}</script>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/crm.css">
+<link rel="stylesheet" href="/static/css/comms.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/settings-arguments.js" defer></script>
+{% endblock %}

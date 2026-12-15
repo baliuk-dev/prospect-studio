@@ -1,0 +1,8 @@
+<footer class="nc-footer">
+<p class="nc-fin" data-reveal="mask" aria-hidden="true">Кінець</p>
+<div class="nc-footer__row">
+<p class="nc-footer__name">© {{ year }} {{ biz.name }}{% if biz.city %} · {{ biz.city }}{% endif %}</p>
+{% if nav %}<ul class="nc-footer__nav">{% for s in nav %}<li><a href="#{{ s.id }}">{{ s.title }}</a></li>{% endfor %}</ul>{% endif %}
+<a class="nc-footer__top" href="#top">Повернутися на початок</a>
+</div>
+</footer>

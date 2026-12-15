@@ -1,0 +1,15 @@
+{% import "components/macros.html" as m with context %}
+{% set where = place_text(biz) %}
+<div class="cp-wrap cp-route">
+<div class="cp-route__text">
+{{ m.head(s, c) }}
+{% if where %}<p class="cp-route__addr" data-reveal><span class="cp-ico">{{ icon('map') }}</span><span>{{ where }}</span></p>{% else %}{{ m.ph(s, 'address') }}{% endif %}
+{% if c.directions %}<div class="cp-prose" data-reveal{{ ed(c, 'directions') }}>{{ c.directions|paras }}</div>{% else %}{{ m.ph(s, 'directions') }}{% endif %}
+{% if c.show_map and map_url %}<a class="cp-btn cp-btn--ghost" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">{{ icon('route') }}<span>Прокласти маршрут</span></a>{% endif %}
+</div>
+<figure class="cp-route__media" data-reveal="mask">
+{% if image(c.image) %}{{ m.pic(c.image, where or s.title, 'cp-frame__img', c, 'image') }}{% else %}
+<div class="cp-map cp-map--tall" aria-hidden="true"><span class="cp-map__grid"></span><span class="cp-map__road cp-map__road--a"></span><span class="cp-map__road cp-map__road--b"></span><span class="cp-map__pin">{{ icon('map') }}</span></div>
+{% endif %}
+</figure>
+</div>

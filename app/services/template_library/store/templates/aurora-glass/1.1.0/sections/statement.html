@@ -1,0 +1,10 @@
+{% import "components/macros.html" as m with context %}
+{% set a = action(c.primary) %}{% set b = action(c.secondary) %}
+<div class="ag-statement">
+<span class="ag-beam" aria-hidden="true"><i></i><i></i></span>
+<div class="ag-wrap ag-statement__in">
+{% if c.heading %}<h2 class="ag-statement__title" data-reveal="mask"{{ ed(c, 'heading') }}>{{ c.heading }}</h2>{% else %}<h2 class="ag-statement__title" data-reveal="mask">{{ s.title }}</h2>{% endif %}
+{% if c.text %}<p class="ag-statement__text" data-reveal{{ ed(c, 'text') }}>{{ c.text }}</p>{% else %}{{ m.ph(s, 'text') }}{% endif %}
+{% if a or b %}<div class="ag-actions ag-actions--center" data-reveal>{{ m.btn(c.primary, 'ag-btn--solid') }}{{ m.btn(c.secondary, 'ag-btn--glass') }}</div>{% endif %}
+</div>
+</div>

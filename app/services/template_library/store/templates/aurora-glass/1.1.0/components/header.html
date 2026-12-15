@@ -1,0 +1,16 @@
+{% set contact = sections|selectattr('type', 'equalto', 'booking')|first %}
+<div class="ag-sky" aria-hidden="true"><i class="ag-sky__a"></i><i class="ag-sky__b"></i><i class="ag-sky__c"></i><i class="ag-sky__grain"></i></div>
+<header class="ag-header" data-header>
+<div class="ag-pill">
+<a class="ag-brand" href="#top"><span class="ag-brand__orb" aria-hidden="true"></span><span class="ag-brand__name">{{ biz.name }}</span></a>
+<nav class="ag-nav" id="ag-nav" aria-label="Меню сайту">
+<ol class="ag-nav__list">{% for s in nav %}<li><a href="#{{ s.id }}"><span class="ag-nav__n" aria-hidden="true">{{ '%02d' % loop.index }}</span><span>{{ s.title }}</span></a></li>{% endfor %}</ol>
+{% if biz.phones or biz.socials %}<div class="ag-nav__foot">{% if biz.phones %}<a class="ag-nav__tel" href="tel:{{ biz.phones[0] }}">{{ icon('phone') }}<span>{{ biz.phones[0]|phone }}</span></a>{% endif %}{% for so in biz.socials[:3] %}<a class="ag-nav__soc" href="{{ so.url }}" target="_blank" rel="noopener noreferrer">{{ icon(so.platform if so.platform in platform_icons else 'link') }}<span>{{ so.label or platform_labels[so.platform] }}</span></a>{% endfor %}</div>{% endif %}
+</nav>
+<div class="ag-pill__end">
+{% if biz.phones %}<a class="ag-round ag-pill__tel" href="tel:{{ biz.phones[0] }}" aria-label="Зателефонувати {{ biz.phones[0]|phone }}">{{ icon('phone') }}</a>{% endif %}
+{% if contact %}<a class="ag-btn ag-btn--solid ag-btn--sm ag-pill__cta" href="#{{ contact.id }}">Зв’язатися</a>{% endif %}
+<button class="ag-burger" type="button" aria-controls="ag-nav" aria-expanded="false" data-menu-toggle><span class="ag-sr">Меню</span><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+</div>
+</div>
+</header>

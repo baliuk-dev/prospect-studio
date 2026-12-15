@@ -1,0 +1,45 @@
+{# aurora-glass: shared pieces. Every value is escaped (autoescape); ed / ea / ei / ep add the
+   visual-editing attributes in the editor only. Placeholders ("Додайте ...") exist only in the
+   editor preview, never on a client page; `text` replaces the generic hint of a content type
+   where this template asks for something more specific (rituals, masters). #}
+
+{% macro ph(s, key, cls="", text="") -%}
+{%- set base = placeholder(s, key) -%}
+{%- if base %}<p class="ps-ph ag-ph {{ cls }}" data-ps-field="{{ key }}"{{ ep(s, key) }}>{{ icon('plus') }}<span>{{ text or base }}</span></p>{% endif -%}
+{%- endmacro %}
+
+{% macro head(s, c, ph_text="", cls="") -%}
+<header class="ag-head {{ cls }}">
+<p class="ag-kicker" data-reveal="fade"><span class="ag-kicker__orb" aria-hidden="true"></span><span class="ag-kicker__n" aria-hidden="true"></span>{% if c.heading %}<span class="ag-kicker__t">{{ s.title }}</span>{% endif %}</p>
+<h2 class="ag-h2" data-reveal{{ ed(c, 'heading') }}>{{ c.heading or s.title }}</h2>
+{% if c.lede %}<p class="ag-lede" data-reveal{{ ed(c, 'lede') }}>{{ c.lede }}</p>{% else %}{{ ph(s, 'lede', '', ph_text) }}{% endif %}
+</header>
+{%- endmacro %}
+
+{% macro btn(a, cls="ag-btn--solid") -%}
+{%- set r = action(a) -%}
+{%- if r and r.href %}<a class="ag-btn {{ cls }}" href="{{ r.href }}"{% if r.external %} target="_blank" rel="noopener noreferrer"{% endif %}{{ ea(a) }}>{% if r.icon %}{{ icon(r.icon) }}{% endif %}<span{{ ed(a, 'label') }}>{{ r.label }}</span></a>
+{%- elif r and r.missing %}<span class="ps-ph ag-ph ag-ph--btn"{{ ea(a) }}>{{ r.missing }}</span>{% endif -%}
+{%- endmacro %}
+
+{% macro pic(id, alt, cls, own, key, s=None, eager=False) -%}
+{%- set im = image(id) -%}
+{%- if im %}<img class="{{ cls }}" src="{{ im.url }}" alt="{{ alt }}"{% if im.width and im.height %} width="{{ im.width }}" height="{{ im.height }}"{% endif %} loading="{{ 'eager' if eager else 'lazy' }}" decoding="async"{{ ei(own, key) }}>
+{%- elif s is not none %}{{ ph(s, key, 'ag-ph--img') }}{% endif -%}
+{%- endmacro %}
+
+{% macro aura(cls="") -%}
+<span class="ag-art {{ cls }}" aria-hidden="true"><i></i><i></i><i></i></span>
+{%- endmacro %}
+
+{% macro phones(cls="") -%}
+{%- for p in biz.phones %}<a class="{{ cls }}" href="tel:{{ p }}">{{ p|phone }}</a>{% endfor -%}
+{%- endmacro %}
+
+{% macro socials(cls="ag-socials") -%}
+{%- if biz.socials %}<ul class="{{ cls }}">{% for so in biz.socials %}<li><a href="{{ so.url }}" target="_blank" rel="noopener noreferrer">{{ icon(so.platform if so.platform in platform_icons else 'link') }}<span>{{ so.label or platform_labels[so.platform] }}</span></a></li>{% endfor %}</ul>{% endif -%}
+{%- endmacro %}
+
+{% macro hours(cls="ag-hours") -%}
+{%- if biz.hours %}<dl class="{{ cls }}">{% for row in biz.hours %}<div><dt>{{ row.days or 'Графік' }}</dt><dd>{{ row.time }}</dd></div>{% endfor %}</dl>{% endif -%}
+{%- endmacro %}

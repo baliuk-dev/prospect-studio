@@ -1,0 +1,14 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+{% set a = action(c.primary) %}{% set b = action(c.secondary) %}
+<div class="wrap">
+<div class="booking booking--{{ s.variant }} rv">
+<div class="booking__text">{{ m.head(s, c) }}
+{% if c.note %}<div class="prose booking__note"{{ ed(c, 'note') }}>{{ c.note|paras }}</div>{% else %}{{ m.ph(s, 'note') }}{% endif %}
+</div>
+<div class="booking__side">
+{% if a or b %}{{ m.btns(c.primary, c.secondary, 'booking__actions') }}{% else %}{{ m.ph(s, 'channels') }}{% endif %}
+{% if biz.phones %}<p class="booking__phones">{{ m.phones('booking__phone') }}</p>{% endif %}
+</div>
+</div>
+</div>

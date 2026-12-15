@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block topbar_actions %}
+<button type="button" class="btn btn--primary btn--text btn--collapse" id="ds-create-open" title="Створити демо-сайт для бізнесу з бази" aria-label="Створити демо"{% if not schema_ready %} disabled{% endif %}>{{ icon('spark', 16) }}<span>Створити демо</span></button>
+{% endblock %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Персональні демо-сайти для бізнесів без власного сайту: чотири дизайн-системи, десять шаблонів під категорії. У демо потрапляють лише дані з бази або введені вручну; чого бракує, редактор позначає як «Додайте…», і ці позначки не публікуються.</p>
+</section>
+
+{% include "_demo_tabs.html" %}
+
+{% if not schema_ready %}
+<p class="note note--warning" id="ds-schema" role="alert">{{ upgrade_hint }}</p>
+{% endif %}
+
+<div id="ds-root" data-business-id="{{ business_id or '' }}" data-ready="{{ 1 if schema_ready else 0 }}">
+  <article class="card ds-toolbar" data-reveal>
+    <form class="ds-filters" id="ds-filters" autocomplete="off" role="search">
+      <label class="field ds-filters__q"><span>Пошук</span><input type="search" name="q" maxlength="100" placeholder="Назва демо або бізнесу"></label>
+      <label class="field"><span>Дизайн-система</span><select name="design" id="ds-f-design"><option value="">Усі</option></select></label>
+      <label class="field"><span>Шаблон</span><select name="template" id="ds-f-template"><option value="">Усі</option></select></label>
+      <label class="field"><span>Сортування</span>
+        <select name="sort" id="ds-f-sort">
+          <option value="updated">Нещодавно змінені</option>
+          <option value="created">Нещодавно створені</option>
+          <option value="title">За назвою демо</option>
+          <option value="business">За назвою бізнесу</option>
+        </select>
+      </label>
+    </form>
+    <p class="small muted ds-summary" id="ds-summary" aria-live="polite"></p>
+  </article>
+
+  <div id="ds-state" aria-live="polite"></div>
+  <div class="ds-grid" id="ds-list"></div>
+  <div class="ds-more"><button type="button" class="btn btn--ghost btn--text" id="ds-more" hidden><span>Показати ще</span></button></div>
+
+  <section class="ds-showcase" id="ds-showcase" hidden aria-labelledby="ds-showcase-title">
+    <h2 id="ds-showcase-title">Дизайн-системи</h2>
+    <p class="muted small">Чотири окремі системи: свої шрифти, сітки, компоненти й характер анімацій. Один і той самий бізнес у кожній виглядає як інший сайт.</p>
+    <div class="ds-showcase__grid" id="ds-showcase-grid"></div>
+  </section>
+</div>
+
+<script type="application/json" id="crm-meta">{{ meta_json }}</script>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/crm.css">
+<link rel="stylesheet" href="/static/css/demo-studio.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/demo-common.js" defer></script>
+<script src="/static/js/demo-smart.js" defer></script>
+<script src="/static/js/demo-studio.js" defer></script>
+{% endblock %}

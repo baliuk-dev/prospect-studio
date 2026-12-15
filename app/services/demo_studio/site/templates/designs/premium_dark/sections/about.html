@@ -1,0 +1,16 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+{% set has_img = image(c.image) or image(c.image_2) %}
+<div class="wrap pd-about pd-about--{{ s.variant }}{% if not has_img and not preview %} pd-about--noimg{% endif %}">
+{% if has_img or preview %}
+<div class="pd-about__media">
+{% if image(c.image) %}<div class="pd-frame rv">{{ m.pic(c.image, c.heading or s.title, own=c, fk='image') }}</div>{% else %}{{ m.ph(s, 'image', 'ps-ph--img') }}{% endif %}
+{% if image(c.image_2) %}<div class="pd-frame pd-frame--small rv">{{ m.pic(c.image_2, c.heading or s.title, own=c, fk='image_2') }}</div>{% endif %}
+</div>
+{% endif %}
+<div class="pd-about__text">
+{{ m.head(s, c, cls='pd-head') }}
+{% if c.body %}<div class="prose pd-prose rv"{{ ed(c, 'body') }}>{{ c.body|paras }}</div>{% endif %}
+{% if c.facts %}<dl class="facts pd-facts-list">{% for f in c.facts %}<div class="fact rv"><dt{{ ed(f, 'label') }}>{{ f.label }}</dt><dd{{ ed(f, 'value') }}>{{ f.value }}</dd></div>{% endfor %}</dl>{% endif %}
+</div>
+</div>

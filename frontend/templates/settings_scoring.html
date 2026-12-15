@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Бал 0–100 підказує, з ким зв'язатися першим. Кожен бал пояснюється в картці ліда: які фактори дали бали, яких даних бракує. Бал не змінює пріоритет, CRM-статус чи статус сайту, а відсутні дані позначаються «Невідомо» — нічого не вигадується.</p>
+</section>
+
+{% include "_settings_tabs.html" %}
+
+{% if schema_stage11 %}<p class="note note--warning" id="sc-upgrade" hidden></p>{% else %}<p class="note note--warning" id="sc-upgrade">{{ upgrade_hint }}</p>{% endif %}
+
+<div class="sc-page" id="sc-root" hidden>
+  <article class="card" data-reveal>
+    <div class="lf-head">
+      <h2 class="card__title">Стан оцінки</h2>
+      <button type="button" class="btn btn--ghost btn--sm btn--text" id="sc-recalc"><span>Перерахувати зараз</span></button>
+    </div>
+    <div class="sc-status" id="sc-status"><p class="muted small">Завантаження…</p></div>
+    <p class="muted small">Бали оновлюються самі: після кожної зміни картки, контакту, взаємодії чи перевірки сайту, а після зміни правил — у фоні для всієї бази.</p>
+  </article>
+
+  <form class="sc-form" id="sc-form" novalidate>
+    <div class="grid grid--two">
+      <article class="card" data-reveal>
+        <h2 class="card__title">Фактори</h2>
+        <p class="muted small">Вага — наскільки фактор важливий. Бал ліда — частка набраної ваги від суми ваг усіх факторів; фактор без даних балів не дає і знижує «повноту даних». Нульова вага вимикає фактор.</p>
+        <div class="sc-weights" id="sc-factors"></div>
+      </article>
+
+      <article class="card" data-reveal>
+        <h2 class="card__title">Штрафи</h2>
+        <p class="muted small">Віднімаються від балу (0–100). Клієнти та «Не контактувати» в рейтинг не потрапляють: група «Виключено», бал 0.</p>
+        <div class="sc-weights" id="sc-penalties"></div>
+        <h3 class="lf-sub">Групи за балом</h3>
+        <div class="sc-thresholds">
+          <label class="field"><span>Гарячий — від</span><input type="number" name="hot" id="sc-hot" min="1" max="100" step="1" required></label>
+          <label class="field"><span>Теплий — від</span><input type="number" name="warm" id="sc-warm" min="0" max="99" step="1" required></label>
+        </div>
+        <p class="muted small" id="sc-tiers-hint"></p>
+      </article>
+    </div>
+
+    <article class="card" id="niche" data-reveal>
+      <div class="lf-head">
+        <h2 class="card__title">Цінність ніш для твоїх послуг</h2>
+        <span class="muted small" id="sc-niche-count"></span>
+      </div>
+      <p class="muted small">Наскільки бізнесам цієї категорії потрібен твій продукт (сайт, демо, просування). Не задано — фактор «Ніша» буде «Невідомо». Цінності зберігаються навіть після «Відновити типові».</p>
+      <div class="sc-niche-tools">
+        <label class="field"><span>Пошук категорії</span><input type="search" id="sc-niche-q" maxlength="60" placeholder="Назва категорії"></label>
+        <label class="check small"><input type="checkbox" id="sc-niche-leads" checked><span>Лише категорії, де є ліди</span></label>
+      </div>
+      <div class="sc-niche" id="sc-niche" role="list"></div>
+    </article>
+
+    <div class="sc-actions">
+      <button type="submit" class="btn btn--primary btn--text" id="sc-save"><span>Зберегти правила</span></button>
+      <button type="button" class="btn btn--ghost btn--text" id="sc-reset"><span>Відновити типові ваги</span></button>
+      <span class="muted small" id="sc-dirty" aria-live="polite"></span>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/crm.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/crm-common.js" defer></script>
+<script src="/static/js/settings-scoring.js" defer></script>
+{% endblock %}

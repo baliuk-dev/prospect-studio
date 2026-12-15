@@ -1,0 +1,14 @@
+{% import "components/macros.html" as m with context %}
+<div class="bs-wrap bs-faq">
+{{ m.head(s, c) }}
+{% if c['items'] %}
+<div class="bs-acc">
+{% for i in c['items'] %}
+<details class="bs-acc__item" data-reveal>
+<summary><span class="bs-acc__q"{{ ed(i, 'question') }}>{{ i.question }}</span><span class="bs-acc__sign" aria-hidden="true"></span></summary>
+<div class="bs-acc__a"{{ ed(i, 'answer') }}>{{ i.answer|paras }}</div>
+</details>
+{% endfor %}
+</div>
+{% else %}{{ m.ph(s, 'items') }}{% endif %}
+</div>

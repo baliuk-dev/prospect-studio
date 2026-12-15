@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Пошук бізнесів в OpenStreetMap за населеним пунктом і категорією. Завдання виконуються у фоні: їх можна призупинити, продовжити або скасувати, а після перезапуску застосунку вони продовжаться з того самого місця.</p>
+</section>
+
+{% with tab = 'search' %}{% include "_finder_tabs.html" %}{% endwith %}
+
+<section class="grid grid--two">
+  <article class="card" data-reveal>
+    <h2 class="card__title">1. Де шукати</h2>
+    <div class="picker" id="lf-picker">
+      <label class="check">
+        <input type="checkbox" data-pk-all>
+        <span>Уся Україна (пошук по областях, довго)</span>
+      </label>
+      <div class="picker__cascade">
+        <label class="field"><span>Область</span><select data-pk-region><option value="">Усі області</option></select></label>
+        <label class="field"><span>Район</span><select data-pk-raion disabled><option value="">Усі райони</option></select></label>
+        <label class="field"><span>Громада</span><select data-pk-hromada disabled><option value="">Усі громади</option></select></label>
+      </div>
+      <label class="field">
+        <span>Населений пункт</span>
+        <input type="search" data-pk-search placeholder="Почни вводити назву (від 2 літер)" autocomplete="off">
+      </label>
+      <ul class="picker__results" data-pk-results hidden></ul>
+      <div class="chips" data-pk-chips></div>
+      <p class="muted small" data-pk-summary>Нічого не вибрано</p>
+    </div>
+  </article>
+
+  <article class="card" data-reveal>
+    <h2 class="card__title">2. Що шукати</h2>
+    <div class="lf-cats" id="lf-categories"><p class="muted small">Завантаження категорій…</p></div>
+    <div class="form__actions lf-start">
+      <button class="btn btn--primary btn--text" type="button" id="lf-start" disabled>
+        {{ icon('search', 18) }}<span>Почати пошук</span>
+      </button>
+      <span class="muted small" id="lf-plan">Обери місце і хоча б одну категорію</span>
+    </div>
+    <p class="muted small">Один запит = одне місце × одна категорія. Між запитами є пауза, щоб не перевантажувати публічний сервер Overpass. Бізнеси без назви не зберігаються.</p>
+  </article>
+</section>
+
+<article class="card" data-reveal>
+  <div class="lf-head">
+    <h2 class="card__title">Завдання пошуку</h2>
+    <button type="button" class="btn btn--ghost btn--sm btn--text" id="lf-refresh">{{ icon('refresh', 16) }}<span>Оновити</span></button>
+  </div>
+  <div class="lf-jobs" id="lf-jobs"><p class="muted">Завантаження…</p></div>
+</article>
+
+<article class="card" id="lf-detail" hidden>
+  <div class="lf-head">
+    <h2 class="card__title" id="lf-detail-title">Результати</h2>
+    <span class="muted small" id="lf-detail-count"></span>
+    <a class="btn btn--primary btn--sm btn--text" id="lf-detail-leads" href="/leads" hidden><span>Відкрити знайдені в Leads</span></a>
+  </div>
+  <div class="lf-table-wrap">
+    <table class="lf-table">
+      <thead>
+        <tr><th>Назва</th><th>Категорія</th><th>Місто</th><th>Адреса</th><th>Контакти</th><th>Сайт у джерелі</th></tr>
+      </thead>
+      <tbody id="lf-businesses"></tbody>
+    </table>
+  </div>
+  <div class="form__actions">
+    <button type="button" class="btn btn--ghost btn--sm btn--text" id="lf-prev" disabled><span>Назад</span></button>
+    <button type="button" class="btn btn--ghost btn--sm btn--text" id="lf-next" disabled><span>Далі</span></button>
+  </div>
+  <h3 class="lf-sub">Журнал завдання</h3>
+  <ol class="lf-log" id="lf-log"></ol>
+</article>
+
+<article class="card" data-reveal>
+  <div class="lf-head">
+    <h2 class="card__title">Можливі дублікати</h2>
+    <span class="muted small" id="lf-dups-count"></span>
+  </div>
+  <p class="muted small">Автоматично об'єднуються лише записи зі спільним телефоном і схожою назвою. Решту пар перевір вручну: однакова назва сама по собі не означає той самий бізнес.</p>
+  <div class="lf-dups" id="lf-dups"><p class="muted">Завантаження…</p></div>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/geo-picker.js" defer></script>
+<script src="/static/js/lead-finder.js" defer></script>
+{% endblock %}
+

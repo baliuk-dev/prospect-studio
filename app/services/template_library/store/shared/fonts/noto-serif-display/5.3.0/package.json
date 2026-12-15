@@ -1,0 +1,96 @@
+{
+ "format": "ps-shared/1",
+ "kind": "font",
+ "id": "noto-serif-display",
+ "version": "5.3.0",
+ "status": "released",
+ "title": "Noto Serif Display Variable 5.3.0",
+ "license": "OFL-1.1",
+ "license_file": "licenses/OFL.txt",
+ "source": "npm:@fontsource-variable/noto-serif-display@5.3.0 sha512-xjCag3o0sBWYB+76irp7cHMIa3MvWqYdGSgFXDePAmezplEJeTbR8FHvf2tSNNqA09KeO9W3N+HDaehQxzg8yg==",
+ "font": {
+  "family": "Noto Serif Display Variable",
+  "subsets": [
+   "latin",
+   "cyrillic",
+   "cyrillic-ext"
+  ],
+  "coverage": "AaZzАаЯяҐґЄєІіЇї₴ʼ’«»—№",
+  "verified_by": "scripts/library/build.mjs (cmap WOFF2), 2026-11-10",
+  "faces": [
+   {
+    "file": "files/noto-serif-display-latin-wght-normal.woff2",
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+   },
+   {
+    "file": "files/noto-serif-display-cyrillic-wght-normal.woff2",
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+   },
+   {
+    "file": "files/noto-serif-display-cyrillic-ext-wght-normal.woff2",
+    "weight": "100 900",
+    "style": "normal",
+    "unicode_range": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+   },
+   {
+    "file": "files/noto-serif-display-latin-wght-italic.woff2",
+    "weight": "100 900",
+    "style": "italic",
+    "unicode_range": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+   },
+   {
+    "file": "files/noto-serif-display-cyrillic-wght-italic.woff2",
+    "weight": "100 900",
+    "style": "italic",
+    "unicode_range": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
+   },
+   {
+    "file": "files/noto-serif-display-cyrillic-ext-wght-italic.woff2",
+    "weight": "100 900",
+    "style": "italic",
+    "unicode_range": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F"
+   }
+  ]
+ },
+ "files": {
+  "files/noto-serif-display-cyrillic-ext-wght-italic.woff2": {
+   "sha256": "0e979c15a28553a5f313a905d943e6f63efae669842d2138f9260d6130905399",
+   "size": 105420,
+   "role": "render"
+  },
+  "files/noto-serif-display-cyrillic-ext-wght-normal.woff2": {
+   "sha256": "4ac5a9f6df7d1047be3cc63e2ad1f4d4ed3d06425832582363879056a86005af",
+   "size": 85116,
+   "role": "render"
+  },
+  "files/noto-serif-display-cyrillic-wght-italic.woff2": {
+   "sha256": "3e96c23055e2888c7c30aead1551933b89dbc04b143de5709e544b75ef02f0fd",
+   "size": 35008,
+   "role": "render"
+  },
+  "files/noto-serif-display-cyrillic-wght-normal.woff2": {
+   "sha256": "69afe38c1984c114c8ca9bc3bf3d59cf0fe87f18b4e38bdb0755f21aa3279a27",
+   "size": 27572,
+   "role": "render"
+  },
+  "files/noto-serif-display-latin-wght-italic.woff2": {
+   "sha256": "77309ca264d577cdeb54d1aa60d2670f669e91b6ab000175207d8d1190368eaf",
+   "size": 49264,
+   "role": "render"
+  },
+  "files/noto-serif-display-latin-wght-normal.woff2": {
+   "sha256": "5343443b8fd91607b1b610a5a5a68ed74b682c28825d2c19a9f0ee6f04b36a60",
+   "size": 41232,
+   "role": "render"
+  },
+  "licenses/OFL.txt": {
+   "sha256": "db8996c5a848ed595b67a61f65ba528f2c9220da9f21488031702221c7d0c857",
+   "size": 4438,
+   "role": "license"
+  }
+ }
+}

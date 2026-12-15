@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+
+{% block content %}
+<section class="page-head" data-reveal>
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Матриця «населений пункт × категорія»: скільки бізнесів знайдено, скільки перевірено, у скількох немає сайту, скільки в роботі й скільки стали клієнтами, і коли цю комбінацію шукали востаннє. Порожня клітинка = ще не шукали.</p>
+</section>
+
+{% include "_finder_tabs.html" %}
+
+{% if upgrade_hint %}<p class="note note--warning" id="cv-upgrade">{{ upgrade_hint }}</p>{% endif %}
+
+<article class="card" id="cv-root" data-reveal{% if not stage112 %} hidden{% endif %}>
+  <div class="cv-filters">
+    <label class="field"><span>Область</span><select id="cv-region"><option value="">Уся Україна</option></select></label>
+    <label class="field"><span>Показник</span>
+      <select id="cv-metric">
+        <option value="found">Знайдено</option>
+        <option value="verified">Перевірено сайтів</option>
+        <option value="no_site">Без сайту</option>
+        <option value="in_work">У роботі</option>
+        <option value="clients">Клієнти</option>
+      </select>
+    </label>
+    <label class="field"><span>Категорія</span><select id="cv-category"><option value="">Усі з даними</option></select></label>
+    <label class="check cv-only"><input type="checkbox" id="cv-only"><span>Лише те, що шукали</span></label>
+    <button type="button" class="btn btn--ghost btn--sm btn--text" id="cv-refresh">{{ icon('refresh', 16) }}<span>Оновити</span></button>
+  </div>
+  <div class="cv-totals" id="cv-totals" aria-live="polite"></div>
+  <div class="lf-table-wrap cv-wrap">
+    <table class="lf-table cv-table" id="cv-table">
+      <caption class="sr-only">Покриття ринку: населені пункти × категорії</caption>
+      <thead id="cv-head"></thead>
+      <tbody id="cv-body"><tr><td class="muted">Завантаження…</td></tr></tbody>
+    </table>
+  </div>
+  <p class="muted small" id="cv-note"></p>
+  <p class="muted small">Колір клітинки — відносна величина показника. <span class="cv-legend cv-legend--stale"></span> — шукали понад 30 днів тому (варто оновити). Кнопка «Пошук» у рядку створює завдання Lead Finder для цього населеного пункту й показаних категорій.</p>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="/static/css/lead-finder.css">
+<link rel="stylesheet" href="/static/css/automation.css">
+<script src="/static/js/dom.js" defer></script>
+<script src="/static/js/coverage.js" defer></script>
+{% endblock %}

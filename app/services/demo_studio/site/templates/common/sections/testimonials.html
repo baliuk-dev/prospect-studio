@@ -1,0 +1,12 @@
+{% import "macros.html" as m with context %}
+{% set c = s.content %}
+<div class="wrap">
+{{ m.head(s, c) }}
+{% if c.items %}
+<div class="{% if s.variant == 'single' %}quotes-single{% else %}grid quotes{% endif %}">
+{% for q in c.items %}
+<figure class="quote card rv hv">{{ icon('quote', 'quote__ic') }}<blockquote><p{{ ed(q, 'quote') }}>{{ q.quote }}</p></blockquote>{% if q.author or q.source %}<figcaption><strong{{ ed(q, 'author') }}>{{ q.author }}</strong>{% if q.source %}<span{{ ed(q, 'source') }}>{{ q.source }}</span>{% endif %}</figcaption>{% endif %}</figure>
+{% endfor %}
+</div>
+{% else %}{{ m.empty(s, 'items', 2, 'quote') }}{% endif %}
+</div>

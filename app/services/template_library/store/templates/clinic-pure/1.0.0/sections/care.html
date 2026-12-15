@@ -1,0 +1,16 @@
+{% import "components/macros.html" as m with context %}
+<div class="cp-wrap cp-care">
+{{ m.head(s, c) }}
+{% if c.items %}
+<ul class="cp-bento cp-bento--n{{ c.items|length }}{% if c.items|length in (4, 5) %} cp-bento--feature{% endif %}">
+{% for i in c.items %}
+<li class="cp-card cp-bento__item" data-reveal>
+<span class="cp-card__n" aria-hidden="true">{{ '%02d' % loop.index }}</span>
+<span class="cp-ico cp-ico--lg">{{ icon(i.icon or 'check') }}</span>
+{% if i.title %}<h3 class="cp-h3"{{ ed(i, 'title') }}>{{ i.title }}</h3>{% endif %}
+{% if i.text %}<p class="cp-card__text"{{ ed(i, 'text') }}>{{ i.text }}</p>{% endif %}
+</li>
+{% endfor %}
+</ul>
+{% else %}{{ m.ph(s, 'items', '', 'Додайте переваги клініки: що отримує пацієнт') }}{% endif %}
+</div>
