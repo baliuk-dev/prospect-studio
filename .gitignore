@@ -22,3 +22,6 @@ storage/backups/
 storage/public_site/
 storage/imports/
 _tools/.tmp-demo-v1/
+
+# Local browser checks, not part of the project
+_tools/
